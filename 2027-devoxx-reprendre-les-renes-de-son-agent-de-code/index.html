@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Reprendre les rênes de son agent de code : mesurer et alléger ce qu'il relit · Devoxx France 2027</title>
+<link rel="stylesheet" href="design-system/reveal/reset.css">
+<link rel="stylesheet" href="design-system/reveal/reveal.css">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/talk.css">
+<style>
+/* styles propres à ce deck */
+.tableau{border-collapse:collapse;margin-top:32px;font:400 28px/1.3 var(--font-sans);width:100%}
+.tableau th{font:600 18px/1.3 var(--font-sans);letter-spacing:4px;text-transform:uppercase;color:var(--accent-text);text-align:left;padding:0 16px 12px 0}
+.tableau td{padding:16px 16px 16px 0;border-top:2px solid var(--secondary-low)}
+.tableau td.fort{font-weight:700}
+.duo{display:flex;gap:64px;margin-top:20px}
+.duo .stat{font-size:110px;letter-spacing:-3px}
+.duo .meta{margin-top:8px}
+.reste .stat{font-size:150px}
+.barre{text-decoration:line-through;text-decoration-color:var(--on-dark);text-decoration-thickness:10px}
+.photo-orateur{width:300px;height:300px;margin-bottom:8px}
+.logo-shodo{height:84px;width:auto;vertical-align:middle;margin-left:16px}
+.ecart{margin-top:24px}
+.qr-attente{position:absolute;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);box-sizing:border-box;
+  border:4px dashed var(--on-dark);border-radius:8px;opacity:.5;display:grid;place-items:center;text-align:center;
+  font:600 22px/1.4 var(--font-sans);letter-spacing:4px;text-transform:uppercase;color:var(--on-dark)}
+.nom-merci{font:700 32px/1.2 var(--font-titre);margin-top:8px}
+.job-merci{font-size:22px;margin-top:6px;color:var(--on-dark-body)}
+.logo-coin{position:absolute;right:48px;bottom:40px;margin:0}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Ouverture à froid -->
+<section class="noir">
+  <p class="stat">1 232 331 061</p>
+  <aside class="notes">(Attendre le silence. Regarder la salle, 3 s.) Un milliard deux cent trente-deux millions. (Silence, 3 s. Ne pas meubler.)</aside>
+</section>
+
+<section class="noir">
+  <p class="stat" style="font-size:110px">1 232 331 061</p>
+  <p class="lead" style="margin-top:28px">tokens relus par mon agent de code. En 14&nbsp;jours</p>
+  <p class="lead fragment accent" style="margin-top:16px">Mes sessions en ont fait entrer 40&nbsp;millions</p>
+  <aside class="notes">C'est ce que mon agent de code a relu. En deux semaines. [clic] Mes sessions en ont fait entrer quarante millions. Quarante millions entrés. Un milliard deux relus.</aside>
+</section>
+
+<section class="meme">
+  <img src="assets/keaton-maison.gif" style="height:560px;width:auto" alt="Buster Keaton immobile : la façade d'une maison s'abat sur lui, il reste debout dans l'encadrement de la fenêtre">
+  <p class="credit">Buster Keaton, « Steamboat Bill, Jr. », 1928, domaine public, Wikimedia Commons</p>
+  <aside class="notes">Je ne parle pas.</aside>
+</section>
+
+<!-- Titre et orateur -->
+<section class="couverture">
+  <p class="eyebrow">Devoxx France 2027 · Lunch Talk</p>
+  <h1 class="h1">Reprendre les rênes<br>de son agent de <span class="accent">code</span></h1>
+  <p class="lead" style="margin-top:20px">Mesurer et alléger ce qu'il relit</p>
+  <div style="height:109px" aria-hidden="true"></div>
+  <aside class="notes">Le piège, ce n'est pas d'avoir un million de tokens. C'est de le remplir avec une conversation qu'on relit à chaque tour.</aside>
+</section>
+
+<section class="ink centre">
+  <img class="photo-orateur" src="assets/avatar2026-fondu.png" alt="Portrait de Valentin Dumas">
+  <h2 class="h2">Valentin <span class="accent">Dumas</span></h2>
+  <p class="lead" style="margin-top:16px"><em>AI-augmented Software Crafter</em></p>
+  <img class="logo-shodo" style="margin:16px 0 0" src="assets/logo-shodo.png" alt="Shodo">
+  <aside class="notes">Je suis Valentin, AI-augmented Software Crafter chez Shodo. Et j'ai mesuré ce que mon agent fait de sa fenêtre.</aside>
+</section>
+
+<!-- 1. Le sac à dos -->
+<section class="intercalaire">
+  <img class="dessin" src="design-system/images/dessins/sac-personnage/sac-personnage.png" alt="" style="right:236px;top:150px;width:360px">
+  <span class="badge">01</span>
+  <h2 class="h1">Le sac <span class="accent">à dos</span></h2>
+  <aside class="notes">Première partie : le sac à dos.</aside>
+</section>
+
+<section class="dechire-gauche">
+  <div class="tiers"><p class="eyebrow">Sans état</p><h2 class="h1">Le modèle n'a pas de <span class="accent">mémoire</span></h2></div>
+  <div class="reste"><p class="lead">« Claude Code sends your full conversation with every request… »</p>
+    <p class="meta ecart">Anthropic, doc « Manage costs effectively », code.claude.com/docs/en/costs</p></div>
+  <aside class="notes">Premier fait : le modèle n'a pas de mémoire. Ce n'est pas moi qui le dis, c'est la doc de l'éditeur. L'API est sans état. À chaque requête, toute la conversation repart.</aside>
+</section>
+
+<section class="schema">
+  <p class="eyebrow">Chaque requête renvoie tout</p>
+  <figure>
+    <svg viewBox="0 0 1180 560" role="img" aria-label="Cinq requêtes ; chacune empile le prompt système, le fichier lu au tour 1 et tout l'historique">
+      <g><rect class="plein" x="40" y="460" width="160" height="40"/><rect class="orange" x="40" y="414" width="160" height="40"/><rect class="doux" x="40" y="368" width="160" height="40"/><text x="120" y="540" text-anchor="middle">tour 1</text></g>
+      <g class="fragment"><rect class="plein" x="270" y="460" width="160" height="40"/><rect class="orange" x="270" y="414" width="160" height="40"/><rect class="doux" x="270" y="368" width="160" height="40"/><rect class="doux" x="270" y="322" width="160" height="40"/><text x="350" y="540" text-anchor="middle">tour 2</text></g>
+      <g class="fragment"><rect class="plein" x="500" y="460" width="160" height="40"/><rect class="orange" x="500" y="414" width="160" height="40"/><rect class="doux" x="500" y="368" width="160" height="40"/><rect class="doux" x="500" y="322" width="160" height="40"/><rect class="doux" x="500" y="276" width="160" height="40"/><text x="580" y="540" text-anchor="middle">tour 3</text></g>
+      <g class="fragment"><rect class="plein" x="730" y="460" width="160" height="40"/><rect class="orange" x="730" y="414" width="160" height="40"/><rect class="doux" x="730" y="368" width="160" height="40"/><rect class="doux" x="730" y="322" width="160" height="40"/><rect class="doux" x="730" y="276" width="160" height="40"/><rect class="doux" x="730" y="230" width="160" height="40"/><text x="810" y="540" text-anchor="middle">tour 4</text></g>
+      <g class="fragment"><rect class="plein" x="960" y="460" width="160" height="40"/><rect class="orange" x="960" y="414" width="160" height="40"/><rect class="doux" x="960" y="368" width="160" height="40"/><rect class="doux" x="960" y="322" width="160" height="40"/><rect class="doux" x="960" y="276" width="160" height="40"/><rect class="doux" x="960" y="230" width="160" height="40"/><rect class="doux" x="960" y="184" width="160" height="40"/><text x="1040" y="540" text-anchor="middle">tour 5</text>
+        <path class="trait" d="M120 330 C 300 40, 800 40, 1030 150"/><path class="trait" d="M1010 132 l22 20 l-28 6"/><text class="fort" x="560" y="80" text-anchor="middle">le fichier du tour 1 repart à chaque tour</text></g>
+      <g><rect class="plein" x="40" y="10" width="26" height="26"/><text x="76" y="31">prompt système</text><rect class="orange" x="290" y="10" width="26" height="26"/><text x="326" y="31">fichier lu au tour 1</text><rect class="doux" x="580" y="10" width="26" height="26"/><text x="616" y="31">messages</text></g>
+    </svg>
+  </figure>
+  <aside class="notes">Voilà une session. Tour 1 : le prompt système, un fichier lu, en orange, mon message. [clic] Tour 2 : tout repart, le fichier compris. [clic] Tour 3 : encore. [clic] Tour 4. [clic] Tour 5 : le fichier du tour 1 est toujours là. Un sac à dos qu'on vide et qu'on relit à chaque pas. Chaque tour paie tout le sac : plus il est lourd, plus le tour coûte, et plus on attend le premier mot.</aside>
+</section>
+
+<section class="schema">
+  <p class="eyebrow">Sans cache, l'attente grimpe plus vite que le contexte</p>
+  <figure>
+    <svg viewBox="0 0 1180 540" role="img" aria-label="Temps avant le premier mot, sans cache, selon la taille de l'entrée : 0,08 s à 1 000 tokens, 0,8 s à 10 000, 7,7 s à 50 000, 21,7 s à 100 000, 32,9 s à 128 000 ; au-delà, mémoire du GPU saturée">
+      <g style="stroke:var(--secondary-low);stroke-width:2"><line x1="110" y1="370" x2="1120" y2="370"/><line x1="110" y1="270" x2="1120" y2="270"/><line x1="110" y1="170" x2="1120" y2="170"/><line x1="110" y1="70" x2="1120" y2="70"/></g>
+      <path class="trait" d="M110 470 H1120 M110 470 V60"/>
+      <g text-anchor="end"><text x="96" y="478">0</text><text x="96" y="378">10 s</text><text x="96" y="278">20 s</text><text x="96" y="178">30 s</text><text x="96" y="78">40 s</text></g>
+      <g text-anchor="middle"><text x="362" y="510">50k</text><text x="615" y="510">100k</text><text x="867" y="510">150k</text><text x="1120" y="510">200k tokens</text></g>
+      <polyline points="115,469 160,462 362,393 615,253 756,141" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-linejoin:round;stroke-linecap:round"/>
+      <g class="orange"><circle cx="160" cy="462" r="10"/><circle cx="362" cy="393" r="10"/><circle cx="615" cy="253" r="10"/><circle cx="756" cy="141" r="10"/></g>
+      <text x="172" y="424">0,8 s</text><text x="345" y="368" text-anchor="end">7,7 s</text><text x="635" y="262">21,7 s</text><text x="776" y="150">32,9 s</text>
+      <text x="1120" y="112" text-anchor="end">au-delà de 128k : mémoire saturée</text>
+      <text class="fort" x="150" y="130">10 × plus de tokens,</text><text class="fort" x="150" y="172">26 × plus d'attente</text>
+    </svg>
+  </figure>
+  <p class="credit">Wu et al., « TokenSelect », EMNLP 2025, table 8 : prefill de bout en bout, Llama-3-8B, un GPU A100, FlashAttention-2 sous vLLM (S7). Claude 5 croît presque linéairement : Epoch AI, rapport 2026 (S8)</p>
+  <aside class="notes">Cette attente, un papier l'a mesurée, sans cache. Dix fois plus de tokens : vingt-six fois plus d'attente avant le premier mot. Chez Claude, la courbe est plus douce, presque droite. Mais elle se paie à chaque tour. Anthropic le chiffre : cent mille tokens sans cache, onze secondes et demie avant le premier mot. En cache, deux et demie.</aside>
+</section>
+
+<section class="chiffre">
+  <p class="stat">×31</p>
+  <p class="lead">40&nbsp;M de tokens entrés, 1&nbsp;232&nbsp;M relus : chaque token est relu en moyenne 31&nbsp;fois</p>
+  <p class="credit">Mesure de l'orateur (relu ÷ entré, 14 jours au 2026-12-12, M1) : aucun éditeur ne publie ce ratio. Le mécanisme, lui, est dans la doc (D4)</p>
+  <aside class="notes">Alors, combien de fois est relu chaque token ? Quarante millions entrés. Un milliard deux cent trente-deux millions relus. En moyenne : trente et une fois. Une fois par tour suivant. Ce trente et un, aucun éditeur ne le publie. C'est ma mesure. Le mécanisme, lui, est dans la doc d'Anthropic : “a one-line question in a session that has been open all day still draws usage for the whole conversation”.</aside>
+</section>
+
+<section class="meme">
+  <img src="assets/lecteur-spitzweg.jpg" alt="Un vieux savant lit, perché sur une échelle de bibliothèque">
+  <p class="legende">En moyenne, mon agent relit chaque ligne 31&nbsp;fois. Moi, jamais</p>
+  <p class="credit">Carl Spitzweg, « Der Bücherwurm », vers 1850, domaine public, Wikimedia Commons</p>
+  <aside class="notes">En moyenne, mon agent relit chaque ligne trente et une fois. Moi, jamais. (Laisser rire.)</aside>
+</section>
+
+<!-- 2. Ce que coûte la relecture -->
+<section class="intercalaire">
+  <img class="dessin" src="design-system/images/dessins/rouleau.png" alt="" style="right:227px;top:150px;width:360px">
+  <span class="badge">02</span>
+  <h2 class="h1">Ce que coûte<br>la <span class="accent">relecture</span></h2>
+  <aside class="notes">Deuxième partie : ce que coûte la relecture.</aside>
+</section>
+
+<section class="dechire-gauche">
+  <div class="tiers"><p class="eyebrow">Le cache</p><h2 class="h1">Il amortit le prix. Pas le <span class="accent">reste</span></h2></div>
+  <div class="reste">
+    <svg viewBox="0 0 640 170" style="width:100%" role="img" aria-label="Frise : écriture à 2 fois le prix d'entrée, lectures à 0,05 fois, puis après une heure sans requête le cache refroidit et tout se réécrit à 2 fois">
+      <line x1="10" y1="80" x2="630" y2="80" style="stroke:var(--secondary-low);stroke-width:3"/>
+      <rect x="10" y="56" width="48" height="48" style="fill:var(--accent)"/><text x="34" y="140" text-anchor="middle" style="fill:var(--on-dark-body);font:600 22px var(--font-sans)">2×</text>
+      <g style="fill:var(--secondary-low)"><circle cx="110" cy="80" r="9"/><circle cx="160" cy="80" r="9"/><circle cx="210" cy="80" r="9"/><circle cx="260" cy="80" r="9"/></g>
+      <text x="185" y="140" text-anchor="middle" style="fill:var(--on-dark-body);font:400 22px var(--font-sans)">lectures 0,05×</text>
+      <text x="400" y="40" text-anchor="middle" style="fill:var(--secondary-low);font:400 22px var(--font-sans)">1 h sans requête</text>
+      <rect x="560" y="56" width="48" height="48" style="fill:var(--accent)"/><text x="584" y="140" text-anchor="middle" style="fill:var(--on-dark-body);font:600 22px var(--font-sans)">2×</text>
+    </svg>
+    <div class="duo"><div><p class="stat" style="font-size:96px">96,5&nbsp;%</p><p class="meta">de la relecture, lue en cache</p></div>
+      <div><p class="stat" style="font-size:96px">28,3&nbsp;%</p><p class="meta">du coût</p></div></div>
+    <p class="meta ecart">Écriture 43,5 % du coût, sortie 28,1 %. Opus 5.5, doc Pricing (D2) ; mesures M2.</p>
+  </div>
+  <aside class="notes">Je ne vais pas vous faire peur avec la facture. Une lecture en cache coûte zéro virgule zéro cinq fois le prix d'entrée. Une écriture, deux fois, pour une heure de vie. Une heure sans requête : le cache refroidit, tout se réécrit au double. La lecture en cache fait quatre-vingt-seize et demi pour cent de la relecture… mais vingt-huit pour cent du coût. Au prix d'entrée, la facture serait six fois et demie plus lourde. Le cache amortit le prix. Pas le reste.</aside>
+</section>
+
+<section class="citation">
+  <blockquote>As token count grows, accuracy and recall degrade, a phenomenon known as <em>context rot</em></blockquote>
+  <cite>Anthropic, doc « Context windows » (D1)</cite>
+  <aside class="notes">Le reste, c'est l'éditeur lui-même qui l'écrit. (Lire, lentement :) As token count grows, accuracy and recall degrade, a phenomenon known as context rot. Plus la fenêtre est pleine, moins le modèle est juste.</aside>
+</section>
+
+<section class="dechire-gauche">
+  <div class="tiers"><p class="eyebrow">Ce que dit la recherche</p><h2 class="h1">Compacter oublie les <span class="accent">règles</span></h2></div>
+  <div class="reste"><p class="lead">Au premier résumé, un agent perd déjà en moyenne <span class="accent">un tiers</span> des règles anti-triche de sa tâche (ProgramBench)</p>
+    <p class="lead ecart">Sur des sessions réelles (SWE-chat), ses consignes de conduite se perdent environ <span class="accent">6&nbsp;fois</span> plus que les specs</p>
+    <p class="meta ecart">Salle et al., « Benchmarks Are Surprisingly Compaction-Friendly », arXiv 2610.31778, préprint 2026 (S1)</p></div>
+  <aside class="notes">Et quand la fenêtre est pleine, l'outil la résume. C'est la compaction. Au premier résumé, un tiers des règles anti-triche part déjà. Les consignes sur comment travailler se perdent six fois plus que les specs. Ce qui se perd en premier, ce sont les règles.</aside>
+</section>
+
+<section class="ink centre">
+  <h2 class="h1" style="color:var(--on-dark)">Les scores tiennent<br>Les règles, <span class="accent">non</span></h2>
+  <p class="lead" style="margin-top:32px;max-width:900px">Pour les deux modèles à 1M testés, le seuil de compaction ne change pas le score de façon mesurable. Ce qui se perd n'existait que dans la conversation</p>
+  <p class="credit">S1, préprint 2026</p>
+  <aside class="notes">Le même papier montre autre chose : les benchmarks, eux, ne bougent pas. Pour les deux modèles à un million testés, le seuil de compaction ne change pas le score. Ce qui se perd, ce sont les contraintes qui n'existaient que dans la conversation. Le benchmark ne voit pas ce qui se perd.</aside>
+</section>
+
+<!-- 3. Où partent les tokens -->
+<section class="intercalaire">
+  <img class="dessin" src="design-system/images/dessins/sac.png" alt="" style="right:266px;top:150px;width:360px">
+  <span class="badge">03</span>
+  <h2 class="h1">Où partent<br>les <span class="accent">tokens</span></h2>
+  <aside class="notes">Troisième partie : où partent les tokens.</aside>
+</section>
+
+<section class="dechire-gauche">
+  <div class="tiers"><p class="eyebrow">Mesurer</p><h2 class="h1">Les preuves sont sur votre <span class="accent">disque</span></h2></div>
+  <div class="reste"><pre><span class="com"># un transcript par session</span>
+~/.claude/projects/*/*.jsonl
+
+<span class="mot">python3</span> -I exploration-cost.py --days <span class="str">14</span>
+<span class="mot">python3</span> -I context-sizes.py <span class="str">14</span>
+<span class="mot">python3</span> -I cout-pondere.py --days <span class="str">14</span></pre>
+    <p class="meta ecart">Lecture seule · 281 sessions · 14 jours · lien dans les sources</p></div>
+  <aside class="notes">Les preuves sont déjà sur votre disque : un transcript par session. Trois scripts Python, en lecture seule. Deux cent quatre-vingt-une sessions, quatorze jours. Le lien est dans les sources : vos chiffres sont à trois commandes. Deux mots pour la suite. Entré : le contexte de départ, puis ce qui s'ajoute à chaque réponse. Relu : tout ce qui repart, à chaque réponse.</aside>
+</section>
+
+<section class="chiffre">
+  <p class="stat">39&nbsp;%</p>
+  <p class="lead">de ce que ramènent les outils vient de l'exploration du code : lire, chercher, lister. Un quart de tout ce qui entre</p>
+  <p class="credit">Mesure M1</p>
+  <aside class="notes">Qu'est-ce qui remplit la fenêtre ? Trente-neuf pour cent de ce que ramènent les outils. Un quart de tout ce qui entre. C'est l'agent qui explore : il lit, il cherche, il liste.</aside>
+</section>
+
+<section class="chiffre">
+  <div class="duo"><div><p class="stat">5&nbsp;%</p><p class="meta">des lectures</p></div>
+    <div class="fragment"><p class="stat">39&nbsp;%</p><p class="meta">du volume lu</p></div></div>
+  <p class="lead ecart">162 lectures de plus de 5&nbsp;000&nbsp;tokens</p>
+  <p class="credit">Mesure M1</p>
+  <aside class="notes">Et dans l'exploration, quelques lectures pèsent tout. Cinq pour cent des lectures… [clic] … font trente-neuf pour cent du volume lu. Quelques gros fichiers, lus d'un bloc. Cent dix-sept sur cent soixante-deux, sans aucune borne.</aside>
+</section>
+
+<section class="meme">
+  <img src="assets/monstre-poulpe-colossal.jpg" alt="Gravure d'un poulpe colossal qui enlace un navire">
+  <p class="legende">1&nbsp;848 lignes de Kotlin</p>
+  <p class="credit">Pilote M1 (30 jours) · Pierre Denys de Montfort, « Poulpe colossal », domaine public, Wikimedia Commons</p>
+  <aside class="notes">Mille huit cent quarante-huit lignes de Kotlin. (2 s.) Le fichier que personne n'ose découper. Lu d'un bloc, il repartirait à chaque tour.</aside>
+</section>
+
+<section class="chiffre">
+  <p class="stat">36&nbsp;%</p>
+  <p class="lead">des sessions ouvertes dans le dossier qui contient mes projets, au-dessus des dépôts git (102 sur 281). Elles font 47&nbsp;% de la relecture</p>
+  <p class="credit">Mesure M1</p>
+  <aside class="notes">Deuxième cause : d'où on lance l'agent. Plus d'une session sur trois s'ouvre dans le dossier qui contient tous mes projets, au-dessus des dépôts. Elles font près de la moitié de la relecture. De là, l'agent ne charge ni les règles du dépôt, ni sa carte : il doit d'abord chercher où est le code.</aside>
+</section>
+
+<section>
+  <p class="eyebrow">Trois causes</p>
+  <h2 class="h2">Ce qui gonfle le <span class="accent">contexte</span></h2>
+  <table class="tableau">
+    <tr><th>Cause</th><th>Poids</th><th>Mesure</th></tr>
+    <tr><td class="fort">Gros fichiers lus d'un bloc</td><td>fort</td><td>5 % des lectures, 39 % du volume</td></tr>
+    <tr><td class="fort">Session hors du dépôt</td><td>moyen</td><td>36 % des sessions</td></tr>
+    <tr><td class="fort">Termes métier introuvables</td><td>faible</td><td>1 % de <code>grep</code> vides</td></tr>
+  </table>
+  <p class="credit">Poids : mesure M1. Cause 1 : les lectures, toutes tailles confondues, font 76,1 % des tokens d'un agent sur SWE-bench (SWE-Pruner, préprint 2026, S6). Causes 2 et 3 : aucun papier</p>
+  <aside class="notes">Trois causes, mesurées. Les gros fichiers : fort. Le périmètre : moyen. Les termes métier : faible. Sur SWE-bench, un papier trouve que les lectures font trois quarts des tokens d'un agent. Ce qui coûte, c'est ce qu'on laisse entrer.</aside>
+</section>
+
+<!-- 4. Le cimetière des outils -->
+<section class="intercalaire">
+  <img class="dessin" src="design-system/images/dessins/jizo.png" alt="" style="right:241px;top:150px;width:360px">
+  <span class="badge">04</span>
+  <h2 class="h1">Le cimetière<br>des <span class="accent">outils</span></h2>
+  <aside class="notes">Quatrième partie : le cimetière des outils.</aside>
+</section>
+
+<section class="blanc">
+  <p class="eyebrow">Deux outils essayés, un écarté sur dossier</p>
+  <h2 class="h2">Compresser après coup <span class="accent">perd</span></h2>
+  <div class="cartes">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;RTK&nbsp;”</h3><p>106 tokens gagnés en 25 jours, et un <code>diff</code> qui mentait</p><span class="tampon">NEXT!</span></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Headroom&nbsp;”</h3><p>Écarté sur dossier : compression avec perte, un processus tiers sur chaque requête</p><span class="tampon">NEXT!</span></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;Graphify&nbsp;”</h3><p>Même justesse, 4/4. Et +12&nbsp;% de contexte</p><span class="tampon">NEXT!</span></div>
+  </div>
+  <p class="credit">Mesures M1, outils (2026-11-15 au 2026-12-10)</p>
+  <aside class="notes">J'ai voulu compresser le problème. Trois pistes. RTK compactait la sortie des commandes : cent six tokens gagnés en vingt-cinq jours… et un diff réécrit qui mentait sur les lignes modifiées. Headroom, je ne l'ai pas installé : il compresse ce qui entre, avec perte, par un processus tiers, sur chaque requête. Graphify, un graphe du code : même justesse, douze pour cent de contexte en plus. Compresser après coup perd de l'information. Il faut ne pas faire entrer.</aside>
+</section>
+
+<section class="meme">
+  <img src="assets/applaudissements-art-cinema.gif" alt="Un public applaudit lentement, images d'actualités anciennes">
+  <p class="legende">106&nbsp;tokens</p>
+  <p class="credit">« Art Cinema », Kajetan Obarski, CC BY-SA 3.0 NL, Wikimedia Commons</p>
+  <aside class="notes">Je ne parle pas.</aside>
+</section>
+
+<!-- 5. Chérie, j'ai rétréci la fenêtre -->
+<section class="intercalaire">
+  <img class="dessin" src="design-system/images/dessins/bol-the.png" alt="" style="right:165px;top:150px;width:360px">
+  <span class="badge">05</span>
+  <h2 class="h1">Chérie, j'ai rétréci<br>la <span class="accent">fenêtre</span></h2>
+  <aside class="notes">Cinquième partie : chérie, j'ai rétréci la fenêtre.</aside>
+</section>
+
+<section class="dechire-gauche">
+  <div class="tiers"><p class="eyebrow">Ma fenêtre</p><h2 class="h1">Mon million, jamais <span class="accent">vu</span></h2></div>
+  <div class="reste"><p class="lead">Le « 1M » compacte déjà vers 367k (réglage <code>auto</code> à 400k)</p>
+    <p class="lead ecart">Mes sessions : médiane 72k, max 366k</p>
+    <p class="meta ecart">Doc « Model configuration » (D3) · M1, tailles</p></div>
+  <aside class="notes">Mon modèle tournait en un million de tokens. Mais ce million compacte déjà vers trois cent soixante-sept mille. Mon million, je ne l'ai jamais vu.</aside>
+</section>
+
+<section class="chiffre">
+  <p class="stat">26&nbsp;%</p>
+  <p class="lead">des sessions passent 200k. Ce qui dépasse 200k pèse 10&nbsp;% de la relecture</p>
+  <p class="credit">Mesure de l'orateur (M1, tailles). Justesse et longueur : Du et al., Findings of EMNLP 2025 (S4) ; Chroma, « Context Rot », rapport non relu par les pairs, 2025 (S5). Aucun seuil publié à 200k</p>
+  <aside class="notes">Une session sur quatre passe deux cent mille tokens. Ce qui dépasse pèse dix pour cent de la relecture. Ce n'est pas là que part le volume. Mais plus la fenêtre est pleine, moins le modèle est juste. Un papier et un rapport le mesurent, sans placer de seuil à deux cent mille. Deux cent mille, c'est une coupure pratique.</aside>
+</section>
+
+<section>
+  <p class="eyebrow">Un réglage par harnais</p>
+  <h2 class="h2">Fenêtre ramenée à <span class="accent">200k</span></h2>
+  <pre style="margin-top:32px"><span class="com">// ~/.claude/settings.json</span>
+"env": { "CLAUDE_CODE_DISABLE_1M_CONTEXT": <span class="str">"1"</span> }</pre>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px">
+    <div class="fragment"><p class="meta">OpenAI Codex (D7)</p><pre style="font-size:21px;margin-top:8px"><span class="com"># ~/.codex/config.toml</span>
+model_context_window = <span class="str">200000</span></pre></div>
+    <div class="fragment"><p class="meta">Mistral Vibe, seuil de compaction (D6, D8)</p><pre style="font-size:21px;margin-top:8px"><span class="com"># ~/.vibe/config.toml</span>
+[[models]]
+name = <span class="str">"mistral-large-4-0"</span>
+provider = <span class="str">"mistral"</span>
+auto_compact_threshold = <span class="str">200000</span></pre></div>
+  </div>
+  <aside class="notes">Alors, j'ai coupé. Une ligne de configuration, et la fenêtre fait deux cent mille tokens. [clic] Chez OpenAI, Codex a le même réglage : model_context_window. [clic] Chez Mistral, Vibe garde la fenêtre, mais compacte à deux cent mille, modèle par modèle. Le geste n'est pas lié à un éditeur américain. Chez Mistral, un éditeur européen, on garde la main sur ce que relit son agent.<br><br>Repères, si on me pose la question. Des modèles ouverts chinois codent tous les jours avec environ 128k : DeepSeek-V3 (128K), Kimi K2 (128K), GLM-4.5 (128K), Qwen3-235B-A22B (32K natifs, 131K avec YaRN). Papiers : Du et al., « Context Length Alone Hurts LLM Performance Despite Perfect Retrieval », Findings of EMNLP 2025 (S4) : la justesse baisse de 13,9 à 85 % avec la seule longueur. Hong, Troynikov, Huber, « Context Rot », Chroma, 2025, non relu (S5) : 18 modèles, la performance baisse avec la longueur, sans seuil. Salle et al., « Benchmarks Are Surprisingly Compaction-Friendly », préprint 2026 (S1) : la compaction perd les consignes de conduite. Aucun ne place de seuil à 200k : c'est une coupure pratique.</aside>
+</section>
+
+<section class="dechire-gauche">
+  <div class="tiers"><p class="eyebrow">Garde-fou</p><h2 class="h1">Même tarif, autre <span class="accent">geste</span></h2></div>
+  <div class="reste"><p class="body">« A 900k-token request is billed at the same per-token rate as a 9k-token request. » (D2)</p>
+    <p class="lead ecart">Le plafond me force à <span class="accent">relayer</span> avant que le contexte ne pourrisse</p>
+    <p class="meta ecart">Doc « Pricing » (D2) · context rot (D1)</p></div>
+  <aside class="notes">Attention : le plafond ne change pas le prix du token. Une requête de neuf cent mille tokens est facturée au même tarif par token qu'une de neuf mille. En revanche, il me force à relayer avant que le contexte ne pourrisse. Je reprends la main plus tôt.</aside>
+</section>
+
+<section class="schema">
+  <p class="eyebrow">Compaction contre relais</p>
+  <figure>
+    <svg viewBox="0 0 1180 520" role="img" aria-label="En haut, la compaction : une session longue résumée par l'outil, des règles perdues. En bas, le relais : l'état écrit dans un fichier, la session vidée, une session neuve qui recharge l'état et les règles intactes">
+      <g>
+        <text class="fort" x="0" y="40">Compaction</text><text x="0" y="74">subie, au moment choisi par l'outil</text>
+        <rect class="doux" x="0" y="100" width="520" height="70"/><text x="20" y="144">longue session</text>
+        <path class="trait" d="M540 135 h60"/><path class="trait" d="M588 123 l14 12 l-14 12"/>
+        <rect class="doux" x="620" y="100" width="200" height="70"/><text x="640" y="144">résumé</text>
+        <text class="fort" x="850" y="130" style="fill:var(--accent-text)">règles</text><text class="fort" x="850" y="164" style="fill:var(--accent-text)">perdues</text>
+      </g>
+      <g class="fragment">
+        <text class="fort" x="0" y="290">Relais</text><text x="0" y="324">choisi, au moment où je le décide</text>
+        <rect class="doux" x="0" y="350" width="340" height="70"/><text x="20" y="394">session</text>
+        <path class="trait" d="M360 385 h60"/><path class="trait" d="M408 373 l14 12 l-14 12"/>
+        <rect class="orange" x="440" y="350" width="200" height="70"/><text x="460" y="394" style="fill:var(--white)">fichier d'état</text>
+        <path class="trait" d="M660 385 h60"/><path class="trait" d="M708 373 l14 12 l-14 12"/>
+        <rect class="papier" x="740" y="350" width="260" height="70" style="stroke:var(--ink);stroke-width:3"/><text x="760" y="394">session neuve</text>
+        <text class="fort" x="1020" y="380">règles</text><text class="fort" x="1020" y="414">intactes</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="notes">Quand la fenêtre est pleine, il y a deux façons de continuer. La compaction : un résumé subi, des règles perdues, au moment choisi par l'outil. [clic] Le relais : je fais écrire l'état dans un fichier, je vide la session, une session neuve le relit, avec les règles du dépôt intactes. Mes règles ne vivent pas dans la conversation. Elles vivent dans un fichier.</aside>
+</section>
+
+<section class="meme">
+  <img src="assets/relais-osaka-2007.jpg" alt="Passage de témoin au relais 4 × 100 m">
+  <p class="credit">« Osaka07 D8A M4-100M Exchange », Eckhard Pecher (Arcimboldo), CC BY 2.5, Wikimedia Commons</p>
+  <aside class="notes">Je ne parle pas.</aside>
+</section>
+
+<!-- 6. Alléger et mesurer soi-même -->
+<section class="blanc">
+  <p class="eyebrow">Trois éditeurs</p>
+  <h2 class="h2">Ce qui se charge à chaque tour se <span class="accent">règle</span></h2>
+  <div class="cartes">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Claude Code&nbsp;”</h3><p><code>CLAUDE.md</code> sous 200&nbsp;lignes, l'essentiel seulement</p><p style="margin-top:24px;font:600 18px/1.3 var(--font-sans);letter-spacing:4px;text-transform:uppercase;color:var(--accent-text)">Anthropic</p></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Codex&nbsp;”</h3><p><code>AGENTS.md</code> plafonné à 32&nbsp;KiB par défaut (<code>project_doc_max_bytes</code>)</p><p style="margin-top:24px;font:600 18px/1.3 var(--font-sans);letter-spacing:4px;text-transform:uppercase;color:var(--accent-text)">OpenAI</p></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;Vibe&nbsp;”</h3><p><code>enabled_skills</code> : seules les skills listées se chargent</p><p style="margin-top:24px;font:600 18px/1.3 var(--font-sans);letter-spacing:4px;text-transform:uppercase;color:var(--accent-text)">Mistral</p></div>
+  </div>
+  <p class="credit">Docs des éditeurs lues le 2026-12-13 (D4, D5, D6)</p>
+  <aside class="notes">Les trois éditeurs donnent chacun un réglage sur ce qui se charge à chaque tour. Anthropic : le CLAUDE.md sous deux cents lignes. OpenAI : l'AGENTS.md de Codex, plafonné à trente-deux kilo-octets par défaut. Mistral : dans Vibe, enabled_skills ne charge que les skills listées. Ce qui se charge à chaque tour se relit à chaque tour.</aside>
+</section>
+
+<section class="blanc">
+  <p class="eyebrow">06 · Alléger et mesurer soi-même</p>
+  <h2 class="h2">Quatre gestes, sans rien <span class="accent">acheter</span></h2>
+  <div class="cartes quatre">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Lire borné&nbsp;”</h3><p>Au-delà de 300 lignes : <code>grep -n</code>, puis un extrait</p><img class="dessin" src="design-system/images/dessins/lanterne.png" alt=""></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;La carte d'abord&nbsp;”</h3><p>Carte et glossaire avant de chercher</p><img class="dessin" src="design-system/images/dessins/koi.png" alt=""></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;Ouvrir dans le dépôt&nbsp;”</h3><p>La session part du dépôt, pas d'au-dessus</p><img class="dessin" src="design-system/images/dessins/fuji.png" alt=""></div>
+    <div class="carte"><span class="badge">04</span><h3>“&nbsp;Relayer avant la compaction&nbsp;”</h3><p>L'état dans un fichier, <code>/clear</code>, une session neuve</p></div>
+  </div>
+  <p class="credit">Mesure M1 · Dessins : Shodo Studio</p>
+  <aside class="notes">Alléger et mesurer soi-même. Quatre gestes, sans rien acheter. Un : lire borné. Au-delà de trois cents lignes, grep -n, puis un extrait. Deux : la carte d'abord. La carte du dépôt et son glossaire, avant de chercher. Trois : ouvrir la session dans le dépôt, pas au-dessus. Quatre : relayer avant la compaction. L'état dans un fichier, la session vidée, une session neuve. Chacun répond à une mesure.</aside>
+</section>
+
+<section class="avant-apres">
+  <p class="eyebrow">Avant / après</p>
+  <h2 class="h2">Ce que la fenêtre à 200k <span class="accent">change</span></h2>
+  <div class="cols">
+    <div class="col"><p class="eyebrow">Avant</p><p class="stat">1&nbsp;232&nbsp;M</p><p class="meta">relus en 14 jours à 1M (M1)</p></div>
+    <div class="col apres"><p class="eyebrow">Après, estimé</p><p class="stat" style="font-size:88px;white-space:nowrap">−10 à −21&nbsp;%</p><p class="meta">de relecture : la part au-delà de 200k, puis de 150k (M1, tailles). À COMPLÉTER : mesure de suivi du 2026-12-26</p></div>
+  </div>
+  <aside class="notes">Est-ce que ça a marché ? Avant : un milliard deux cent trente-deux millions relus, avec une fenêtre d'un million. Après, un ordre de grandeur, estimé : entre dix et vingt et un pour cent de relecture en moins. Dix, c'est la part au-delà de deux cent mille. Vingt et un, au-delà de cent cinquante mille, puisque je relaie avant le plafond. La mesure de suivi viendra.</aside>
+</section>
+
+
+<!-- Le million sert -->
+<section class="dechire-gauche">
+  <div class="tiers"><p class="eyebrow">Le million sert</p><h2 class="h1">Lu une fois, le contexte long <span class="accent">gagne</span></h2></div>
+  <div class="reste"><p class="body"><strong>Retrouver une info isolée</strong> dans 1&nbsp;M de tokens : <span class="accent">100&nbsp;%</span> pour Claude Opus 4.7, Gemini 3.1 Pro, GPT-5.5.</p>
+    <p class="meta">Chow, arXiv 2605.02173, préprint 2026, corpus de chinois classique (S2)</p>
+    <p class="body ecart"><strong>Répondre sur des documents</strong> : contexte long <span class="accent">73,1&nbsp;%</span> de justes, RAG sémantique 65,4&nbsp;%, pour 26&nbsp;fois le coût en tokens par question</p>
+    <p class="meta">Hamilton et al., arXiv 2606.20898, préprint 2026, deux petits modèles, formation sécurité industrielle (S3)</p></div>
+  <aside class="notes">Alors, le million ne sert à rien ? Si. Deux cas où il gagne, mesurés. Retrouver une info isolée dans un million de tokens : cent pour cent, pour les meilleurs modèles. Répondre sur des documents lus une fois : le contexte long bat le RAG, soixante-treize contre soixante-cinq pour cent. Mais il coûte vingt-six fois plus de tokens par question. Le raisonnement en plusieurs sauts, lui, reste non résolu. Un gros corpus, une question, peu de tours : lu une fois, le contexte long gagne.</aside>
+</section>
+
+<!-- Chute -->
+<section class="noir">
+  <p class="stat barre">1 232 331 061</p>
+  <p class="lead" style="margin-top:28px">Celui-là, c'est le mien. Le vôtre est sur votre disque</p>
+  <aside class="notes">(Montrer le nombre barré, 2 s.) Celui-là, c'est le mien. Le vôtre est sur votre disque.</aside>
+</section>
+
+<section class="ink centre">
+  <h2 class="h1" style="color:var(--on-dark)">Le million sert à lire une fois<br>Pas à relire <span class="accent">31&nbsp;fois</span></h2>
+  <aside class="notes">(Lentement, en regardant la salle.) Le million sert à lire une fois. Pas à relire trente et une fois. (Silence, 2 s.)</aside>
+</section>
+
+<section class="couverture">
+  <img class="photo-orateur" src="assets/avatar2026-fondu.png" alt="Portrait de Valentin Dumas" style="width:230px;height:230px">
+  <p class="nom-merci">Valentin Dumas</p>
+  <p class="meta job-merci"><em>AI-augmented Software Crafter</em></p>
+  <h2 class="d-xl" style="margin-top:36px">Merci<br><span style="font-size:84px">de votre attention<span class="accent">.</span></span></h2>
+  <div class="qr-attente" style="left:984px">QR code<br>à venir</div>
+  <img class="logo-shodo logo-coin" src="assets/logo-shodo.png" alt="Shodo">
+  <aside class="notes">Merci. (Sourire. Attendre les applaudissements. Questions : voir l'encadré en fin de page.)</aside>
+</section>
+
+<!-- Annexes -->
+<section class="annexe">
+  <p class="eyebrow">Annexe · Sources</p>
+  <h2 class="h2">Bibliographie</h2>
+  <ol>
+    <li><strong>M1</strong> Mesures de l'orateur : <code>exploration-cost.py</code> et <code>context-sizes.py</code>, 14 jours finissant le 2026-12-12 à 04:50 (fenêtre à 1M), 281 sessions Claude Code, lecture seule sur les transcripts. À COMPLÉTER : URL des scripts. Pilote et outils écartés : étude du 2026-12-12 (non publiée).</li>
+    <li><strong>M2</strong> <code>cout-pondere.py</code>, même fenêtre : lecture de cache, écriture 1 h, coût pondéré.</li>
+    <li><strong>D1</strong> Anthropic, « Context windows », platform.claude.com/docs/en/build-with-claude/context-windows, lue le 2026-12-13.</li>
+    <li><strong>D2</strong> Anthropic, « Pricing », platform.claude.com/docs/en/about-claude/pricing, § Long context pricing, lue le 2026-12-13.</li>
+    <li><strong>D3</strong> Anthropic, « Model configuration », code.claude.com/docs/en/model-config, lue le 2026-12-13.</li>
+    <li><strong>D4</strong> Anthropic, « Manage costs effectively », code.claude.com/docs/en/costs, lue le 2026-12-13.</li>
+    <li><strong>D5</strong> OpenAI, Codex, « AGENTS.md », learn.chatgpt.com/docs/agent-configuration/agents-md, lue le 2026-12-13.</li>
+    <li><strong>D6</strong> Mistral, Vibe, « Configuration reference », docs.mistral.ai/vibe/code/cli/configuration-reference, lue le 2026-12-13.</li>
+    <li><strong>D7</strong> OpenAI, Codex, « Configuration Reference », learn.chatgpt.com/docs/config-file/config-reference, lue le 2026-12-13.</li>
+    <li><strong>D8</strong> Mistral, Vibe, « Admin config », docs.mistral.ai/vibe/code/cli/admin-config, lue le 2026-12-13.</li>
+    <li><strong>D9</strong> Fiches Hugging Face de DeepSeek-V3, Kimi-K2-Instruct, GLM-4.5 et Qwen3-235B-A22B (notes de la slide 30), lues le 2026-12-13.</li>
+    <li><strong>D10</strong> Anthropic, « Prompt caching with Claude », claude.com/blog/prompt-caching (slide 10), lu le 2026-12-14.</li>
+    <li><strong>S1</strong> J. Salle, H. Bhatnagar, M. Bethge, S. Abdelnabi, M. Andriushchenko, « Benchmarks Are Surprisingly Compaction-Friendly », arXiv:2610.31778, 2026, préprint.</li>
+    <li><strong>S2</strong> E. H. C. Chow, « Retrieval and Multi-Hop Reasoning in 1M-Token Context Windows: Evaluating LLMs on Classical Chinese Text », arXiv:2605.02173, 2026, préprint.</li>
+    <li><strong>S3</strong> A. Hamilton et al., « The Token Tax of Epistemic Accuracy: Comparing RAG and Long-Context Architectures for Document-Grounded Generative AI Applications », arXiv:2606.20898, 2026, préprint.</li>
+    <li><strong>S4</strong> Y. Du et al., « Context Length Alone Hurts LLM Performance Despite Perfect Retrieval », Findings of EMNLP 2025, arXiv:2510.05381.</li>
+    <li><strong>S5</strong> K. Hong, A. Troynikov, J. Huber, « Context Rot », rapport technique Chroma, 2025, trychroma.com/research/context-rot.</li>
+    <li><strong>S6</strong> Wang et al., « SWE-Pruner », arXiv:2601.16746, 2026, préprint.</li>
+    <li><strong>S7</strong> Wu et al., « TokenSelect: Efficient Long-Context Inference and Length Extrapolation for LLMs via Dynamic Token-Level KV Cache Selection », EMNLP 2025, table 8.</li>
+    <li><strong>S8</strong> Jason Li, « Long-context latency scaling: GPT vs Claude », Epoch AI, 2026, rapport non relu par les pairs, CC BY 4.0.</li>
+  </ol>
+  <aside class="notes">Annexe, montrée quelques secondes, consultable en ligne.</aside>
+</section>
+
+<section class="annexe">
+  <p class="eyebrow">Annexe · Crédits</p>
+  <h2 class="h2">Images</h2>
+  <ol>
+    <li>Washi, badges et dessins (lanterne, koïs, Fuji ; slide 35) : Shodo Studio, shodo.studio. Pinceaux et fond encre : Shodo. À COMPLÉTER : accord écrit de Shodo et de Shodo Studio avant publication.</li>
+    <li>Slide 3 : Buster Keaton, « Steamboat Bill, Jr. » (production Joseph Schenck et Buster Keaton, réalisation Charles Reisner), 1928, domaine public, Wikimedia Commons.</li>
+    <li>Slides 6, 12, 17, 24 et 27 : porteur sous un baluchon, rouleau déroulé, baluchon de rouleaux, trois jizō, bol de matcha qui déborde ; généré avec ChatGPT d'après le style des dessins de Shodo Studio.</li>
+    <li>Slide 11 : Carl Spitzweg, « Der Bücherwurm », vers 1850, domaine public, Wikimedia Commons.</li>
+    <li>Slide 21 : Pierre Denys de Montfort, « Poulpe colossal », domaine public, Wikimedia Commons.</li>
+    <li>Slide 26 : « Art Cinema », Kajetan Obarski, CC BY-SA 3.0 NL, Wikimedia Commons.</li>
+    <li>Slide 33 : « Osaka07 D8A M4-100M Exchange », Eckhard Pecher (Arcimboldo), CC BY 2.5, Wikimedia Commons.</li>
+    <li>Polices : Albert Sans, Gloock, JetBrains Mono, SIL Open Font License 1.1. Moteur : reveal.js, licence MIT.</li>
+  </ol>
+</section>
+
+<section class="annexe">
+  <p class="eyebrow">Annexe · Glossaire</p>
+  <h2 class="h2">Glossaire</h2>
+  <dl>
+    <dt>Token</dt><dd>Unité de texte que lit et écrit le modèle, environ trois quarts de mot en anglais, moins en français.</dd>
+    <dt>Fenêtre de contexte</dt><dd>Tout ce que le modèle relit à chaque requête, plafonné à 200 000 ou 1 000 000 de tokens selon le modèle et le réglage.</dd>
+    <dt>Entré</dt><dd>Le contexte de départ de chaque session, puis ce qui s'ajoute d'une réponse à la suivante : messages, fichiers lus, résultats d'outils.</dd>
+    <dt>Relu</dt><dd>Tokens renvoyés au modèle à chaque tour ; l'API est sans état.</dd>
+    <dt>Cache de prompt</dt><dd>Début de requête déjà vu, gardé par l'éditeur : le relire coûte 0,05× sur Opus 5.5, l'écrire 2× pour une heure. Froid après sa durée de vie.</dd>
+    <dt>Compaction</dt><dd>Résumé automatique de la conversation quand la fenêtre approche de son seuil.</dd>
+    <dt>Relais (handoff)</dt><dd>L'état du travail écrit dans un fichier, la session vidée, une session neuve qui le relit avec les règles du dépôt.</dd>
+    <dt>Context rot</dt><dd>Baisse de justesse et de rappel quand le contexte s'allonge.</dd>
+    <dt>RAG</dt><dd>Retrieval-augmented generation : seuls les passages utiles entrent dans le contexte.</dd>
+    <dt>Exploration</dt><dd>Lectures, <code>grep</code>, <code>find</code> lancés par l'agent pour trouver où travailler.</dd>
+    <dt>Préprint</dt><dd>Article déposé sur arXiv avant ou sans relecture par les pairs.</dd>
+  </dl>
+</section>
+
+</div></div>
+<script src="design-system/reveal/reveal.js"></script>
+<script src="design-system/reveal/notes.js"></script>
+<script>
+Reveal.initialize({ width: 1280, height: 720, margin: 0, center: false, hash: true,
+  controls: false, progress: true, transition: "none", pdfSeparateFragments: false, plugins: [RevealNotes] });
+// un gif repart du début quand sa slide s'affiche, pas au chargement de la page
+Reveal.on("slidechanged", e => e.currentSlide.querySelectorAll('img[src*=".gif"]')
+  .forEach(img => { img.src = img.src.split("?")[0] + "?t=" + Date.now(); }));
+</script>
+</body>
+</html>
