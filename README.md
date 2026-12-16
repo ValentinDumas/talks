@@ -16,6 +16,15 @@ I'm **Valentin Dumas**, a French software engineer, tech speaker, and open-sourc
 
 ## 🗂️ Talk Catalog
 
+### 🧯 J'ai licencié ma flotte d'agents IA (et gardé le harnais)
+
+Why I let a fleet of AI agents go after one evening, replayed from GitHub, and the four guards of the harness I
+kept: what they refuse, how often, and what they cost. Comes with three read-only scripts to measure your own.
+
+| Date | Event | Location | Resources |
+|------|-------|----------|-----------|
+| 2027 (CFP) | **Devoxx France 2027** | 📍 Paris, FR | [🖥️ Slides](https://valentindumas.github.io/talks/2027-devoxx-j-ai-licencie-ma-flotte-d-agents-ia/) · [📂 PDF, scripts & Source](./2027-devoxx-j-ai-licencie-ma-flotte-d-agents-ia/) |
+
 ### 🧭 Reprendre les rênes de son agent de code : mesurer et alléger ce qu'il relit
 
 Where the tokens of a coding agent go, measured over 14 days of real use, and why I cut my context window from
@@ -75,6 +84,14 @@ When your next hit is co-composed by an AI — an exploration of AI-powered musi
 | PDF exports | All talks |
 | Audio samples (MP3) | AI music talks |
 | [Excalidraw](https://excalidraw.com/) | Architecture diagrams |
+
+---
+
+## 📜 License
+
+Code (scripts, demos, samples) is under the [MIT License](./LICENSE). Fonts keep the SIL Open Font License and
+reveal.js its MIT license, both shipped next to them. Drawings, photos and other images belong to their authors,
+credited in each deck, and are not covered by the MIT License.
 
 ---
 

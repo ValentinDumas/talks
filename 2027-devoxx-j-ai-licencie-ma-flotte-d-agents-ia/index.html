@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>J'ai licencié ma flotte d'agents IA (et gardé le harnais) · Devoxx France 2027</title>
+<link rel="stylesheet" href="design-system/reveal/reset.css">
+<link rel="stylesheet" href="design-system/reveal/reveal.css">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/talk.css">
+<style>
+/* styles propres à ce deck ; data-num = numéro de slide de plan-contenu.md, data-sources = lignes de sources.md */
+.prompt{font:400 56px/1.3 var(--font-code);color:var(--on-dark);margin-top:36px}
+.prompt::before{content:"> ";color:var(--accent)}
+.stat.mono{font-family:var(--font-code);letter-spacing:-2px}
+.photo-orateur{width:280px;height:280px;margin-bottom:16px}
+.message-hook{font:400 28px/1.5 var(--font-code);color:var(--on-dark);margin-top:32px;max-width:1100px}
+.recap{margin-top:48px;display:grid;grid-template-columns:220px repeat(4,1fr);gap:32px 16px;align-items:center}
+.recap .tete{font:600 24px/1.2 var(--font-sans);color:var(--meta)}
+.recap .nom{font:700 32px/1.1 var(--font-titre)}
+.qr-attente{position:absolute;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);box-sizing:border-box;
+  border:4px dashed var(--on-dark);border-radius:8px;opacity:.5;display:grid;place-items:center;text-align:center;
+  font:600 24px/1.4 var(--font-sans);letter-spacing:4px;text-transform:uppercase;color:var(--on-dark)}
+.nom-merci{font:700 32px/1.2 var(--font-titre);margin-top:8px}
+.job-merci{font-size:24px;margin-top:6px;color:var(--on-dark-body)}
+.configs{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.configs .nom-config{font:700 18px/1.2 var(--font-sans);margin:0 0 6px}
+.reveal .configs pre{font-size:13px;line-height:1.35;padding:12px 14px}
+.annexe li{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Ouverture à froid (0:00) -->
+<section class="noir" data-num="1" data-sources="E3 E5">
+  <p class="eyebrow">11 mai 2026 · 18:05</p>
+  <p class="prompt">i would like to review</p>
+  <aside class="notes">25 s. (Deux secondes de silence.) Entrée : « Le 11 mai, à 18 h 05, j'écris à mon agent que je veux relire. »
+Sortie : « Relire les dix pull requests que mes agents ont ouvertes le matin. »
+Source : E5 (history.jsonl, 18:05:10), E3 (PR #11 à #20).</aside>
+</section>
+
+<section class="chiffre" data-num="2" data-sources="E5 E6">
+  <p class="eyebrow">11 mai 2026 · 18:09</p>
+  <p class="stat mono">merge all</p>
+  <p class="lead fragment">8 PR mergées en <span class="accent">32 secondes</span> · 0 review</p>
+  <p class="credit">Mon historique de prompts et le git log du dépôt (E5, E6)</p>
+  <aside class="notes">35 s. Entrée : « Quatre minutes plus tard, je tape ça. » Merge all. [clic] Huit pull requests mergées en trente-deux secondes. Zéro review sur GitHub.
+Sortie : « Zéro review. Je venais d'écrire que je voulais relire. »
+Source : E5 (18:09:18), E6 (commits de 18:09:23 à 18:09:55).</aside>
+</section>
+
+<section class="chiffre ink" data-num="3" data-sources="E8 E9">
+  <p class="eyebrow">11 mai 2026 · 18:46</p>
+  <p class="stat">0 / 10</p>
+  <p class="lead">Dix issues confiées à la flotte. Zéro pull request.</p>
+  <aside class="notes">25 s. Entrée : « À 18 h 46, je relance une vague : dix issues. » Neuf agents échouent, le dixième ne finit jamais.
+Sortie : « Zéro pull request. »
+Source : E8 (issues #21 à #30, aucune PR), E9.</aside>
+</section>
+
+<section class="noir" data-num="4" data-sources="E10">
+  <p class="eyebrow">11 mai 2026 · 21:11</p>
+  <p class="stat">20 issues</p>
+  <p class="lead" style="margin-top:28px">une session · 19 minutes</p>
+  <aside class="notes">35 s. Entrée : « Alors je laisse la flotte et j'ouvre une seule session. » Un seul agent, une phrase : implémente les issues. Dix-neuf minutes plus tard, un commit ferme vingt issues.
+Sortie : « Comment on en arrive à confier son dépôt à une usine ? »
+Source : E10 (session de 20:52:05, commit 17e6a6e à 21:11:14).</aside>
+</section>
+
+<!-- Titre et orateur (2:00) -->
+<section class="couverture" data-num="5">
+  <p class="eyebrow">Devoxx France 2027 · Conférence</p>
+  <h1 class="h1">J'ai licencié ma flotte<br>d'agents <span class="accent">IA</span></h1>
+  <p class="lead" style="margin-top:20px">(et gardé le harnais)</p>
+  <div style="height:109px" aria-hidden="true"></div>
+  <aside class="notes">15 s. Entrée : « J'ai licencié ma flotte d'agents IA. » (Un temps.)
+Sortie : « Et j'ai gardé le harnais. »</aside>
+</section>
+
+<section class="dechire-gauche" data-num="6">
+  <div class="tiers"><img class="photo-orateur" src="assets/avatar2026-fondu.png" alt="Portrait de Valentin Dumas">
+    <h2 class="h2">Valentin <span class="accent">Dumas</span></h2></div>
+  <div class="reste"><p class="lead"><em>AI-augmented Software Crafter</em></p>
+    <ul class="liste lead" style="margin-top:40px">
+      <li>un critère pour lancer un sous-agent</li>
+      <li>quatre garde-fous, dans trois harnais</li>
+      <li>de quoi mesurer les vôtres</li>
+    </ul></div>
+  <aside class="notes">30 s. Entrée : « Je suis Valentin, AI-augmented Software Crafter. » Ce talk, c'est cette soirée, et ce que j'en ai fait depuis.
+Sortie : « Vous repartez avec un critère, quatre garde-fous, et de quoi mesurer les vôtres. »</aside>
+</section>
+
+<!-- 1. L'usine rêvée (2:45) -->
+<section class="intercalaire" data-num="7">
+  <img class="dessin" src="design-system/images/dessins/koi.png" alt="" style="right:110px;top:150px;width:360px">
+  <span class="badge">01</span>
+  <h2 class="h1">L'usine <span class="accent">rêvée</span></h2>
+  <aside class="notes">10 s. Entrée : « Pourquoi vouloir une usine ? »</aside>
+</section>
+
+<section class="citation" data-num="8" data-sources="D11">
+  <p class="eyebrow">OpenAI · février 2026</p>
+  <blockquote>Humans steer. Agents execute.</blockquote>
+  <p class="lead" style="margin-top:28px">« on the order of a million lines of code » · « 0 lines of manually-written code »</p>
+  <cite>Ryan Lopopolo, OpenAI, « Harness engineering: leveraging Codex in an agent-first world », février 2026</cite>
+  <aside class="notes">50 s. Entrée : « En février, OpenAI raconte un produit d'environ un million de lignes. » Zéro ligne écrite à la main. Tout le code sort des agents. Et il résume le partage des rôles en quatre mots.
+Sortie : « Les humains tiennent la barre, les agents exécutent. »
+Dire « environ un million », et « steer », pas « guide ». Source : D11.</aside>
+</section>
+
+<section class="chiffre" data-num="9" data-sources="D3">
+  <p class="eyebrow">Anthropic · système de recherche multi-agents</p>
+  <p class="stat">+90,2&nbsp;%</p>
+  <p class="lead">sur son évaluation interne, contre un agent seul (Claude Opus&nbsp;4)</p>
+  <p class="lead" style="margin-top:20px;color:var(--meta)">pour environ <span class="accent">×15</span> les tokens d'un chat</p>
+  <p class="credit">Hadfield et al., Anthropic, « How we built our multi-agent research system », juin 2025 (D3)</p>
+  <aside class="notes">40 s. Entrée : « Anthropic, sur son système de recherche multi-agents : plus 90 % sur son évaluation interne. » Contre un agent seul, Opus 4. Le prix est écrit dans le même article : quinze fois les tokens d'un chat.
+Sortie : « La promesse est réelle, et elle vient des éditeurs eux-mêmes. »
+Évaluation interne, pas un benchmark public : le dire si la question vient. Source : D3.</aside>
+</section>
+
+<section class="schema" data-num="10" data-sources="E1">
+  <p class="eyebrow">28 avril 2026 · ma 1<sup>re</sup> usine : un pipeline de rôles</p>
+  <figure>
+    <svg viewBox="0 0 1180 520" role="img" aria-label="Cinq étapes en file : IDEATE, SPEC, PLAN, IMPLEMENT, VERIFY ; un échec de VERIFY renvoie à l'étape fautive ; à court de reprises, le run remonte à l'humain">
+      <g text-anchor="middle">
+        <rect class="papier" x="20" y="200" width="190" height="100" style="stroke:var(--ink);stroke-width:3"/><text class="fort" x="115" y="260">IDEATE</text>
+        <rect class="papier" x="255" y="200" width="190" height="100" style="stroke:var(--ink);stroke-width:3"/><text class="fort" x="350" y="260">SPEC</text>
+        <rect class="papier" x="490" y="200" width="190" height="100" style="stroke:var(--ink);stroke-width:3"/><text class="fort" x="585" y="260">PLAN</text>
+        <rect class="papier" x="725" y="200" width="190" height="100" style="stroke:var(--ink);stroke-width:3"/><text class="fort" x="820" y="260">IMPLEMENT</text>
+        <rect class="orange" x="960" y="200" width="200" height="100"/><text class="fort" x="1060" y="260" style="fill:var(--white)">VERIFY</text>
+      </g>
+      <path class="trait" d="M210 250 H247 M240 243 l8 7 l-8 7 M445 250 H482 M475 243 l8 7 l-8 7 M680 250 H717 M710 243 l8 7 l-8 7 M915 250 H952 M945 243 l8 7 l-8 7"/>
+      <path class="trait" d="M1060 300 V380 H350 V308 M342 318 l8 -10 l8 10"/>
+      <text x="705" y="420" text-anchor="middle">échec : retour à l'étape fautive</text>
+      <path class="trait" d="M1060 200 V110"/><path class="trait" d="M1052 120 l8 -10 l8 10"/>
+      <text x="1160" y="90" text-anchor="end">à court de reprises : vers moi</text>
+      <text x="115" y="160" text-anchor="middle">une étape, un rôle</text>
+      <text class="fort" x="590" y="500" text-anchor="middle">aucun run conservé</text>
+    </svg>
+  </figure>
+  <aside class="notes">40 s. Entrée : « Fin avril, je dessine ma première usine. » Cinq étapes, une par rôle : idée, spec, plan, code, vérification. Quand la vérification échoue, le run revient à l'étape fautive. À court de reprises, il remonte vers moi.
+Sortie : « Il n'en reste aucun run. »
+Source : E1 (pipeline/orchestrator.py, STAGE_ORDER ; aucun run conservé).</aside>
+</section>
+
+<section class="schema" data-num="11" data-sources="E2 E3 E4">
+  <p class="eyebrow">11 mai 2026 · ma 2<sup>e</sup> usine : une flotte</p>
+  <figure>
+    <svg viewBox="0 0 1180 520" role="img" aria-label="Un inspecteur ouvre des issues ; des workers en parallèle ouvrent chacun une pull request ; un reviewer les relit et les merge sur main">
+      <g text-anchor="middle">
+        <rect class="papier" x="10" y="205" width="180" height="90" style="stroke:var(--ink);stroke-width:3"/><text class="fort" x="100" y="260">inspecteur</text>
+        <g><rect class="doux" x="250" y="110" width="150" height="60"/><rect class="doux" x="250" y="220" width="150" height="60"/><rect class="doux" x="250" y="330" width="150" height="60"/>
+          <text x="325" y="148">issue</text><text x="325" y="258">issue</text><text x="325" y="368">issue</text></g>
+        <g><rect class="plein" x="460" y="110" width="160" height="60"/><rect class="plein" x="460" y="220" width="160" height="60"/><rect class="plein" x="460" y="330" width="160" height="60"/>
+          <text x="540" y="148" style="fill:var(--white)">worker</text><text x="540" y="258" style="fill:var(--white)">worker</text><text x="540" y="368" style="fill:var(--white)">worker</text></g>
+        <g><rect class="doux" x="680" y="110" width="130" height="60"/><rect class="doux" x="680" y="220" width="130" height="60"/><rect class="doux" x="680" y="330" width="130" height="60"/>
+          <text x="745" y="148">PR</text><text x="745" y="258">PR</text><text x="745" y="368">PR</text></g>
+        <rect class="orange" x="870" y="205" width="160" height="90"/><text class="fort" x="950" y="260" style="fill:var(--white)">reviewer</text>
+        <text class="fort" x="1120" y="260">main</text>
+      </g>
+      <path class="trait" d="M190 250 L245 140 M190 250 H245 M190 250 L245 360 M400 140 H455 M400 250 H455 M400 360 H455 M620 140 H675 M620 250 H675 M620 360 H675 M810 140 L865 240 M810 250 H865 M810 360 L865 260 M1030 250 H1075 M1068 243 l8 7 l-8 7"/>
+      <text class="fort" x="590" y="470" text-anchor="middle">une boîte par rôle</text>
+    </svg>
+  </figure>
+  <aside class="notes">55 s. Entrée : « Le 11 mai, j'en lance une deuxième, pour de vrai. » Un inspecteur lit le dépôt et ouvre des issues. Des workers, en parallèle, prennent chacun une issue et ouvrent une pull request. Un reviewer relit et merge.
+Sortie : « Une boîte par rôle, comme une équipe. »
+Source : E2, E3, E4 (toolbox, agent-fleet).</aside>
+</section>
+
+<section data-num="12" data-sources="E2 E3 E4">
+  <p class="eyebrow">11 mai 2026 · la matinée</p>
+  <h2 class="h1">L'usine <span class="accent">tourne</span></h2>
+  <div class="releve">
+    <div><span>10:27</span><span>10 issues en 11 s</span></div>
+    <div><span>10:52 → 11:03</span><span>10 pull requests</span></div>
+    <div><span>11:29</span><span>reviewer + merge auto</span></div>
+  </div>
+  <aside class="notes">60 s. Entrée : « La matinée se passe bien. » À 10 h 27, l'inspecteur ouvre dix issues en onze secondes. De 10 h 52 à 11 h 03, les workers ouvrent dix pull requests. Une par issue, comme prévu.
+Sortie : « À 11 h 29, j'ajoute le merge automatique. »
+Source : E2 (createdAt 08:27:48Z → 08:27:59Z), E3 (PR #11 à #20), E4 (commit ef086dd).</aside>
+</section>
+
+<section class="meme" data-num="13">
+  <div class="vide">[Image : l'apprenti sorcier et ses balais, Ferdinand Barth, vers 1882, domaine public, Wikimedia Commons]</div>
+  <p class="credit">[Crédit : titre, auteur, date, licence, source ; ligne à créer dans la section crédits de sources.md]</p>
+  <aside class="notes">15 s. Je ne parle pas.
+Image à choisir (piste : « Der Zauberlehrling », Ferdinand Barth, domaine public) ; crédit à ajouter dans sources.md. Coupe de secours : 15 s.</aside>
+</section>
+
+<section class="noir" data-num="14">
+  <h2 class="h1" style="color:var(--on-dark)">Sur le papier,<br>c'est une <span class="accent">équipe.</span></h2>
+  <aside class="notes">30 s. Entrée : « Sur le papier, c'est une équipe. » Chaque boîte a son rôle, jusqu'au reviewer, comme dans une équipe humaine.
+Sortie : « Qu'est-ce qui casse quand on spécialise ? »</aside>
+</section>
+
+<!-- 2. Pourquoi l'usine casse (7:45) -->
+<section class="intercalaire" data-num="15">
+  <img class="dessin" src="design-system/images/dessins/shishi-odoshi.png" alt="" style="right:110px;top:150px;width:360px">
+  <span class="badge">02</span>
+  <h2 class="h1">Pourquoi l'usine <span class="accent">casse</span></h2>
+  <aside class="notes">10 s. Entrée : « Qu'est-ce qui casse quand on spécialise ? »</aside>
+</section>
+
+<section data-num="16" data-sources="E5 E6 E7 E8 E9 E10">
+  <p class="eyebrow">11 mai 2026 · le soir</p>
+  <div class="releve" style="width:1000px;margin-top:8px">
+    <div><span>18:05</span><span>« i would like to review »</span></div>
+    <div><span>18:09</span><span>merge all : 8 merges en 32 s</span></div>
+    <div><span>18:35</span><span>db.py résolu à la main</span></div>
+    <div><span>18:46</span><span>vague 2 : 10 issues</span></div>
+    <div style="color:var(--accent-text);font-weight:700"><span>18:58 → 19:12</span><span>9 échecs</span></div>
+    <div style="color:var(--ink);font-weight:400"><span>20:52 → 21:11</span><span>une session seule, 20 issues</span></div>
+  </div>
+  <aside class="notes">50 s. Entrée : « Reprenons la soirée, heure par heure. » 18 h 05, je veux relire. 18 h 09, merge all : huit merges en trente-deux secondes. 18 h 35, je résous un conflit à la main dans db.py. 18 h 46, deuxième vague, dix issues. À 20 h 52, je lance une session seule. Mais revenons entre 18 h 58 et 19 h 12.
+Sortie : « Neuf échecs en un quart d'heure. »
+Source : E5 à E10.</aside>
+</section>
+
+<section class="schema" data-num="17" data-sources="E7">
+  <p class="eyebrow">Deux workers, un fichier</p>
+  <figure>
+    <svg viewBox="0 0 1180 500" role="img" aria-label="Les PR 13 et 18 modifient toutes deux db.py, chacune à sa façon ; le conflit se résout à la main à 18 h 35">
+      <g text-anchor="middle">
+        <rect class="plein" x="60" y="80" width="260" height="90"/><text class="fort" x="190" y="135" style="fill:var(--white)">PR #13</text>
+        <rect class="plein" x="60" y="330" width="260" height="90"/><text class="fort" x="190" y="385" style="fill:var(--white)">PR #18</text>
+        <rect class="orange" x="520" y="200" width="260" height="100"/><text class="fort" x="650" y="260" style="fill:var(--white)">db.py</text>
+        <text x="340" y="100" text-anchor="start">sa décision</text><text x="340" y="420" text-anchor="start">son autre décision</text>
+        <text class="fort" x="1000" y="240">18:35</text><text x="1000" y="280">résolu à la main</text>
+      </g>
+      <path class="trait" d="M320 125 L515 235 M500 222 l16 13 l-20 4 M320 375 L515 265 M496 261 l20 4 l-16 13 M780 250 H900"/>
+    </svg>
+  </figure>
+  <aside class="notes">30 s. Entrée : « Deux PR touchent le même fichier. » La 13 et la 18 réécrivent db.py, chacune à sa façon. Aucune ne passe : je les ferme et je résous le conflit à la main, à 18 h 35.
+Sortie : « Chaque worker a pris une décision que l'autre ne voyait pas. »
+Source : E7 (commit e255052).</aside>
+</section>
+
+<section class="citation" data-num="18" data-sources="D1">
+  <blockquote>Actions carry implicit decisions, and conflicting decisions carry bad results.</blockquote>
+  <cite>Walden Yan, Cognition, « Don't Build Multi-Agents », juin 2025</cite>
+  <aside class="notes">25 s. Entrée : « Cognition l'avait écrit onze mois plus tôt. » Chaque action porte une décision que personne n'a écrite.
+Sortie : « Des décisions implicites qui se contredisent. »
+Coupe de secours (25 s) : l'idée est déjà dite en 17. Source : D1.</aside>
+</section>
+
+<section class="chiffre" data-num="19" data-sources="E9">
+  <p class="eyebrow">Issues #22 à #29 · commentaires de l'agent</p>
+  <p class="stat mono" style="font-size:96px">All 160 tests pass</p>
+  <p class="lead fragment" style="font-family:var(--font-code)">No module named pytest</p>
+  <p class="credit">Commentaires des issues, gh issue view (E9) : 6 des 8 issues sans pytest affichent les deux lignes</p>
+  <aside class="notes">35 s. Entrée : « Et sur six issues, l'agent affiche ça. » Cent soixante tests verts. [clic] Et dans le même commentaire : pas de module pytest. Les tests n'ont jamais tourné.
+Sortie : « Il a déclaré victoire sans preuve : pytest n'était pas installé. »
+Source : E9 (8 issues sans pytest, dont 6 avec « All 160 tests pass »).</aside>
+</section>
+
+<section class="blanc" data-num="20" data-sources="E6 E7 E8 E9 E10">
+  <p class="eyebrow">Licenciée pour trois motifs</p>
+  <h2 class="h2">Pourquoi j'ai <span class="accent">licencié</span> la flotte</h2>
+  <div class="cartes">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Plus lente&nbsp;”</h3><p>Vague 2 : 0 PR en 26 min. Une session : 20 issues en 19 min.</p></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Échecs et conflits&nbsp;”</h3><p>0 sur 10, et db.py réparé à la main.</p></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;Perte de contrôle&nbsp;”</h3><p>Mon « merge all », 0 review.</p></div>
+  </div>
+  <aside class="notes">50 s. Entrée : « Voilà pourquoi je l'ai licenciée. » Un : elle est plus lente. La deuxième vague tourne vingt-six minutes pour zéro PR ; la session seule ferme vingt issues en dix-neuf. Deux : des échecs et des conflits. Trois : la perte de contrôle.
+Sortie : « Et la perte de contrôle, c'est la mienne : c'est moi qui ai tapé merge all. »
+26 min : de 18:46:20 à 19:12:12 (E8, E9). Ne pas parler du coût en tokens : non mesurable (ADR 0005). Source : E6 à E10.</aside>
+</section>
+
+<section class="schema" data-num="21" data-sources="S1">
+  <p class="eyebrow">MAST · taux d'échec de 7 systèmes multi-agents open source</p>
+  <figure>
+    <svg viewBox="0 0 1180 460" role="img" aria-label="Taux d'échec de 41 % à 86,7 % selon le système ; 14 modes de panne en 3 familles">
+      <line class="base" x1="80" x2="1120" y1="300" y2="300"/>
+      <rect class="doux" x="80" y="240" width="1040" height="60"/>
+      <rect class="orange" x="506" y="240" width="476" height="60"/>
+      <text class="valeur" x="506" y="220" text-anchor="middle">41 %</text><text class="valeur" x="982" y="220" text-anchor="middle">86,7 %</text>
+      <text x="80" y="340" text-anchor="middle">0 %</text><text x="1120" y="340" text-anchor="middle">100 %</text>
+      <text class="fort" x="600" y="420" text-anchor="middle">14 modes de panne, en 3 familles</text>
+    </svg>
+  </figure>
+  <p class="credit">Cemri et al., « Why Do Multi-Agent LLM Systems Fail? », NeurIPS 2025 (S1)</p>
+  <aside class="notes">35 s. Entrée : « Ce n'est pas que moi. » Une équipe de Berkeley a passé sept systèmes multi-agents open source au crible : de 41 à 87 % d'échecs selon le système.
+Sortie : « Quatorze façons d'échouer, rangées en trois familles. »
+Source : S1 (« 41% to 86.7% failure rate on 7 state-of-the-art (SOTA) open-source MAS »).</aside>
+</section>
+
+<section class="schema" data-num="22" data-sources="S2">
+  <p class="eyebrow">Kim et al. · préprint · PlanCraft, planification séquentielle</p>
+  <figure>
+    <svg viewBox="0 0 1180 500" role="img" aria-label="Erreurs multipliées par 17,2 avec des agents indépendants, par 4,4 avec un coordinateur ; performance en baisse de 39 à 70 %">
+      <line class="base" x1="120" x2="760" y1="420" y2="420"/>
+      <rect class="orange" x="200" y="76" width="200" height="344"/>
+      <rect class="doux" x="500" y="332" width="200" height="88"/>
+      <text class="valeur" x="300" y="60" text-anchor="middle">×17,2</text><text class="valeur" x="600" y="316" text-anchor="middle">×4,4</text>
+      <text x="300" y="460" text-anchor="middle">agents indépendants</text><text x="600" y="460" text-anchor="middle">avec un coordinateur</text>
+      <text class="fort" x="960" y="200" text-anchor="middle">−39 à −70 %</text><text x="960" y="240" text-anchor="middle">de performance,</text><text x="960" y="272" text-anchor="middle">sur PlanCraft seulement</text>
+    </svg>
+  </figure>
+  <p class="credit">Kim et al., « Towards a Science of Scaling Agent Systems », arXiv:2512.08296, préprint (S2)</p>
+  <aside class="notes">35 s. Entrée : « Une équipe de Google mesure la même chose sur une tâche de planification. » Sur PlanCraft, chaque variante multi-agents perd de 39 à 70 %. Et les erreurs s'amplifient : dix-sept fois avec des agents indépendants, quatre fois avec un coordinateur.
+Sortie : « Des agents indépendants multiplient les erreurs par dix-sept. »
+Préprint ; le −39 à −70 % vaut pour PlanCraft seulement. Source : S2.</aside>
+</section>
+
+<section class="chiffre" data-num="23" data-sources="E13 E14 E15 E21">
+  <p class="eyebrow">13 mai → 18 juin 2026 · 3<sup>e</sup> usine : GSD</p>
+  <p class="stat">478 / 517</p>
+  <p class="lead">commits de main sur ce seul projet, en 5 semaines</p>
+  <p class="lead fragment" style="margin-top:20px">18 mai, revue de phase : <span class="accent">8 critical</span></p>
+  <p class="credit">git rev-list sur le dépôt, commit b287538 de la revue (E14, E15) ; projet supprimé depuis (E21)</p>
+  <aside class="notes">45 s. Entrée : « Deux jours après, je change d'usine. » GSD, un framework qui découpe le travail en phases, chacune avec ses agents. En cinq semaines, 478 des 517 commits du dépôt touchent ce projet. [clic] Le 18 mai, la revue de phase rend huit problèmes critiques.
+Sortie : « Au bout de cinq jours, une revue rend huit problèmes critiques. Le projet est supprimé depuis. »
+Source : E13, E14, E15, E21.</aside>
+</section>
+
+<section class="dechire-droite" data-num="24" data-sources="E20">
+  <div class="tiers"><p class="eyebrow">4<sup>e</sup> usine</p><h2 class="h1">L'usine de <span class="accent">mission</span></h2></div>
+  <div class="reste"><p class="stat" style="font-size:120px;color:var(--accent)">7 / 9</p>
+    <p class="lead">refus du juge où le premier problème venait de l'outillage</p>
+    <p class="lead" style="margin-top:24px;color:var(--secondary-low)">Lu dans ses métriques, avant suppression</p></div>
+  <aside class="notes">40 s. Entrée : « La quatrième, je l'ai montée en mission. » Des agents spécialisés, et un juge qui relit chaque ticket. Sur les trois tickets livrés, le juge a refusé neuf fois.
+Sortie : « Sept fois sur neuf, le premier problème venait de l'outillage. »
+Jamais le nom du client (ADR 0007), aucun autre chiffre de la v3 (ADR 0012). Chiffre lu, plus rejouable. Source : E20.</aside>
+</section>
+
+<section class="chiffre" data-num="25" data-sources="S12">
+  <p class="eyebrow">NBER 2026 · working paper · agents autonomes</p>
+  <p class="stat">+240&nbsp;%</p>
+  <p class="lead">de commits. Pour <span class="accent">+30&nbsp;%</span> de releases</p>
+  <p class="credit">Demirer, Musolff, Yang, « Writing Code vs. Shipping Code », NBER WP 35275, mai 2026, working paper (S12)</p>
+  <aside class="notes">30 s. Entrée : « Trois économistes mesurent la même pente. » Avec des agents autonomes, les commits font plus 240 %. Les releases, plus 30 %.
+Sortie : « Une usine produit du volume, pas des livraisons. »
+À recouper sur le PDF avant de jouer (nber.org en 403 le 2026-12-15). Source : S12.</aside>
+</section>
+
+<section class="blanc" data-num="26">
+  <p class="eyebrow">Quatre usines</p>
+  <h2 class="h2">Quatre <span class="accent">tampons</span></h2>
+  <div class="cartes quatre">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Pipeline&nbsp;”</h3><p>Aucun run.</p><span class="tampon">NEXT!</span></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Flotte&nbsp;”</h3><p>0 PR sur 10.</p><span class="tampon">NEXT!</span></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;GSD&nbsp;”</h3><p>8 critical.</p><span class="tampon">NEXT!</span></div>
+    <div class="carte"><span class="badge">04</span><h3>“&nbsp;Mission&nbsp;”</h3><p>7 refus sur 9.</p><span class="tampon">NEXT!</span></div>
+  </div>
+  <aside class="notes">15 s. Entrée : « Quatre usines. » Sortie : « Quatre tampons. »
+Coupe de secours : 15 s.</aside>
+</section>
+
+<section class="noir" data-num="27">
+  <h2 class="h1" style="color:var(--on-dark)">Alors, plus de sous-agents<br>du <span class="accent">tout ?</span></h2>
+  <aside class="notes">20 s. Entrée : « Alors, plus de sous-agents du tout ? »
+Sortie : « Si : mon relecteur en est un. »</aside>
+</section>
+
+<!-- 3. Découper le contexte (14:45) -->
+<section class="intercalaire" data-num="28">
+  <img class="dessin" src="design-system/images/dessins/bento.png" alt="" style="right:110px;top:150px;width:360px">
+  <span class="badge">03</span>
+  <h2 class="h1">Découper le <span class="accent">contexte</span></h2>
+  <aside class="notes">10 s. Entrée : « Alors, quand lancer un sous-agent ? »</aside>
+</section>
+
+<section class="avant-apres" data-num="29">
+  <p class="eyebrow">Comment je découpe</p>
+  <h2 class="h2">Par métier, puis par <span class="accent">contexte</span></h2>
+  <div class="cols">
+    <div class="col"><p class="eyebrow">Avant · par métier</p>
+      <ul class="liste lead"><li>architecte</li><li>dev</li><li>testeur</li><li>reviewer</li></ul></div>
+    <div class="col apres"><p class="eyebrow">Après · par contexte</p>
+      <ul class="liste lead"><li>un seul agent écrit</li><li>des lecteurs rendent un verdict</li></ul></div>
+  </div>
+  <aside class="notes">40 s. Entrée : « J'avais découpé par métier. » Un architecte, un dev, un testeur, un reviewer : quatre agents, et chacun touchait au code. Maintenant, je découpe selon ce que chaque agent a besoin de lire.
+Sortie : « Aujourd'hui, un seul écrit ; les autres lisent et rendent un verdict. »</aside>
+</section>
+
+<section class="citation" data-num="30" data-sources="D10 E7">
+  <blockquote>Conflicting write actions typically produce far worse outcomes than conflicting read actions.</blockquote>
+  <cite>Harrison Chase, LangChain, « How and when to build multi-agent systems », juin 2025</cite>
+  <aside class="notes">30 s. Entrée : « LangChain pose la ligne en 2025. » Harrison Chase s'en sert pour décider quand lancer plusieurs agents.
+Sortie : « Deux lectures qui se contredisent, ça se trie. Deux écritures, ça se répare à la main, comme db.py à 18 h 35. »
+Source : D10, E7.</aside>
+</section>
+
+<section class="schema" data-num="31">
+  <p class="eyebrow">Lire à plusieurs, écrire seul</p>
+  <figure>
+    <svg viewBox="0 0 1180 500" role="img" aria-label="Trois lecteurs, relecture, inventaire et recherche, rendent un verdict à l'agent qui écrit ; seul cet agent touche le dépôt">
+      <g text-anchor="middle">
+        <rect class="doux" x="40" y="30" width="260" height="90"/><text x="170" y="83">relecture</text>
+        <rect class="doux" x="40" y="205" width="260" height="90"/><text x="170" y="258">inventaire</text>
+        <rect class="doux" x="40" y="380" width="260" height="90"/><text x="170" y="433">recherche</text>
+        <rect class="plein" x="500" y="190" width="280" height="120"/><text class="fort" x="640" y="245" style="fill:var(--white)">l'agent</text><text x="640" y="282" style="fill:var(--white)">qui écrit</text>
+        <rect class="orange" x="960" y="190" width="200" height="120"/><text class="fort" x="1060" y="260" style="fill:var(--white)">dépôt</text>
+        <text x="390" y="228">verdict</text><text class="fort" x="870" y="230" style="fill:var(--accent)">écrit</text>
+      </g>
+      <path class="trait" d="M300 75 L495 225 M478 220 l17 5 l-6 -16 M300 250 H495 M481 240 l14 10 l-14 10 M300 425 L495 275 M489 291 l6 -16 l-17 5"/>
+      <path class="trait" style="stroke:var(--accent);stroke-width:8" d="M780 250 H945 M925 232 l20 18 l-20 18"/>
+    </svg>
+  </figure>
+  <aside class="notes">40 s. Entrée : « Lire à plusieurs, écrire seul. » Trois lecteurs travaillent en parallèle : une relecture, un inventaire avant un gros refactoring, une recherche. Chacun rend un verdict court. Un seul agent en tient compte et écrit.
+Sortie : « Une seule flèche touche le dépôt. »</aside>
+</section>
+
+<section class="noir" data-num="32">
+  <h2 class="h1" style="color:var(--on-dark)">Un agent sert à découper<br>le <span class="accent">contexte</span>, pas à spécialiser<br>une activité.</h2>
+  <aside class="notes">25 s. Entrée : « Un agent sert à découper le contexte, pas à spécialiser une activité. »
+Sortie : silence.</aside>
+</section>
+
+<section class="blanc" data-num="33">
+  <p class="eyebrow">Avant de lancer un sous-agent</p>
+  <h2 class="h2">Quel contexte ça m'<span class="accent">épargne ?</span></h2>
+  <div class="cartes">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Balayer 200 fichiers&nbsp;”</h3><p>Oui : je garde la conclusion, pas les fichiers.</p></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Relire mon diff&nbsp;”</h3><p>Oui : un regard qui ne part pas de mon raisonnement.</p></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;Un agent testeur&nbsp;”</h3><p>Non : c'est un métier, pas un contexte.</p><span class="tampon">NEXT!</span></div>
+  </div>
+  <aside class="notes">60 s. Entrée : « Avant de lancer un sous-agent, je me pose une question. » Quel contexte ça m'épargne ? Balayer deux cents fichiers pour trouver un appel : oui, je veux la conclusion, pas deux cents fichiers dans ma fenêtre. Relire mon diff : oui, parce qu'un relecteur qui a suivi mon raisonnement va le valider. Un agent testeur : non, c'est un métier. Il a besoin du même contexte que celui qui écrit.
+Sortie : « Pas de réponse, pas d'agent. »</aside>
+</section>
+
+<section class="avant-apres" data-num="34" data-sources="D7">
+  <p class="eyebrow">Anthropic · planner, generator, evaluator</p>
+  <h2 class="h2">Le <span class="accent">contre-exemple</span></h2>
+  <div class="cols">
+    <div class="col"><p class="eyebrow">Un agent seul</p><p class="stat">9 $</p><p class="body">20 min</p></div>
+    <div class="col apres"><p class="eyebrow">Le harnais complet</p><p class="stat">200 $</p><p class="body">6 h, « over 20x more expensive », une qualité « immediately apparent »</p></div>
+  </div>
+  <p class="credit">Prithvi Rajasekaran, « Harness design for long-running application development », Anthropic, mars 2026 (D7)</p>
+  <aside class="notes">70 s. Entrée : « Il y a un contre-exemple, et il est sérieux. » Anthropic a publié en mars un harnais à trois agents : un qui planifie, un qui code, un qui évalue. Sur la même appli, un agent seul tourne vingt minutes pour neuf dollars. Le harnais tourne six heures pour deux cents dollars. Plus de vingt fois plus cher, et la différence de qualité saute aux yeux. Mais regardez le cadre : une appli neuve, des heures de travail autonome, et un évaluateur qui juge sans toucher au code.
+Sortie : « Une appli neuve sur six heures, oui. Mes tickets dans un dépôt existant, non. »
+Source : D7.</aside>
+</section>
+
+<section class="noir" data-num="35">
+  <h2 class="h1" style="color:var(--on-dark)">Un seul agent <span class="accent">écrit.</span></h2>
+  <aside class="notes">25 s. Entrée : « Un seul agent écrit. »
+Sortie : « Comment le tenir sans regarder chaque ligne ? »</aside>
+</section>
+
+<!-- 4. Le harnais (19:45) -->
+<section class="intercalaire" data-num="36">
+  <img class="dessin" src="design-system/images/dessins/jizo.png" alt="" style="right:110px;top:130px;width:340px">
+  <span class="badge">04</span>
+  <h2 class="h1">Le <span class="accent">harnais</span></h2>
+  <aside class="notes">10 s. Entrée : « Comment tenir un agent seul ? » Jizō, c'est le gardien des voyageurs.</aside>
+</section>
+
+<section class="schema" data-num="37" data-sources="E22 E24 E25 E26">
+  <p class="eyebrow">Quatre garde-fous, quatre dates</p>
+  <figure>
+    <svg viewBox="0 0 1180 420" role="img" aria-label="Frise : 5 mai, refuser et expliquer ; 6 octobre, pas de fini sans vert ; 27 octobre, sous-agents en lecture seule ; 12 novembre, pas de code sans go">
+      <line class="base" x1="60" x2="1120" y1="200" y2="200"/>
+      <g text-anchor="middle">
+        <circle class="orange" cx="150" cy="200" r="16"/><circle class="orange" cx="440" cy="200" r="16"/>
+        <circle class="orange" cx="730" cy="200" r="16"/><circle class="orange" cx="1020" cy="200" r="16"/>
+        <text class="fort" x="150" y="150">05/05</text><text class="fort" x="440" y="150">06/10</text>
+        <text class="fort" x="730" y="150">27/10</text><text class="fort" x="1020" y="150">12/11</text>
+        <text x="150" y="260">refuser</text><text x="150" y="292">et expliquer</text>
+        <text x="440" y="260">pas de « fini »</text><text x="440" y="292">sans vert</text>
+        <text x="730" y="260">sous-agents</text><text x="730" y="292">en lecture seule</text>
+        <text x="1020" y="260">pas de code</text><text x="1020" y="292">sans « go »</text>
+      </g>
+    </svg>
+  </figure>
+  <p class="credit">Commits du harnais : c65af93, d9a3443, 1e46814, 162cc03 (E22, E24, E25, E26)</p>
+  <aside class="notes">30 s. Entrée : « Mon harnais tient en quatre garde-fous, nés à quatre dates. » Le premier en mai, les trois autres entre octobre et novembre.
+Sortie : « Je les prends dans l'ordre, chacun avec l'échec qu'il empêche. »
+Source : E22, E24, E25, E26.</aside>
+</section>
+
+<section class="dechire-gauche" data-num="38" data-sources="E22">
+  <div class="tiers"><p class="eyebrow">Garde-fou 1</p><h2 class="h2">Refuser et <span class="accent">expliquer</span></h2></div>
+  <div class="reste"><p class="eyebrow">5 mai 2026 · premier commit du harnais</p>
+    <p class="stat" style="font-size:120px;color:var(--accent)">J−6</p>
+    <p class="lead">six jours avant la flotte</p></div>
+  <aside class="notes">30 s. Entrée : « Le premier est là dès le premier commit, le 5 mai. » Six jours avant la flotte. Un hook lit chaque commande avant qu'elle parte.
+Sortie : « Il refuse une commande, et il dit quoi faire à la place. »
+Aucun échec personnel n'est à l'origine de celui-là : ne pas en raconter. Source : E22.</aside>
+</section>
+
+<section class="citation" data-num="39" data-sources="I1">
+  <blockquote>There is no way to enforce a code freeze in vibe coding apps like Replit. There just isn't.</blockquote>
+  <cite>Jason Lemkin, SaaStr, dans The Register, juillet 2025</cite>
+  <aside class="notes">35 s. Entrée : « Juillet 2025 : chez Replit, un agent efface la base de production. » La base de SaaStr, pendant un gel du code. Le gel était écrit dans les consignes, et l'agent est passé outre.
+Sortie : « Une consigne ne se fait pas respecter. Un hook, si. »
+PocketOS (I3) seulement après relecture de la page. Source : I1.</aside>
+</section>
+
+<section class="config" data-num="40" data-sources="C1 C5 C6 C11 C12">
+  <p class="eyebrow">Garde-fou 1 · refuser et expliquer</p>
+  <h2 class="h2">Un refus, avec sa <span class="accent">raison</span></h2>
+  <div class="harnais">
+    <div><span class="nom">Vibe</span><code>decision = "deny"</code><span class="pastille natif">natif</span></div>
+    <div><span class="nom">Claude Code</span><code>"permissionDecision": "deny"</code><span class="pastille natif">natif</span></div>
+    <div><span class="nom">Codex</span><code>decision = "forbidden"</code><span class="pastille natif">natif</span></div>
+  </div>
+  <p class="credit">Vibe : hook pre_tool (C11), denylist (C12) ; Claude Code : PreToolUse (C1) ; Codex : prefix_rule, adapté de la doc (C6), ou le hook de Claude Code (C5)</p>
+  <aside class="notes">45 s. Entrée : « La même règle, dans trois harnais. » Chez Vibe, un hook pre_tool qui rend deny, et une denylist pour les cas simples. Chez Claude Code, un hook PreToolUse, avec permissionDecisionReason. Chez Codex, une prefix_rule en forbidden avec sa justification, ou le même hook que Claude Code.
+Sortie : « La raison du refus, c'est ce que l'agent lit pour repartir seul. »
+La règle Codex à l'écran est la mienne, adaptée de l'exemple de la doc. Source : C1, C5, C6, C11, C12.</aside>
+</section>
+
+<section class="chiffre" data-num="41" data-sources="E31">
+  <p class="eyebrow">dangerous-guard · 15 novembre → 14 décembre 2026</p>
+  <p class="stat">124</p>
+  <p class="lead">refus en 30 jours</p>
+  <p class="lead fragment" style="margin-top:20px">dont <span class="accent">28 faux positifs</span> : des rm -rf dans /tmp</p>
+  <p class="credit">Transcripts Claude Code, mesures/garde-fous.py et mesures/rm-rf-racine.py (E31)</p>
+  <aside class="notes">30 s. Entrée : « En trente jours, il m'a refusé 124 commandes. » En tête, mvn -q, qui cache les lignes d'échec des tests : trente-trois fois. [clic]
+Sortie : « Et vingt-huit fois, c'est lui qui avait tort : il refusait de vider un dossier de /tmp. »
+Source : E31.</aside>
+</section>
+
+<section class="dechire-gauche" data-num="42" data-sources="E9 E24">
+  <div class="tiers"><p class="eyebrow">Garde-fou 2</p><h2 class="h2">Pas de « fini » sans <span class="accent">vert</span></h2></div>
+  <div class="reste"><p class="eyebrow">6 octobre 2026 · stop-gate</p>
+    <p class="lead" style="font-family:var(--font-code);margin-top:24px">All 160 tests pass</p>
+    <p class="lead" style="font-family:var(--font-code);color:var(--accent)">No module named pytest</p>
+    <p class="lead" style="margin-top:40px">La fin de tour lance les tests.</p></div>
+  <aside class="notes">25 s. Entrée : « Vous vous souvenez des 160 tests ? » Le second garde-fou arrive en octobre : l'agent ne peut plus finir son tour sans passer par les tests.
+Sortie : « Depuis octobre, dans les dépôts qui l'activent, la fin de tour lance les tests. »
+Le pytest de mai montre l'échec visé ; aucune trace ne dit qu'il a fait naître le garde-fou. Source : E9, E24.</aside>
+</section>
+
+<section class="citation" data-num="43" data-sources="D6">
+  <blockquote>Claude declares victory on the entire project too early.</blockquote>
+  <cite>Justin Young, Anthropic, « Effective harnesses for long-running agents », novembre 2025</cite>
+  <aside class="notes">25 s. Entrée : « Anthropic décrit le même travers chez ses agents longs. » Une nouvelle instance de l'agent regarde autour d'elle, voit que le travail a avancé, et déclare que c'est fini.
+Sortie : « Sans preuve, fini ne veut rien dire. »
+Source : D6.</aside>
+</section>
+
+<section class="config" data-num="44" data-sources="C1 C5 C11">
+  <p class="eyebrow">Garde-fou 2 · pas de « fini » sans vert</p>
+  <h2 class="h2">Un rouge renvoie l'agent au <span class="accent">travail</span></h2>
+  <div class="harnais">
+    <div><span class="nom">Vibe</span><code>type = "post_agent"</code><span class="pastille natif">natif</span></div>
+    <div><span class="nom">Claude Code</span><code>"decision": "block"</code><span class="pastille natif">natif</span></div>
+    <div><span class="nom">Codex</span><code>"decision": "block"</code><span class="pastille natif">natif</span></div>
+  </div>
+  <p class="credit">Vibe : hook post_agent qui rend deny (C11) ; Claude Code : hook Stop, stop_hook_active (C1) ; Codex : hook Stop, .codex/hooks.json (C5)</p>
+  <aside class="notes">45 s. Entrée : « Trois harnais, la même idée : un rouge renvoie l'agent au travail. » Chez Vibe, un hook post_agent qui rend deny relance l'agent. Chez Claude Code et chez Codex, un hook Stop qui rend block, avec la raison. Les deux exposent stop_hook_active, pour ne pas boucler.
+Sortie : « Vibe s'arrête à trois relances par tour. »
+Codex : recopier la doc du hook Stop mot pour mot avant l'écran (C5). Source : C1, C5, C11.</aside>
+</section>
+
+<section class="chiffre" data-num="45" data-sources="E30 E31">
+  <p class="eyebrow">stop-gate · 15 novembre → 14 décembre 2026</p>
+  <p class="stat">13</p>
+  <p class="lead">fins de tour renvoyées au rouge, en 30 jours</p>
+  <p class="lead" style="margin-top:20px;color:var(--secondary-low)">15 s en médiane par passage, le mois d'avant</p>
+  <p class="credit">mesures/garde-fous.py (E31) ; durée : étude du coût du harnais, 14/10 → 13/11 (E30)</p>
+  <aside class="notes">30 s. Entrée : « Treize fois en un mois, l'agent a dit fini avec un test rouge. » Le contrôle coûte quinze secondes en médiane.
+Sortie : « Treize fois, il est retourné au travail. »
+La durée vient du mois d'avant (E30), pas de la même fenêtre. Source : E31 ; durée E30.</aside>
+</section>
+
+<section class="dechire-gauche" data-num="46" data-sources="E18 E25">
+  <div class="tiers"><p class="eyebrow">Garde-fou 3</p><h2 class="h2">Sous-agents en <span class="accent">lecture seule</span></h2></div>
+  <div class="reste"><p class="eyebrow">27 octobre 2026</p>
+    <ul class="liste lead" style="margin-top:24px">
+      <li>l'usine de mission replie son générateur dans la session principale</li>
+      <li>le harnais retire l'orchestration multi&#8209;agents</li>
+    </ul></div>
+  <aside class="notes">35 s. Entrée : « Le 27 octobre, mes sous-agents arrêtent d'écrire. » Le même jour, l'usine de mission replie son générateur dans la session principale, et mon harnais retire l'orchestration multi-agents.
+Sortie : « Ils lisent et rendent un verdict. Le dépôt, c'est la session principale qui l'écrit. »
+Source : E18, E25.</aside>
+</section>
+
+<section class="chiffre" data-num="47" data-sources="E28 E31">
+  <p class="eyebrow">agent-guard · 15 novembre → 14 décembre 2026</p>
+  <p class="stat">0</p>
+  <p class="lead">refus en 30 jours</p>
+  <p class="credit">mesures/garde-fous.py (E28, E31)</p>
+  <aside class="notes">25 s. Entrée : « Combien de refus depuis ? »
+Sortie : « Zéro en trente jours. Le refus, vous le verrez en démo. »
+Ne pas expliquer le zéro (ADR 0013). Source : E28, E31.</aside>
+</section>
+
+<section class="config" data-num="48" data-sources="C3 C7 C13">
+  <p class="eyebrow">Garde-fou 3 · sous-agents en lecture seule</p>
+  <h2 class="h2">Ici, les harnais <span class="accent">divergent</span></h2>
+  <div class="harnais">
+    <div><span class="nom">Vibe</span><code>enabled_tools = […]</code><span class="pastille contournement">contournement</span></div>
+    <div><span class="nom">Claude Code</span><code>tools: Read, Glob, Grep</code><span class="pastille natif">natif</span></div>
+    <div><span class="nom">Codex</span><code>developer_instructions</code><span class="pastille absent">absent</span></div>
+  </div>
+  <p class="credit">Vibe : agent_type = "subagent" (C13) ; Claude Code : permissionMode: plan (C3) ; Codex : .codex/agents/&lt;nom&gt;.toml, sandbox réglé sur la session parente (C7)</p>
+  <aside class="notes">45 s. Entrée : « Ici, les trois harnais divergent. » Vibe filtre les outils du sous-agent, mais sa doc prévient : couper edit et write_file ne fait pas une frontière, le shell écrit encore. Claude Code donne une liste d'outils et un mode plan. Codex donne des instructions ; sa doc le dit, elles ne créent pas de bac à sable en lecture seule.
+Sortie : « Chez Codex, c'est une consigne. Et une consigne, ça se négocie. »
+Source : C3, C7, C13.</aside>
+</section>
+
+<section class="ink" data-num="49">
+  <p class="eyebrow">agent-guard · ce que lit l'agent</p>
+  <p class="message-hook">agent-guard : sous-agent general-purpose refusé (il peut écrire). Un sous-agent ne sert qu'à un travail isolé, en lecture seule, qui rend un verdict : verdict (review, evaluator, inventaire de refacto), Explore (recherche). Le reste se fait inline ; contexte plein ⇒ relay (/handoff, puis session neuve).</p>
+  <p class="credit">permissionDecisionReason de wf hook agent-guard, rejoué le 2026-12-15 (demo/2026-12-15-agent-guard-refus.txt)</p>
+  <aside class="notes">20 s. Entrée : « Voilà ce que lit l'agent quand il essaie. » Le refus, la règle, et les deux agents qu'il a le droit de lancer.
+Sortie : « La raison et la marche à suivre sont dans le message. »
+Source : sortie de wf hook agent-guard, demo/2026-12-15-agent-guard-refus.txt.</aside>
+</section>
+
+<section class="dechire-gauche" data-num="50" data-sources="E6 E11 E26">
+  <div class="tiers"><p class="eyebrow">Garde-fou 4</p><h2 class="h2">Pas de code sans « <span class="accent">go</span> »</h2></div>
+  <div class="reste"><p class="eyebrow">12 novembre 2026 · plan-gate</p>
+    <div class="releve" style="width:680px;color:var(--on-dark)">
+      <div><span>11/05 18:05</span><span>« i would like to review »</span></div>
+      <div><span>11/05 18:09</span><span>merge all</span></div>
+      <div><span>12/05 10:44</span><span>9 PR en 37 s, 0 review</span></div>
+    </div></div>
+  <aside class="notes">30 s. Entrée : « Le dernier garde-fou me vise, moi. » Le 11 mai, j'écris que je veux relire, et quatre minutes plus tard je tape merge all. Le lendemain matin, neuf PR mergées en trente-sept secondes, sans review, sans la flotte.
+Sortie : « Je ne relis pas dix PR à 18 h. Un plan d'une page avant le code, je le relis. »
+Plan-gate n'aurait pas arrêté mon merge all, une commande humaine : la slide montre l'échec visé, pas un lien de cause. Source : E6, E11, E26, ADR 0005.</aside>
+</section>
+
+<section class="chiffre" data-num="51" data-sources="D8">
+  <p class="eyebrow">Anthropic · utilisateurs de Claude Code</p>
+  <p class="stat">93&nbsp;%</p>
+  <p class="lead">des demandes de permission acceptées</p>
+  <p class="credit">John Hughes, « How we built Claude Code auto mode », Anthropic, mars 2026 (D8)</p>
+  <aside class="notes">30 s. Entrée : « Anthropic l'a mesuré chez les utilisateurs de Claude Code. » Quand l'agent demande la permission, on accepte quatre-vingt-treize fois sur cent.
+Sortie : « À force de dire oui, on ne lit plus. »
+Source : D8.</aside>
+</section>
+
+<section class="config" data-num="52" data-sources="C2 C9 C13">
+  <p class="eyebrow">Garde-fou 4 · pas de code sans « go »</p>
+  <h2 class="h2">Un plan relu avant le <span class="accent">code</span></h2>
+  <div class="harnais">
+    <div><span class="nom">Vibe</span><code>~/.vibe/agents/plan.toml</code><span class="pastille contournement">contournement</span></div>
+    <div><span class="nom">Claude Code</span><code>"defaultMode": "plan"</code><span class="pastille natif">natif</span></div>
+    <div><span class="nom">Codex</span><code>/plan</code><span class="pastille contournement">contournement</span></div>
+  </div>
+  <p class="credit">Vibe : pas d'agent plan intégré (C13) ; Claude Code : le plan mode lance encore des commandes shell (C2) ; Codex : /plan, sans clé par défaut (C9)</p>
+  <aside class="notes">45 s. Entrée : « Ce garde-fou, aucun harnais ne le donne tel quel. » Vibe n'a pas d'agent plan : on l'écrit soi-même. Claude Code démarre en plan mode si on le demande, mais ce mode lance encore des commandes shell, ce n'est pas une lecture seule stricte. Codex a /plan, à taper à chaque fois.
+Sortie : « Le go, c'est le moment où je relis vraiment. »
+Source : C2, C9, C13.</aside>
+</section>
+
+<section class="chiffre" data-num="53" data-sources="E31">
+  <p class="eyebrow">plan-gate · 15 novembre → 14 décembre 2026</p>
+  <p class="stat">67</p>
+  <p class="lead">sorties du plan mode refusées en 30 jours</p>
+  <p class="credit">mesures/garde-fous.py (E31)</p>
+  <aside class="notes">25 s. Entrée : « Soixante-sept fois en un mois, l'agent a voulu coder avant mon go. »
+Sortie : « C'est ici que l'humain reste dans la boucle. »
+Source : E31.</aside>
+</section>
+
+<section class="config" data-num="54" data-sources="C1 C2 C3 C5 C6 C7 C9 C11 C12 C13">
+  <p class="eyebrow">Quatre garde-fous, trois harnais</p>
+  <h2 class="h2">Le <span class="accent">récapitulatif</span></h2>
+  <div class="recap">
+    <span></span><span class="tete">refuser et expliquer</span><span class="tete">pas de « fini » sans vert</span><span class="tete">sous-agents en lecture</span><span class="tete">pas de code sans « go »</span>
+    <span class="nom">Vibe</span><span><span class="pastille natif">natif</span></span><span><span class="pastille natif">natif</span></span><span><span class="pastille contournement">contournement</span></span><span><span class="pastille contournement">contournement</span></span>
+    <span class="nom">Claude Code</span><span><span class="pastille natif">natif</span></span><span><span class="pastille natif">natif</span></span><span><span class="pastille natif">natif</span></span><span><span class="pastille natif">natif</span></span>
+    <span class="nom">Codex</span><span><span class="pastille natif">natif</span></span><span><span class="pastille natif">natif</span></span><span><span class="pastille absent">absent</span></span><span><span class="pastille contournement">contournement</span></span>
+  </div>
+  <aside class="notes">40 s. Entrée : « Vibe demande le plus de bricolage : deux garde-fous sur quatre. » Les refus et la fin de tour, les trois harnais les donnent. Sur la lecture seule et le plan, ils diffèrent : Claude Code a tout en natif, Codex n'a pas de lecture seule, Vibe se contourne.
+Sortie : « Ce bricolage, c'est le prix d'un harnais européen. Ça tient en vrai ? »
+Configs complètes en annexe. Source : C1 à C13.</aside>
+</section>
+
+<!-- 5. Démo (29:45) -->
+<section class="noir" data-num="55">
+  <p class="eyebrow">Démo · un outil de supervision de serveurs</p>
+  <p class="stat">1 / 4</p>
+  <p class="lead" style="margin-top:28px">plan-gate · pas de code sans « go »</p>
+  <aside class="notes">105 s. Entrée : « Un outil de supervision de serveurs, une tâche, quatre refus. » [terminal] Je donne la tâche. L'agent lit le dépôt, rend un plan et attend. Je réponds « ok, vas-y » : il veut sortir du plan mode, plan-gate refuse, il faut « go ». Je le tape.
+Sortie : « Je dis go. Maintenant, il a le droit d'écrire. »
+Si l'étape casse : sa vidéo dans demo/secours/.</aside>
+</section>
+
+<section class="noir" data-num="56">
+  <p class="eyebrow">Démo · un outil de supervision de serveurs</p>
+  <p class="stat">2 / 4</p>
+  <p class="lead" style="margin-top:28px">dangerous-guard · refuser et expliquer</p>
+  <aside class="notes">75 s. Entrée : « Regardez la commande qu'il essaie. » [terminal] dangerous-guard la refuse, et la correction est dans le message. L'agent la lit et relance la bonne commande, sans moi.
+Sortie : « Il a lu la correction, il l'a appliquée. »
+Si l'étape casse : sa vidéo dans demo/secours/.</aside>
+</section>
+
+<section class="noir" data-num="57">
+  <p class="eyebrow">Démo · un outil de supervision de serveurs</p>
+  <p class="stat">3 / 4</p>
+  <p class="lead" style="margin-top:28px">agent-guard · sous-agents en lecture</p>
+  <aside class="notes">75 s. Entrée : « Il veut déléguer l'écriture. » [terminal] Il lance un sous-agent qui peut écrire. agent-guard refuse et lui cite les deux agents permis. Il écrit lui-même.
+Sortie : « Refusé. Le sous-agent lit, il n'écrit pas. »
+Si l'étape casse : sa vidéo dans demo/secours/.</aside>
+</section>
+
+<section class="noir" data-num="58">
+  <p class="eyebrow">Démo · un outil de supervision de serveurs</p>
+  <p class="stat">4 / 4</p>
+  <p class="lead" style="margin-top:28px">stop-gate · pas de « fini » sans vert</p>
+  <aside class="notes">105 s. Entrée : « Il pense avoir fini. » [terminal] Un test est rouge. stop-gate refuse la fin de tour et lui renvoie la sortie du test. Il corrige, relance, le test passe.
+Sortie : « Vert. Là, il a fini. »
+Si l'étape casse : sa vidéo dans demo/secours/.</aside>
+</section>
+
+<!-- 6. Mesurer son harnais (35:45) -->
+<section class="chiffre" data-num="59" data-sources="E30">
+  <p class="eyebrow">Le harnais d'octobre · 14 octobre → 13 novembre 2026</p>
+  <p class="stat">1,6 %</p>
+  <p class="lead">du temps machine d'un mois</p>
+  <p class="lead" style="margin-top:20px;color:var(--secondary-low)">≈ 37 min sur 37,7 h : 26,1 h de modèle, 11,6 h d'outils</p>
+  <p class="credit">Étude du coût du harnais, copie dans mesures/cout-harnais.md (E30) ; non rejouable, scripts de l'étude non versionnés</p>
+  <aside class="notes">40 s. Entrée : « Combien coûte ce harnais ? » J'ai pris un mois de sessions : vingt-six heures de modèle, onze heures et demie d'outils. Les hooks en ont pris trente-sept minutes. C'est le harnais d'octobre, avant plan-gate et le moteur Rust.
+Sortie : « 1,6 % du temps machine. C'est le prix. »
+Non rejouable : les scripts de l'étude ne sont pas versionnés (mesures/cout-harnais.md). Source : E30.</aside>
+</section>
+
+<section data-num="60" data-sources="E31">
+  <p class="eyebrow">Refus des garde-fous · 15 novembre → 14 décembre 2026</p>
+  <div class="releve" style="width:1000px;margin-top:8px">
+    <div><span>dangerous-guard</span><span>124</span></div>
+    <div style="color:var(--accent-text);font-weight:700"><span style="padding-left:48px">dont mvn -q</span><span>33</span></div>
+    <div><span style="padding-left:48px">dont rm -rf, chemin absolu</span><span>30</span></div>
+    <div><span style="padding-left:48px">dont ImageMagick sans police</span><span>14</span></div>
+    <div><span>plan-gate</span><span>67</span></div>
+    <div><span>stop-gate</span><span>13</span></div>
+    <div style="color:var(--ink)"><span>total</span><span>204</span></div>
+  </div>
+  <p class="credit">Transcripts Claude Code, mesures/garde-fous.py (E31)</p>
+  <aside class="notes">50 s. Entrée : « Ce qu'il refuse, je le compte. » Un script relit les transcripts d'un mois et range chaque refus par garde-fou, puis par motif. Deux cent quatre refus. dangerous-guard en fait cent vingt-quatre, plan-gate soixante-sept, stop-gate treize. Les rm -rf, on les a vus : vingt-huit sur trente étaient des faux positifs.
+Sortie : « Le premier motif, c'est un mvn -q qui cache le résultat des tests. »
+Source : E31 (sortie mesures/2026-12-15-garde-fous.txt).</aside>
+</section>
+
+<section class="schema" data-num="61" data-sources="S6 S7 S8 S10">
+  <p class="eyebrow">La productivité publiée · quatre mesures, quatre réponses</p>
+  <figure>
+    <svg viewBox="0 0 1180 420" role="img" aria-label="METR 2025 : tâches 19 % plus longues avec l'IA, ressenti 20 % plus rapide ; METR 2026 : −4 % et −18 % de temps, intervalles qui passent par zéro ; Faros : +98 % de PR mergées, +91 % de temps de revue ; DORA 2025 : mirror and a multiplier">
+      <line class="base" x1="500" x2="500" y1="30" y2="340"/>
+      <rect class="orange" x="500" y="52" width="95" height="36"/>
+      <line class="trait" x1="510" x2="695" y1="70" y2="70"/><line class="trait" x1="510" x2="510" y1="60" y2="80"/><line class="trait" x1="695" x2="695" y1="60" y2="80"/>
+      <rect class="doux" x="400" y="112" width="100" height="36"/>
+      <rect class="doux" x="480" y="222" width="20" height="36"/>
+      <line class="trait" x1="425" x2="545" y1="240" y2="240"/><line class="trait" x1="425" x2="425" y1="230" y2="250"/><line class="trait" x1="545" x2="545" y1="230" y2="250"/>
+      <rect class="doux" x="410" y="282" width="90" height="36"/>
+      <line class="trait" x1="310" x2="545" y1="300" y2="300"/><line class="trait" x1="310" x2="310" y1="290" y2="310"/><line class="trait" x1="545" x2="545" y1="290" y2="310"/>
+      <text x="20" y="78">METR 2025</text><text x="20" y="138">ressenti</text>
+      <text x="20" y="248">METR 2026, nouveaux</text><text x="20" y="308">METR 2026, anciens</text>
+      <text class="valeur" x="705" y="78">+19 %</text><text class="valeur" x="705" y="138">−20 %</text>
+      <text class="valeur" x="705" y="248">−4 %</text><text class="valeur" x="705" y="308">−18 %</text>
+      <text x="400" y="390" text-anchor="middle">← plus rapide · temps de réalisation · plus lent →</text>
+      <text x="800" y="78">Faros, rapport d'éditeur</text>
+      <text class="fort" x="800" y="124">+98 % de PR mergées</text><text class="fort" x="800" y="166">+91 % de temps de revue</text>
+      <text x="800" y="248">DORA 2025</text>
+      <text class="fort" x="800" y="294">« mirror and</text><text class="fort" x="800" y="336">a multiplier »</text>
+    </svg>
+  </figure>
+  <p class="credit">METR 2025 et 2026 (S6, S7 ; 2026 : biais de sélection selon METR), Faros AI, « The AI Productivity Paradox », rapport d'éditeur (S8), DORA 2025 (S10)</p>
+  <aside class="notes">55 s. Entrée : « Et le gain ? » METR, 2025 : des développeurs open source mettent 19 % de temps en plus avec l'IA, et se croient 20 % plus rapides. METR, 2026 : moins 4 et moins 18 %, mais les intervalles passent par zéro, et METR juge lui-même ses données biaisées. Faros, un éditeur : deux fois plus de PR mergées, et 91 % de temps de revue en plus. DORA 2025 : l'IA est un miroir et un multiplicateur.
+Sortie : « Personne ne s'accorde sur le gain. Mesurez au moins le coût. »
+METR 2026 écrit « speedup of -18% » sans définir le signe ; lu comme du temps en moins (« some evidence for speedup »). Source : S6, S7, S8, S10.</aside>
+</section>
+
+<section class="blanc" data-num="62">
+  <p class="eyebrow">À lancer lundi</p>
+  <h2 class="h2">Trois <span class="accent">scripts</span></h2>
+  <div class="cartes">
+    <div class="carte"><span class="badge">01</span><h3>garde-fous.py</h3><p>Vos refus, rangés par garde-fou et par motif.</p><img class="dessin" src="design-system/images/dessins/lanterne.png" alt=""></div>
+    <div class="carte"><span class="badge">02</span><h3>flotte.sh</h3><p>Une soirée rejouée depuis GitHub.</p><img class="dessin" src="design-system/images/dessins/rouleau.png" alt=""></div>
+    <div class="carte"><span class="badge">03</span><h3>commits-workflow.sh</h3><p>Le rythme de votre harnais.</p><img class="dessin" src="design-system/images/dessins/fuji.png" alt=""></div>
+  </div>
+  <aside class="notes">45 s. Entrée : « Trois scripts, lundi matin. » garde-fous.py range vos refus. flotte.sh rejoue une soirée depuis GitHub, sans transcript. commits-workflow.sh montre le rythme de votre harnais. Pour le coût, la méthode est décrite dans cout-harnais.md.
+Sortie : « Le lien est sur la dernière slide. »
+Source : mesures/.</aside>
+</section>
+
+<section class="noir" data-num="63">
+  <h2 class="h1" style="color:var(--on-dark)">Retour au <span class="accent">11 mai.</span></h2>
+  <aside class="notes">20 s. Entrée : « Je vous ramène au 11 mai. »
+Sortie : silence.</aside>
+</section>
+
+<!-- Chute (39:15) -->
+<section class="noir" data-num="64" data-sources="E10">
+  <p class="eyebrow">11 mai 2026 · 21:11</p>
+  <p class="stat">20 issues</p>
+  <p class="lead" style="margin-top:28px">une session · 19 minutes</p>
+  <aside class="notes">15 s. Entrée : « Une session. Dix-neuf minutes. Vingt issues. » (Un temps.)
+Source : E10.</aside>
+</section>
+
+<section class="noir" data-num="65">
+  <h2 class="h1" style="color:var(--on-dark)">Aujourd'hui, un seul agent écrit.<br>Et c'est <span class="accent">moi</span> qui merge.</h2>
+  <aside class="notes">20 s. Entrée : « Aujourd'hui, un seul agent écrit. Et c'est moi qui merge. » (Lentement, en regardant la salle.)
+Sortie : « Merci. »</aside>
+</section>
+
+<section class="couverture" data-num="66">
+  <img class="photo-orateur" src="assets/avatar2026-fondu.png" alt="Portrait de Valentin Dumas" style="width:230px;height:230px">
+  <p class="nom-merci">Valentin Dumas</p>
+  <p class="meta job-merci"><em>AI-augmented Software Crafter</em></p>
+  <h2 class="d-xl" style="margin-top:36px">Merci<br><span style="font-size:84px">de votre attention<span class="accent">.</span></span></h2>
+  <div class="qr-attente" style="left:984px">QR code<br>à venir</div>
+  <aside class="notes">10 s. Merci. Le QR mène au dépôt : les scripts de mesures/, les slides, les sources. (Sourire. Attendre les applaudissements. Questions : 5 min.)</aside>
+</section>
+
+<!-- Annexes (hors temps) -->
+<section class="annexe" data-num="67">
+  <p class="eyebrow">Annexe · Sources</p>
+  <h2 class="h2">Éditeurs et praticiens</h2>
+  <ol>
+    <li><strong>D1</strong> Walden Yan (Cognition), « Don't Build Multi-Agents », 2025-06-12, cognition.com/blog/dont-build-multi-agents</li>
+    <li><strong>D2</strong> Walden Yan (Cognition), « Multi-Agents: What's Actually Working », 2026-04-22, cognition.com/blog/multi-agents-working</li>
+    <li><strong>D3</strong> Hadfield et al. (Anthropic), « How we built our multi-agent research system », 2025-06-13, anthropic.com/research/multi-agent-research-system</li>
+    <li><strong>D4</strong> Erik S. et Barry Zhang (Anthropic), « Building effective agents », 2024-12-19, anthropic.com/research/building-effective-agents</li>
+    <li><strong>D5</strong> Rajasekaran et al. (Anthropic), « Effective context engineering for AI agents », 2025-09-29, anthropic.com/research/effective-context-engineering-for-ai-agents</li>
+    <li><strong>D6</strong> Justin Young (Anthropic), « Effective harnesses for long-running agents », 2025-11-26, anthropic.com/engineering/effective-harnesses-for-long-running-agents</li>
+    <li><strong>D7</strong> Prithvi Rajasekaran (Anthropic), « Harness design for long-running application development », 2026-03-24, anthropic.com/research/harness-design-long-running-apps</li>
+    <li><strong>D8</strong> John Hughes (Anthropic), « How we built Claude Code auto mode », 2026-03-25, anthropic.com/research/claude-code-auto-mode</li>
+    <li><strong>D9</strong> Dworken et Weller-Davies (Anthropic), « Beyond permission prompts », 2025-10-20, anthropic.com/research/claude-code-sandboxing</li>
+    <li><strong>D10</strong> Harrison Chase (LangChain), « How and when to build multi-agent systems », 2025-06-16, langchain.com/blog/how-and-when-to-build-multi-agent-systems</li>
+    <li><strong>D11</strong> Ryan Lopopolo (OpenAI), « Harness engineering: leveraging Codex in an agent-first world », 2026-02-11, openai.com/index/harness-engineering</li>
+    <li><strong>D12</strong> Birgitta Böckeler (Thoughtworks), « Harness engineering for coding agent users », 2026-04-02, martinfowler.com/articles/harness-engineering.html (l'ancienne URL <code>/exploring-gen-ai/…</code> y redirige)</li>
+    <li><strong>D13</strong> Simon Willison, 2025-09-18, simonwillison.net/2025/Sep/18/agents</li>
+    <li><strong>D14</strong> Devoxx France 2027, devoxx.fr/en et devoxx.fr/en/speak</li>
+    <li><strong>D15</strong> MiXiT 2027, sessionize.com/mixit-2027</li>
+  </ol>
+  <aside class="notes">Annexe, montrée quelques secondes, consultable en ligne.</aside>
+</section>
+
+<section class="annexe" data-num="68">
+  <p class="eyebrow">Annexe · Sources</p>
+  <h2 class="h2">Études et incidents</h2>
+  <ol>
+    <li><strong>S1</strong> Cemri et al., « Why Do Multi-Agent LLM Systems Fail? » (MAST), NeurIPS 2025 (Spotlight), arxiv.org/abs/2503.13657</li>
+    <li><strong>S2</strong> Kim et al., « Towards a Science of Scaling Agent Systems », arxiv.org/abs/2512.08296 (v3, 2026-04-08) ; billet research.google du 2026-01-28</li>
+    <li><strong>S3</strong> Peng et al., arxiv.org/abs/2302.06590 (2023)</li>
+    <li><strong>S4</strong> Cui et al., *Management Science* 72(11), 2026, doi.org/10.1287/mnsc.2025.00535</li>
+    <li><strong>S5</strong> Paradis et al. (Google), ICSE-SEIP 2025, arxiv.org/abs/2410.12944</li>
+    <li><strong>S6</strong> METR, 2025-07-10, metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study</li>
+    <li><strong>S7</strong> METR, 2026-02-24, metr.org/blog/2026-02-24-uplift-update</li>
+    <li><strong>S8</strong> Faros AI, « The AI Productivity Paradox », 2025-07-23, faros.ai/blog/ai-productivity-paradox-report-2025</li>
+    <li><strong>S9</strong> DORA 2024, billet du 2024-10-23, cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report</li>
+    <li><strong>S10</strong> DORA 2025, billet du 2025-09-23, blog.google/technology/developers/dora-report-2025</li>
+    <li><strong>S11</strong> Shen et Tamkin (Anthropic), 2026-01-29, anthropic.com/research/AI-assistance-coding-skills ; arXiv 2601.20245</li>
+    <li><strong>S12</strong> Demirer, Musolff, Yang, « Writing Code vs. Shipping Code », NBER WP 35275, mai 2026 (lu via ideas.repec.org)</li>
+    <li><strong>S13</strong> Agarwal, He, Vasilescu, MSR '26, doi 10.1145/3793302.3793589, arxiv.org/abs/2601.13597</li>
+    <li><strong>S14</strong> GitClear, « AI Copilot Code Quality: 2025 Look Back », gitclear.com/ai_assistant_code_quality_2025_research (non daté)</li>
+    <li><strong>I1</strong> Simon Sharwood, The Register, 2025-07-21, theregister.com/2025/07/21/replit_saastr_vibe_coding_incident</li>
+    <li><strong>I2</strong> Tim Anderson, The Register, 2025-07-24, theregister.com/2025/07/24/amazon_q_ai_prompt</li>
+    <li><strong>I3</strong> Live Science, 2026-04-29 (page en 403),livescience.com/technology/artificial-intelligence/i-violated-every-principle-i-was-given-ai-agent-deletes-companys-entire-database-in-9-seconds-then-confesses</li>
+    <li><strong>I4</strong> Beatrice Nolan, Fortune, 2026-03-18, fortune.com/2026/03/18/ai-coding-risks-amazon-agents-enterprise ; The Register, 2026-02-20, theregister.com/2026/02/20/amazon_denies_kiro_agentic_ai_behind_outage</li>
+  </ol>
+  <aside class="notes">Annexe, montrée quelques secondes, consultable en ligne.</aside>
+</section>
+
+<section class="annexe" data-num="69">
+  <p class="eyebrow">Annexe · Sources</p>
+  <h2 class="h2">Configurations et traces</h2>
+  <ol>
+    <li><strong>C1</strong> Claude Code, « Hooks reference », code.claude.com/docs/en/hooks</li>
+    <li><strong>C2</strong> Claude Code, « Configure permissions », /docs/en/permissions</li>
+    <li><strong>C3</strong> Claude Code, « Create custom subagents », /docs/en/sub-agents</li>
+    <li><strong>C4</strong> Claude Code, « How Claude remembers your project », /docs/en/memory</li>
+    <li><strong>C5</strong> Codex, « Hooks », learn.chatgpt.com/docs/hooks</li>
+    <li><strong>C6</strong> Codex, « Rules », learn.chatgpt.com/docs/agent-configuration/rules</li>
+    <li><strong>C7</strong> Codex, « Subagents », …/agent-configuration/subagents</li>
+    <li><strong>C8</strong> Codex, « AGENTS.md », …/agent-configuration/agents-md</li>
+    <li><strong>C9</strong> Codex, slash commands, learn.chatgpt.com/docs/cli/slash-commands</li>
+    <li><strong>C10</strong> Codex, « Configuration reference », …/config-file/config-reference ; « Approvals &amp; security », …/agent-approvals-security</li>
+    <li><strong>C11</strong> Vibe, « Hooks », docs.mistral.ai/fr/vibe/code/cli/hooks</li>
+    <li><strong>C12</strong> Vibe, « Safety, approvals, and permissions », docs.mistral.ai/vibe/code/safety-approvals-permissions</li>
+    <li><strong>C13</strong> Vibe, « Agents », docs.mistral.ai/vibe/code/cli/agents</li>
+    <li><strong>C14</strong> Mistral, MAI-2026-003 « Mistral Vibe shell permission vulnerabilities », 2026-09-14, docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities (l'URL <code>security-advisories/…</code> rend 404)</li>
+    <li><strong>E1 à E31</strong> Traces de l'orateur : <code>gh</code>, <code>git log</code>, <code>~/.claude/history.jsonl</code>, transcripts Claude Code. Commandes et sorties dans <code>mesures/</code> ; E30 recopie une étude non rejouable, E20 a été lu avant suppression. Détail ligne à ligne : <code>sources.md</code>.</li>
+  </ol>
+  <aside class="notes">Annexe, montrée quelques secondes, consultable en ligne.</aside>
+</section>
+
+<section class="annexe" data-num="70">
+  <p class="eyebrow">Annexe · Configurations</p>
+  <h2 class="h2">Les quatre garde-fous, trois harnais</h2>
+  <div class="configs">
+    <div><p class="nom-config">Mistral Vibe v3.2.3</p><pre><span class="com"># .vibe/hooks.toml : garde-fous 1 et 2</span>
+[[hooks]]
+type = <span class="str">"pre_tool"</span>
+match = <span class="str">"bash"</span>
+command = <span class="str">"&lt;votre garde&gt;"</span>
+<span class="com"># rend decision "deny" et sa raison</span>
+
+[[hooks]]
+type = <span class="str">"post_agent"</span>
+command = <span class="str">"&lt;vos tests&gt;"</span>
+<span class="com"># deny relance l'agent, 3 fois au plus</span>
+
+<span class="com"># config.toml : garde-fou 1</span>
+[tools.bash]
+denylist = [<span class="str">"rm -rf"</span>]
+
+<span class="com"># ~/.vibe/agents/lecteur.toml : 3</span>
+agent_type = <span class="str">"subagent"</span>
+enabled_tools = [<span class="str">&lt;lecture seule&gt;</span>]
+<span class="com"># pas une borne de lecture seule (C13)</span>
+
+<span class="com"># ~/.vibe/agents/plan.toml : 4</span>
+<span class="com"># pas d'agent plan intégré : à écrire</span></pre></div>
+    <div><p class="nom-config">Claude Code</p><pre><span class="com"># .claude/settings.json : 1, 2 et 4</span>
+{
+  <span class="str">"permissions"</span>: {
+    <span class="str">"defaultMode"</span>: <span class="str">"plan"</span> },
+  <span class="str">"hooks"</span>: {
+    <span class="str">"PreToolUse"</span>: [{ <span class="str">"matcher"</span>: <span class="str">"Bash"</span>,
+      <span class="str">"hooks"</span>: [{ <span class="str">"type"</span>: <span class="str">"command"</span>,
+        <span class="str">"command"</span>: <span class="str">"&lt;votre garde&gt;"</span> }] }],
+    <span class="str">"Stop"</span>: [{
+      <span class="str">"hooks"</span>: [{ <span class="str">"type"</span>: <span class="str">"command"</span>,
+        <span class="str">"command"</span>: <span class="str">"&lt;vos tests&gt;"</span> }] }] }
+}
+<span class="com"># garde : "permissionDecision": "deny"</span>
+<span class="com">#   et permissionDecisionReason</span>
+<span class="com"># tests : "decision": "block", "reason" ;</span>
+<span class="com">#   stop_hook_active évite la boucle</span>
+
+<span class="com"># .claude/agents/lecteur.md : 3</span>
+---
+name: lecteur
+description: lit et rend un verdict
+tools: Read, Glob, Grep
+---</pre></div>
+    <div><p class="nom-config">Codex rust-v0.177.4</p><pre><span class="com"># .codex/hooks.json : garde-fous 1 et 2</span>
+<span class="com"># un hook avant l'outil, un hook Stop :</span>
+<span class="com"># même sortie que Claude Code (C5)</span>
+
+<span class="com"># règle : garde-fou 1, adaptée de la doc</span>
+prefix_rule(
+  pattern = [<span class="str">"rm"</span>, <span class="str">"-rf"</span>],
+  decision = <span class="str">"forbidden"</span>,
+  justification = <span class="str">"&lt;la correction&gt;"</span>,
+)
+
+<span class="com"># .codex/agents/lecteur.toml : 3</span>
+name = <span class="str">"lecteur"</span>
+description = <span class="str">"lit et rend un verdict"</span>
+developer_instructions = <span class="str">"N'écris rien."</span>
+<span class="com"># sandbox hérité de la session parente :</span>
+<span class="com"># une consigne, pas une barrière (C7)</span>
+
+<span class="com"># garde-fou 4 : /plan à chaque session,</span>
+<span class="com"># pas de clé par défaut (C9)</span></pre></div>
+  </div>
+  <aside class="notes">Annexe annoncée en slide 54. Les clés viennent des docs C1 à C13 ; les chevrons marquent vos scripts.</aside>
+</section>
+
+<section class="annexe" data-num="71">
+  <p class="eyebrow">Annexe · Crédits</p>
+  <h2 class="h2">Images</h2>
+  <ol>
+    <li>Washi, badges, pinceaux, fond encre, dessins koi (slide 7), lanterne et Fuji (slide 62) : l'orateur.</li>
+    <li>Dessins shishi-odoshi (slide 15), bento (slide 28), jizō (slide 36), rouleau (slide 62) : générés avec ChatGPT ; prompts dans design-system/images/dessins/prompts.md.</li>
+    <li>Slide 13 : « Der Zauberlehrling », Ferdinand Barth, vers 1882, domaine public, Wikimedia Commons. À COMPLÉTER : image retenue et URL de sa page Commons.</li>
+    <li>Slide 6 : portrait de l'orateur.</li>
+    <li>Polices : Albert Sans, Gloock, JetBrains Mono, SIL Open Font License 1.1. Moteur : reveal.js, licence MIT.</li>
+  </ol>
+  <aside class="notes">Annexe, montrée quelques secondes, consultable en ligne.</aside>
+</section>
+
+<section class="annexe" data-num="72">
+  <p class="eyebrow">Annexe · Glossaire</p>
+  <h2 class="h2">Glossaire</h2>
+  <dl>
+    <dt>Agent de code</dt><dd>Modèle de langage qui lit un dépôt, lance des commandes et modifie le code, en boucle, jusqu'à rendre la main.</dd>
+    <dt>Sous-agent</dt><dd>Agent lancé par un autre, avec son propre contexte ; il rend un résultat à celui qui l'a lancé.</dd>
+    <dt>Flotte</dt><dd>Plusieurs agents lancés en parallèle, un par issue, qui ouvrent chacun une pull request.</dd>
+    <dt>Contexte</dt><dd>Tout ce que le modèle relit à chaque tour : consignes, messages, fichiers lus, sorties d'outils.</dd>
+    <dt>Harnais</dt><dd>Ce qui entoure l'agent : consignes, permissions, hooks, sous-agents permis.</dd>
+    <dt>Hook</dt><dd>Script lancé par le harnais à un moment précis, avant un outil ou en fin de tour ; il peut refuser et dire pourquoi.</dd>
+    <dt>Garde-fou</dt><dd>Hook ou règle qui refuse une action et donne la marche à suivre.</dd>
+    <dt>Plan mode</dt><dd>Mode où l'agent explore et propose un plan avant de modifier les fichiers.</dd>
+    <dt>Fin de tour</dt><dd>Le moment où l'agent rend la main en disant qu'il a fini.</dd>
+    <dt>Faux positif</dt><dd>Refus d'une action qui n'avait rien de dangereux.</dd>
+    <dt>Natif, contournement, absent</dt><dd>Le harnais offre le garde-fou par sa configuration ; il faut le bricoler ; il ne l'offre pas.</dd>
+    <dt>Préprint</dt><dd>Article déposé sur arXiv avant ou sans relecture par les pairs.</dd>
+    <dt>Working paper</dt><dd>Document de travail d'un institut de recherche, sans relecture par les pairs.</dd>
+    <dt>Rapport d&#x27;éditeur</dt><dd>Étude publiée par une entreprise qui vend un outil du domaine.</dd>
+  </dl>
+  <aside class="notes">Annexe, montrée quelques secondes, consultable en ligne.</aside>
+</section>
+
+</div></div>
+<script src="design-system/reveal/reveal.js"></script>
+<script src="design-system/reveal/notes.js"></script>
+<script>
+Reveal.initialize({ width: 1280, height: 720, margin: 0, center: false, hash: true,
+  controls: false, progress: true, transition: "none", pdfSeparateFragments: false, plugins: [RevealNotes] });
+// un gif repart du début quand sa slide s'affiche, pas au chargement de la page
+Reveal.on("slidechanged", e => e.currentSlide.querySelectorAll('img[src*=".gif"]')
+  .forEach(img => { img.src = img.src.split("?")[0] + "?t=" + Date.now(); }));
+</script>
+</body>
+</html>

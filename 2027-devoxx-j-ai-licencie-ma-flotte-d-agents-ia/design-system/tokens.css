@@ -1,0 +1,22 @@
+/* Braise tokens. Use var(--x); never retype hex. */
+/* Polices locales : @font-face dans talk.css (polices/), pas de Google Fonts, une salle de conf peut être hors réseau. */
+:root{
+/* orange: one hue */
+--primary-highest:#461604;--primary-higher:#a1380b;--primary-high:#cc4802;--primary-medium:#ff6500;
+--orange-500:#ff7e08;--primary-low:#ffc26d;--primary-lower:#ffefd3;--primary-lowest:#fff8ec;
+/* ink */
+--secondary-highest:#211f1f;--secondary-higher:#3f3b3c;--secondary-high:#554f4f;--secondary-medium:#807778;
+--secondary-low:#bfbaba;--secondary-lower:#f0eeee;--secondary-lowest:#f8f7f7;--white:#fff;--dark-zen-bg:#363535;
+/* roles */
+--bg:var(--primary-lowest);--ink:var(--secondary-highest);--ink-soft:var(--secondary-higher);
+--accent:var(--primary-medium);--accent-text:var(--primary-high);--meta:#776e6f;
+--on-dark:var(--primary-lowest);--on-dark-body:var(--secondary-lowest);
+--success:#1b7a44;--success-bg:#defae9;
+/* type: brand faces first if installed, free stand-ins next */
+--font-display:"Eksell Display",Gloock,Georgia,serif;
+--font-sans:Quatro,"Albert Sans",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+/* space: 4px grid */
+--s1:4px;--s2:8px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;--s30:120px;
+/* radius: square by default */
+--r0:0;--r-md:8px;--r-lg:16px;--r-full:9999px;
+}
