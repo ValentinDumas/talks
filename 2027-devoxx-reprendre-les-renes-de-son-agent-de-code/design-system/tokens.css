@@ -1,4 +1,4 @@
-/* Shodo Studio tokens. Source: shodo.studio :root variables. Use var(--x); never retype hex. */
+/* Design tokens. Use var(--x); never retype hex. */
 /* Polices locales : @font-face dans talk.css (polices/), pas de Google Fonts, une salle de conf peut être hors réseau. */
 :root{
 /* orange: one hue */

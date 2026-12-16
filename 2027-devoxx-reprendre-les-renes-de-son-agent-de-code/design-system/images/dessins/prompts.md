@@ -1,7 +1,7 @@
 # Prompts des petits dessins
 
-Petits dessins sur tache de pinceau, dans le style des trois dessins des cartes de shodo.studio (`lanterne.png`,
-`koi.png`, `fuji.png`). Chaque prompt se colle tel quel dans un générateur d'images (en anglais, les générateurs
+Petits dessins sur tache de pinceau, dans le style des trois dessins `lanterne.png`,
+`koi.png` et `fuji.png`. Chaque prompt se colle tel quel dans un générateur d'images (en anglais, les générateurs
 le suivent mieux). Seuls le sujet et la palette changent d'un prompt à l'autre.
 
 ## Le style
