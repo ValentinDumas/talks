@@ -20,15 +20,15 @@ E2 à E11 se rejouent par `mesures/flotte-11-mai.sh` (`gh` et `git` en lecture s
 | Réf. | Fait | Source (commande ou trace) |
 |---|---|---|
 | E1 | Pipeline conçu le 2026-04-28, sans aucun run conservé | `~/ideas/2026-04-28-development-pipeline-harness-design/` |
-| E2 | 10:27 : 10 issues (#1-#10) ouvertes en 11 s par l'inspecteur | `gh issue list -R ValentinDumas/toolbox --state all` (createdAt 08:27:48Z → 08:27:59Z) |
+| E2 | 2026-05-11, 10:27 : 10 issues (#1-#10) ouvertes en 11 s par l'inspecteur | `gh issue list -R ValentinDumas/toolbox --state all` (createdAt 08:27:48Z → 08:27:59Z) |
 | E3 | 10:52-11:03 : les workers ouvrent 10 PR (#11-#20) | `gh pr list -R ValentinDumas/toolbox --state all` |
 | E4 | 11:29 : reviewer avec auto-merge ajouté | commit `ef086dd` « feat: add PR reviewer with auto-merge + dispatcher hardening » |
-| E5 | 18:05:10 « i would like to review », 18:05:33 « thorugh them all », 18:09:18 « merge all » | `history.jsonl`, session `3e99798b` |
+| E5 | 2026-05-11, 18:05:10 « i would like to review », 18:05:33 « thorugh them all », 18:09:18 « merge all » | `history.jsonl`, session `3e99798b` |
 | E6 | 8 PR mergées de 18:09:23 à 18:09:55 (32 s entre les commits, 31 s entre les `merged_at`), 0 review GitHub | `git log` (`960356c` → `679fa4a`), `gh pr list … --json mergedAt,reviews` |
 | E7 | #13 et #18 fermées sans merge ; `db.py` résolu à la main à 18:35 | commit `e255052` « fix: manually resolve db.py conflicts from PRs #13 and #18 » |
-| E8 | 18:46 : vague 2, issues #21-#30 ; 0 PR | `gh issue list`, `gh pr list` (aucune PR entre #21 et #65) |
+| E8 | 2026-05-11, 18:46 : vague 2, 10 issues (#21-#30) ; 0 PR en 26 min (18:46 → dernier échec à 19:12, E9) | `gh issue list`, `gh pr list` (aucune PR entre #21 et #65) |
 | E9 | 18:58-19:12 : « ❌ Agent failed » sur 9 issues (#22-#30) : 8 avec « No module named pytest » (#22-#29), dont 6 affichent aussi « All 160 tests pass » ; #30 « claude timed out after 10 minutes » (18:58:56) ; #21 jamais fini | commentaires des issues via `gh issue view <n> --json comments` |
-| E10 | 20:52:05 → 21:13:32 : une session seule (« go through the gituhb issues and implement them. ») ; commit `17e6a6e` à 21:11:14 « fix: close 20 GitHub issues », +401/−68, 13 tests ; #21 reporté | `history.jsonl` session `7feaa1ac`, `git show --shortstat 17e6a6e`, commentaire de #21 à 21:10 |
+| E10 | 2026-05-11, 20:52:05 → 21:13:32 : une session seule (« go through the gituhb issues and implement them. ») ; commit `17e6a6e` à 21:11:14 (19 min après la requête) « fix: close 20 GitHub issues », +401/−68, 13 tests ; #21 reporté | `history.jsonl` session `7feaa1ac`, `git show --shortstat 17e6a6e`, commentaire de #21 à 21:10 |
 | E11 | 12/05, 10:42:40-10:42:58 : 9 PR (#84-#92) créées en 18 s, mergées de 10:44:02 à 10:44:39 (37 s), 0 review, hors flotte | `gh pr list … --json createdAt,mergedAt,reviews` |
 | E12 | Dès le 12/05, les prompts demandent « in parallel » dans une seule session ; dernier commit de fond dans `agent-fleet/` le 12/05 (`4a43675`) | `history.jsonl` ; `git log -- agent-fleet` |
 
@@ -50,15 +50,15 @@ E2 à E11 se rejouent par `mesures/flotte-11-mai.sh` (`gh` et `git` en lecture s
 
 | Réf. | Fait | Source |
 |---|---|---|
-| E22 | 05/05 : premier commit du harnais, dont dangerous-guard | `c65af93` |
+| E22 | 2026-05-05 : premier commit du harnais, dont dangerous-guard ; J−6 avant la flotte du 2026-05-11 | `c65af93` |
 | E23 | 02/10 : règles de CLAUDE.md converties en hooks déterministes | `eb309a1` |
-| E24 | 06/10 : conventions en refus déterministes, stop gate | `d9a3443` |
-| E25 | 27/10 : agent unique, sous-agents en lecture seule | `1e46814` |
-| E26 | 12/11 : plan-gate, pas de sortie du plan mode sans « go » | `162cc03` |
+| E24 | 2026-10-06 : conventions en refus déterministes, stop gate | `d9a3443` |
+| E25 | 2026-10-27 : agent unique, sous-agents en lecture seule | `1e46814` |
+| E26 | 2026-11-12 : plan-gate, pas de sortie du plan mode sans « go » | `162cc03` |
 | E27 | 13/11 : moteur Rust, dangerous-guard puis agent-guard et plan-gate | `4584eb0`, `3b61fb3` |
 | E28 | agent-guard : **0 refus réel** du 15/11 au 14/12. Le « refus du 16/11 » lu le 2026-12-14 était la sortie d'un rejeu du hook dans une commande Bash (`is_error` faux), pas un refus en session | `mesures/2026-12-15-garde-fous.txt` ; transcript du 16/11, relu le 2026-12-15 |
 | E29 | 229 commits du 05/05 au 13/12, dont 217 d'octobre à décembre (mai 7, juillet 3, août 2) ; 268 au 16/12. Le 226 du 15/12 oubliait les 3 commits du matin du 05/05 (`--since` sans heure part de l'heure courante) | `mesures/commits-workflow.sh ~/workflow 2026-05-05 2026-12-13 <jalons E22-E27>` (commande complète en tête du script) ; sortie `mesures/2026-12-16-commits-workflow.txt` |
-| E30 | Coût du harnais : ≈ 1,6 % du temps machine d'un mois, ≈ 37 min contre 26,1 h de modèle et 11,6 h d'outils ; 131 allers-retours perdus sur refus (76 hooks, 55 classifieur), ≈ 19 min ; stop gate 38 relances | étude `~/workflow/docs/etudes/2026-11-13-velocite-harnais.html` (copie : `mesures/cout-harnais.md`) ; fenêtre 14/10 → 13/11, scripts de l'étude non versionnés, donc non rejouable |
+| E30 | Coût du harnais : ≈ 1,6 % du temps machine d'un mois, ≈ 37 min contre 26,1 h de modèle et 11,6 h d'outils (37,7 h au total) ; 131 allers-retours perdus sur refus (76 hooks, 55 classifieur), ≈ 19 min ; stop gate 38 relances | étude `~/workflow/docs/etudes/2026-11-13-velocite-harnais.html` (copie : `mesures/cout-harnais.md`) ; fenêtre 14/10 → 13/11, scripts de l'étude non versionnés, donc non rejouable |
 | E31 | Refus des garde-fous du 15/11 au 14/12 : 204 (dangerous-guard 124 dans 88 sessions, plan-gate 67, stop-gate 13 rouges, agent-guard 0). Motifs de tête : `mvn -q` 33, `rm -rf` sur un chemin absolu 30, dont 28 ne visent que `/tmp` ou `/private/tmp` (faux positifs : la règle `RM_ROOT` de `guard.rs` refuse tout chemin absolu ; relevé `python3 -I mesures/rm-rf-racine.py 30 2026-12-14`, sortie `mesures/2026-12-15-rm-rf-racine.txt`), ImageMagick sans police 14. À part : relay auto 56, classifieur auto mode 45 refus et 54 sans verdict, refus de l'user 40 | `python3 -I mesures/garde-fous.py 30 2026-12-14` ; sortie `mesures/2026-12-15-garde-fous.txt`. Remplace l'estimation par grep du 2026-12-14 (159 / 85 / 9, fenêtre 14/11 → 14/12, commande non conservée). Rejoué le 2026-12-16, même fenêtre, script du 2026-12-15 comme script actuel : 203 (dangerous-guard 123 dans 87 sessions) ; les transcripts comptent une session de moins dans la fenêtre. Chiffre retenu : 204, relevé du 2026-12-15 |
 
 Retirés : le « ×1,8 de commits » du CFP (un homonyme se mêle au comptage) et « ×2 est un plafond » (sans source),
