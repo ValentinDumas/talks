@@ -141,7 +141,8 @@ Versions : Mistral Vibe v3.2.3 (2026-12-11), Codex CLI rust-v0.177.4 (2026-12-12
 
 - Washi, badges, pinceaux, fond encre, dessins koi (slide 7), lanterne et Fuji (slide 62) : l'orateur.
 - Dessins shishi-odoshi (slide 15), bento (slide 28), jizō (slide 36), rouleau (slide 62) : générés avec ChatGPT ; prompts dans design-system/images/dessins/prompts.md.
-- Slide 13 : « Der Zauberlehrling », Ferdinand Barth, vers 1882, domaine public, Wikimedia Commons. À COMPLÉTER : image retenue et URL de sa page Commons.
+- Slide 12 : décollage de la fusée (86 à 92,5 s du film), « Wing It! », Blender Studio, 2023, CC BY 4.0, (CC) Blender Foundation | studio.blender.org ; licence : studio.blender.org/films/wing-it/pages/licensing ; vidéo : youtube.com/watch?v=u9lj-c29dxI.
+- Slide 13 : crash de la fusée dans la grange (164,5 à 172,5 s du film), « Wing It! », Blender Studio, 2023, CC BY 4.0, (CC) Blender Foundation | studio.blender.org ; même licence et même vidéo que la slide 12.
 - Slide 6 : portrait de l'orateur.
 - Polices : Albert Sans, Gloock, JetBrains Mono, SIL Open Font License 1.1. Moteur : reveal.js, licence MIT.
 
