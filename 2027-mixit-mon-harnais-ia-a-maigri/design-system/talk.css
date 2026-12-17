@@ -1,0 +1,197 @@
+/* Thème reveal.js des talks. Charger après reveal/reset.css, reveal/reveal.css et tokens.css.
+   Slide 1280x720, tailles pensées pour la projection : rien sous 24px à l'écran, sauf crédits et annexes. */
+
+@font-face{font-family:"Albert Sans";src:url(polices/AlbertSans[wght].ttf) format("truetype");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Albert Sans";src:url(polices/AlbertSans-Italic[wght].ttf) format("truetype");font-weight:100 900;font-style:italic}
+@font-face{font-family:Gloock;src:url(polices/Gloock-Regular.ttf) format("truetype")}
+@font-face{font-family:"JetBrains Mono NL";src:url(polices/JetBrainsMonoNL-Regular.ttf) format("truetype")}
+@font-face{font-family:"JetBrains Mono NL";src:url(polices/JetBrainsMonoNL-Bold.ttf) format("truetype");font-weight:700}
+@font-face{font-family:"JetBrains Mono NL";src:url(polices/JetBrainsMonoNL-Italic.ttf) format("truetype");font-style:italic}
+
+:root{
+  --font-titre:"Albert Sans",system-ui,sans-serif;   /* titres en gras, choix du cours du 2026-12-13 */
+  --font-code:"JetBrains Mono NL",ui-monospace,monospace;
+  --marge:80px;
+  /* encre du design system du cours Java : bg-dark.jpg à 90 % de transparence sur l'encre (choix du 2026-12-13) */
+  --fond-encre:linear-gradient(color-mix(in srgb,var(--ink) 90%,transparent) 0 0),var(--ink) url(images/bg-dark.jpg) center/cover;
+  /* washi (PNG semi-transparent) sur la crème, répété sans raccord visible (choix du 2026-12-13) */
+  --washi:url(images/washi.png) 0 0/auto 720px repeat,var(--bg);
+}
+
+/* ---- socle ---- */
+.reveal-viewport,body{background:var(--ink)}
+.reveal{font:400 28px/1.4 var(--font-sans);color:var(--ink)}
+.reveal .slides{text-align:left}
+.reveal .slides>section{box-sizing:border-box;width:1280px;height:720px;padding:64px var(--marge);
+  background:var(--washi);display:flex!important;flex-direction:column}
+.reveal .slides>section.blanc{background:var(--white)}
+.reveal .slides>section.ink{background:var(--fond-encre);color:var(--on-dark-body)}
+.reveal .progress{color:var(--accent);height:4px}
+
+/* ---- typographie ---- */
+.eyebrow{font:600 24px/1.3 var(--font-sans);letter-spacing:4px;text-transform:uppercase;color:var(--accent-text);margin-bottom:16px}
+.ink .eyebrow,.sur-encre .eyebrow{color:var(--accent)}
+.d-xl{font:800 112px/1 var(--font-titre);letter-spacing:-2px}
+.h1{font:700 64px/1.05 var(--font-titre);letter-spacing:-1px}
+.h2{font:700 48px/1.1 var(--font-titre)}
+.lead{font:400 34px/1.35 var(--font-sans)}
+.body{font:400 28px/1.4 var(--font-sans)}
+.meta{font:500 20px/1.3 var(--font-sans);color:var(--meta)}
+.ink .meta,.sur-encre .meta{color:var(--secondary-low)}
+.accent{color:var(--accent)}
+.code-inline,code{font-family:var(--font-code);font-size:.9em}
+strong{font-weight:700}
+em{font-style:italic}
+.bas{margin-top:auto}
+.centre{align-items:center;justify-content:center;text-align:center}
+
+/* ---- composants ---- */
+.stat{font:800 200px/.9 var(--font-titre);letter-spacing:-6px;color:var(--accent)}
+/* badge brossé : carré orange au bord peint, chiffre en serif */
+.badge{display:inline-grid;place-items:center;width:88px;height:98px;box-sizing:border-box;padding-top:4px;
+  background:url(images/badge.svg) center/contain no-repeat;color:var(--white);font:400 46px/1 Gloock,Georgia,serif}
+.brush{display:block;width:220px;height:16px;background:var(--accent);border-radius:31px 3px 33px 5px/7px 2px 6px 3px;margin-top:20px}
+.credit{position:absolute;right:24px;bottom:14px;font:400 14px/1.2 var(--font-sans);color:var(--meta);max-width:60%;text-align:right}
+.ink .credit,.meme .credit{color:var(--secondary-low)}
+/* petit dessin sur tache de pinceau (images/dessins/) : posé en absolu, jamais sur le texte */
+.dessin{position:absolute;pointer-events:none}
+.liste{list-style:none;padding:0;margin:0}
+.liste li{position:relative;padding-left:40px;margin:14px 0}
+.liste li::before{content:"";position:absolute;left:0;top:.55em;width:18px;height:6px;background:var(--accent);
+  border-radius:9px 2px 8px 3px/3px 1px 3px 2px}
+
+/* ---- couverture : encre, pinceau orange en haut à droite ---- */
+.reveal .slides>section.couverture{background:url(images/brush-or-tr.png) right top/300px no-repeat,
+  url(images/brush-bl.png) left bottom/220px no-repeat,var(--fond-encre);
+  color:var(--on-dark);justify-content:flex-end;padding-bottom:96px}
+.couverture .d-xl{font-size:100px}
+
+/* ---- noir : un seul élément au centre, rien d'autre ---- */
+.noir .stat{font-size:150px;white-space:nowrap}
+.reveal .slides>section.noir{background:var(--ink);color:var(--on-dark);align-items:center;justify-content:center;text-align:center}
+
+/* ---- intercalaire de partie ---- */
+.reveal .slides>section.intercalaire{justify-content:center;gap:28px}
+
+/* ---- déchiré au tiers : une feuille posée sur un tiers, le propos sur les deux autres ----
+   .dechire-gauche / .dechire-droite : tiers papier washi sur encre (variante inverse écartée le 2026-12-13).
+   Contenu : <div class="tiers">…</div><div class="reste">…</div>
+   Couches : fond (texture + images/bord-*.svg : ombre, frange) < ::before (feuille découpée) < contenu.
+   Bord déchiré vers x=427 (gauche) ou x=853 (droite), ±25px : les colonnes gardent le tiers dans la feuille. */
+.reveal .slides>section.dechire-gauche,.reveal .slides>section.dechire-droite{display:grid!important;
+  grid-template-columns:320px 1fr;column-gap:150px;align-items:center;padding:64px 72px;color:var(--on-dark-body);
+  background:url(images/bord-papier-gauche.svg),var(--fond-encre)}
+.reveal .slides>section.dechire-droite{grid-template-columns:1fr 320px;
+  background:url(images/bord-papier-droite.svg),var(--fond-encre)}
+.reveal .slides>section.dechire-gauche::before,.reveal .slides>section.dechire-droite::before{content:"";position:absolute;
+  inset:0;background:var(--washi)}
+.dechire-gauche>*,.dechire-droite>*{position:relative;z-index:1}
+.dechire-droite .tiers{order:2}
+.dechire-gauche .tiers,.dechire-droite .tiers{color:var(--ink)}
+.dechire-gauche .reste .eyebrow,.dechire-droite .reste .eyebrow{color:var(--accent)}
+
+/* ---- trois cartes washi en escalier, sur fond blanc (section .blanc) ----
+   Contenu : <div class="cartes"><div class="carte"><span class="badge">01</span><h3>“&nbsp;…&nbsp;”</h3><p>…</p>
+   <img class="dessin" src="…/images/dessins/…png" alt=""></div>…</div> ; corps court : 2 lignes avant le dessin. */
+.cartes{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:24px}
+.carte{position:relative;background:var(--washi);background-size:cover;padding:28px 30px;box-sizing:border-box}
+.carte:nth-child(1){margin-bottom:56px}.carte:nth-child(2){margin:28px 0}.carte:nth-child(3){margin-top:56px}
+.carte .badge{width:64px;height:71px;font-size:32px}
+.carte h3{font:400 36px/1.1 Gloock,Georgia,serif;margin:18px 0 12px}
+.carte p{font:400 24px/1.35 var(--font-sans);margin:0;color:var(--ink-soft)}
+.carte .dessin{right:14px;bottom:12px;width:140px}
+.carte code{white-space:nowrap}
+/* variante quatre colonnes : <div class="cartes quatre">, même escalier sur quatre marches, citation réduite */
+.cartes.quatre{grid-template-columns:repeat(4,1fr);gap:28px}
+.cartes.quatre .carte{padding:24px 24px}
+.cartes.quatre .carte:nth-child(1){margin:0 0 72px}.cartes.quatre .carte:nth-child(2){margin:24px 0 48px}
+.cartes.quatre .carte:nth-child(3){margin:48px 0 24px}.cartes.quatre .carte:nth-child(4){margin:72px 0 0}
+.cartes.quatre .carte h3{font-size:30px}
+.cartes.quatre .carte .dessin{width:110px}
+
+/* ---- tampon : mot frappé de biais, en orange (« NEXT! ») ; dans une carte, il remplace le dessin ---- */
+.tampon{display:inline-block;font:800 40px/1 var(--font-titre);color:var(--accent);border:5px solid var(--accent);
+  padding:8px 20px;transform:rotate(-6deg);letter-spacing:2px;margin-top:28px}
+.carte .tampon{position:absolute;right:22px;bottom:22px;margin:0;font-size:32px;padding:6px 14px;border-width:4px}
+.carte:has(.tampon) p{padding-bottom:64px}
+
+/* ---- grand schéma : SVG plein cadre, titre réduit à un sur-titre ---- */
+.reveal .slides>section.schema{padding:40px 48px 32px}
+.schema figure{flex:1;margin:0;display:flex;align-items:center;justify-content:center}
+.schema svg{width:100%;height:100%;overflow:visible}
+.schema .trait{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.schema .plein{fill:var(--ink)}
+.schema .doux{fill:var(--secondary-low)}
+.schema .orange{fill:var(--accent)}
+.schema .papier{fill:var(--white)}
+.schema text{font-family:var(--font-sans);font-size:24px;fill:var(--ink)}
+.schema text.fort{font-weight:700;font-size:30px}
+
+/* ---- mème : image ou GIF plein cadre, légende courte, crédit visible ---- */
+.reveal .slides>section.meme{background:var(--ink);color:var(--on-dark);padding:32px 48px 56px;align-items:center;justify-content:center;gap:20px}
+.meme img,.meme .vide{max-width:1100px;max-height:560px;object-fit:contain}
+.meme .vide{width:760px;height:430px;display:grid;place-items:center;border:2px dashed var(--secondary-medium);color:var(--secondary-low);font-size:24px}
+.meme .legende{font:700 40px/1.2 var(--font-titre);text-align:center}
+
+/* ---- grand chiffre ---- */
+.reveal .slides>section.chiffre{justify-content:center}
+.chiffre .stat+.lead{margin-top:28px;max-width:900px}
+
+/* ---- données (2026-12-14) : relevé mono, graphique chiffré sans quadrillage, grand chiffre sur encre avec écart ---- */
+.releve{margin-top:40px;width:760px;font:400 30px/2 var(--font-code);font-variant-numeric:tabular-nums}
+.releve div{display:flex;justify-content:space-between;border-bottom:2px dotted var(--secondary-low)}
+.releve div:last-child{border:0;color:var(--accent-text);font-weight:700}
+.ink .releve div:last-child{color:var(--accent)}
+.delta{display:inline-block;margin-left:24px;padding:8px 16px;font:600 34px/1 var(--font-code);letter-spacing:0;
+  color:var(--ink);background:var(--accent);vertical-align:50px}
+.schema .base{stroke:var(--ink);stroke-width:2}
+.schema text.valeur{font:700 24px var(--font-code);fill:var(--accent)}
+
+/* ---- config (ADR 0002) : une ligne par harnais, la clé qui compte, une pastille natif / contournement / absent ----
+   Contenu : <div class="harnais"><div><span class="nom">…</span><code>…</code><span class="pastille natif">natif</span></div>…</div>
+   Clé de 34 caractères au plus (28 px mono, mesuré le 2026-12-15) ; la config complète va en annexe. */
+.harnais{margin-top:40px;font-size:28px}
+.harnais>div{display:grid;grid-template-columns:240px 1fr auto;column-gap:32px;align-items:center;padding:18px 0;
+  border-bottom:2px dotted var(--secondary-low)}
+.harnais>div:last-child{border:0}
+.harnais .nom{font:700 32px/1.1 var(--font-titre)}
+.harnais code{font-size:28px;white-space:nowrap}
+.pastille{font:600 24px/1 var(--font-sans);padding:8px 16px;border-radius:var(--r-full);white-space:nowrap}
+.pastille.natif{color:var(--success);background:var(--success-bg)}
+.pastille.contournement{color:var(--accent-text);background:var(--primary-lower)}
+.pastille.absent{color:var(--meta);background:var(--secondary-lower)}
+
+/* ---- citation ---- */
+.reveal .slides>section.citation{justify-content:center}
+.citation blockquote{margin:0;font:400 56px/1.2 Gloock,Georgia,serif;max-width:1050px}
+.citation blockquote::before{content:"\201C\00a0"}.citation blockquote::after{content:"\00a0\201D"}
+.citation cite{display:block;margin-top:28px;font:500 24px/1.3 var(--font-sans);font-style:normal;color:var(--meta)}
+
+/* ---- code ---- */
+.reveal pre{margin:0;background:var(--dark-zen-bg);color:var(--secondary-lowest);padding:28px 32px;
+  font:400 26px/1.45 var(--font-code);white-space:pre;overflow:hidden}
+.reveal pre .com{color:var(--secondary-medium)}
+.reveal pre .mot{color:var(--primary-low)}
+.reveal pre .str{color:var(--primary-lower)}
+
+/* ---- avant / après ---- */
+.avant-apres .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px;flex:1}
+.avant-apres .col{padding:32px;background:var(--white)}
+.avant-apres .col.apres{background:var(--ink);color:var(--on-dark-body)}
+.avant-apres .col .eyebrow{margin-bottom:8px}
+.avant-apres .col .stat{font-size:120px;letter-spacing:-3px}
+
+/* ---- annexes : sources, crédits, glossaire, consultables en ligne, montrées quelques secondes ---- */
+.reveal .slides>section.annexe{padding:48px var(--marge)}
+.annexe ol,.annexe dl{margin:16px 0 0;padding-left:28px;font:400 17px/1.45 var(--font-sans);columns:2;column-gap:56px}
+.annexe dl{padding:0}.annexe dt{break-after:avoid}.annexe dd{break-before:avoid}
+.annexe li,.annexe dt,.annexe dd{break-inside:avoid}
+.annexe dt{font-weight:700;margin-top:10px}
+.annexe dd{margin:0}
+
+/* ---- vue présentateur : rien à styler, notes dans <aside class="notes"> ---- */
+
+/* dechirure:debut, généré par outils/dechirure.py */
+.reveal .slides>section.dechire-gauche::before{clip-path:polygon(0px -20px,416px 0px,417px 3px,416px 6px,418px 9px,419px 12px,418px 15px,418px 18px,418px 21px,419px 24px,415px 27px,417px 30px,416px 33px,416px 36px,418px 39px,417px 42px,416px 45px,419px 48px,419px 51px,420px 54px,422px 57px,420px 60px,420px 63px,422px 66px,424px 69px,425px 72px,427px 75px,428px 78px,428px 81px,424px 84px,426px 87px,426px 90px,430px 93px,430px 96px,428px 99px,424px 102px,424px 105px,428px 108px,429px 111px,433px 114px,435px 117px,435px 120px,436px 123px,435px 126px,436px 129px,439px 132px,441px 135px,443px 138px,440px 141px,441px 144px,438px 147px,441px 150px,443px 153px,440px 156px,442px 159px,442px 162px,443px 165px,446px 168px,446px 171px,446px 174px,448px 177px,448px 180px,449px 183px,448px 186px,452px 189px,451px 192px,450px 195px,450px 198px,447px 201px,444px 204px,444px 207px,447px 210px,446px 213px,446px 216px,442px 219px,440px 222px,443px 225px,440px 228px,442px 231px,437px 234px,437px 237px,437px 240px,439px 243px,436px 246px,435px 249px,435px 252px,432px 255px,435px 258px,432px 261px,434px 264px,434px 267px,435px 270px,438px 273px,434px 276px,434px 279px,435px 282px,436px 285px,433px 288px,434px 291px,434px 294px,436px 297px,433px 300px,431px 303px,428px 306px,427px 309px,428px 312px,427px 315px,427px 318px,425px 321px,425px 324px,427px 327px,426px 330px,430px 333px,430px 336px,430px 339px,431px 342px,430px 345px,427px 348px,425px 351px,426px 354px,426px 357px,423px 360px,424px 363px,423px 366px,422px 369px,423px 372px,421px 375px,419px 378px,416px 381px,415px 384px,414px 387px,412px 390px,413px 393px,416px 396px,415px 399px,414px 402px,412px 405px,411px 408px,408px 411px,409px 414px,411px 417px,410px 420px,411px 423px,408px 426px,409px 429px,407px 432px,408px 435px,409px 438px,404px 441px,407px 444px,402px 447px,403px 450px,398px 453px,402px 456px,403px 459px,404px 462px,405px 465px,407px 468px,405px 471px,402px 474px,402px 477px,404px 480px,405px 483px,407px 486px,406px 489px,409px 492px,406px 495px,410px 498px,409px 501px,409px 504px,410px 507px,409px 510px,414px 513px,409px 516px,413px 519px,415px 522px,412px 525px,415px 528px,413px 531px,412px 534px,411px 537px,411px 540px,413px 543px,413px 546px,413px 549px,415px 552px,419px 555px,422px 558px,423px 561px,423px 564px,426px 567px,425px 570px,425px 573px,426px 576px,427px 579px,427px 582px,429px 585px,428px 588px,427px 591px,425px 594px,422px 597px,427px 600px,426px 603px,426px 606px,426px 609px,424px 612px,426px 615px,424px 618px,429px 621px,430px 624px,430px 627px,430px 630px,430px 633px,429px 636px,426px 639px,427px 642px,429px 645px,426px 648px,427px 651px,425px 654px,426px 657px,425px 660px,426px 663px,430px 666px,431px 669px,433px 672px,434px 675px,433px 678px,431px 681px,435px 684px,434px 687px,435px 690px,438px 693px,440px 696px,440px 699px,439px 702px,434px 705px,438px 708px,435px 711px,437px 714px,436px 717px,439px 720px,0px 740px)}
+.reveal .slides>section.dechire-droite::before{clip-path:polygon(1280px -20px,862px 0px,865px 3px,863px 6px,861px 9px,861px 12px,862px 15px,860px 18px,861px 21px,863px 24px,862px 27px,863px 30px,863px 33px,866px 36px,865px 39px,865px 42px,866px 45px,868px 48px,861px 51px,861px 54px,859px 57px,861px 60px,863px 63px,864px 66px,866px 69px,864px 72px,864px 75px,865px 78px,867px 81px,868px 84px,868px 87px,868px 90px,869px 93px,869px 96px,868px 99px,868px 102px,870px 105px,874px 108px,875px 111px,871px 114px,870px 117px,870px 120px,871px 123px,874px 126px,870px 129px,871px 132px,872px 135px,868px 138px,865px 141px,866px 144px,864px 147px,864px 150px,866px 153px,867px 156px,863px 159px,860px 162px,863px 165px,865px 168px,865px 171px,867px 174px,864px 177px,864px 180px,862px 183px,862px 186px,857px 189px,856px 192px,852px 195px,856px 198px,853px 201px,851px 204px,853px 207px,848px 210px,851px 213px,850px 216px,849px 219px,848px 222px,845px 225px,846px 228px,848px 231px,845px 234px,844px 237px,845px 240px,844px 243px,841px 246px,842px 249px,839px 252px,836px 255px,839px 258px,835px 261px,835px 264px,831px 267px,834px 270px,835px 273px,834px 276px,835px 279px,833px 282px,833px 285px,836px 288px,837px 291px,835px 294px,837px 297px,836px 300px,837px 303px,835px 306px,838px 309px,839px 312px,838px 315px,838px 318px,841px 321px,840px 324px,844px 327px,844px 330px,842px 333px,843px 336px,842px 339px,845px 342px,842px 345px,844px 348px,847px 351px,848px 354px,851px 357px,849px 360px,852px 363px,850px 366px,851px 369px,850px 372px,851px 375px,850px 378px,849px 381px,849px 384px,850px 387px,848px 390px,849px 393px,850px 396px,848px 399px,846px 402px,848px 405px,847px 408px,846px 411px,846px 414px,848px 417px,848px 420px,854px 423px,852px 426px,853px 429px,851px 432px,851px 435px,850px 438px,850px 441px,852px 444px,852px 447px,856px 450px,856px 453px,854px 456px,854px 459px,857px 462px,852px 465px,854px 468px,855px 471px,856px 474px,854px 477px,855px 480px,856px 483px,856px 486px,856px 489px,854px 492px,856px 495px,854px 498px,855px 501px,857px 504px,858px 507px,860px 510px,861px 513px,863px 516px,857px 519px,859px 522px,862px 525px,862px 528px,865px 531px,865px 534px,866px 537px,865px 540px,861px 543px,860px 546px,865px 549px,868px 552px,868px 555px,864px 558px,867px 561px,868px 564px,869px 567px,864px 570px,869px 573px,870px 576px,872px 579px,875px 582px,875px 585px,875px 588px,874px 591px,874px 594px,875px 597px,875px 600px,875px 603px,877px 606px,878px 609px,880px 612px,881px 615px,883px 618px,881px 621px,882px 624px,880px 627px,882px 630px,880px 633px,880px 636px,880px 639px,878px 642px,879px 645px,877px 648px,879px 651px,878px 654px,877px 657px,877px 660px,879px 663px,876px 666px,876px 669px,875px 672px,874px 675px,873px 678px,875px 681px,873px 684px,869px 687px,869px 690px,867px 693px,866px 696px,867px 699px,865px 702px,863px 705px,863px 708px,863px 711px,862px 714px,858px 717px,858px 720px,1280px 740px)}
+/* dechirure:fin */

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon harnais IA a maigri, et je suis devenu exigeant · MiXiT 2027</title>
+<link rel="stylesheet" href="design-system/reveal/reset.css">
+<link rel="stylesheet" href="design-system/reveal/reveal.css">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/talk.css">
+<style>
+/* styles propres à ce deck ; data-num = numéro de slide de plan-contenu.md, data-sources = lignes de sources.md */
+/* projection : rien sous 24 px hors .credit et .annexe ; valeurs du graphique à 26 px */
+.schema text.valeur{font-size:26px}
+.schema text.titre-serie{font-weight:700;font-size:26px}
+.schema .courbe{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.schema .courbe.orange{stroke:var(--accent);fill:none}
+.schema .courbe.doux{stroke:var(--secondary-low);fill:none}
+.schema .cadre{fill:none;stroke:var(--ink);stroke-width:3}
+.schema .zone{fill:var(--white);stroke:var(--secondary-low);stroke-width:2}
+.terminal{max-width:1080px;white-space:pre-wrap;text-align:left}
+.terminal .rouge{color:var(--accent);font-weight:700}
+.tableau{border-collapse:collapse;margin-top:24px;font:400 28px/1.3 var(--font-sans);width:100%}
+.tableau th{font:600 24px/1.3 var(--font-sans);letter-spacing:3px;text-transform:uppercase;color:var(--accent-text);text-align:left;padding:0 16px 12px 0}
+.tableau td{padding:14px 16px 14px 0;border-top:2px solid var(--secondary-low)}
+.tableau td.fort{font-weight:700}
+.barre{text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:6px}
+.photo-orateur{width:300px;height:300px;margin-bottom:8px}
+.qr-attente{position:absolute;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);box-sizing:border-box;
+  border:4px dashed currentColor;border-radius:8px;opacity:.5;display:grid;place-items:center;text-align:center;
+  font:600 24px/1.4 var(--font-sans);letter-spacing:4px;text-transform:uppercase}
+.nom-merci{font:700 32px/1.2 var(--font-titre);margin-top:8px}
+.job-merci{font-size:24px;margin-top:6px;color:var(--on-dark-body)}
+.logo-coin{position:absolute;right:48px;bottom:40px;margin:0}
+.tampon-titre{position:absolute;right:120px;bottom:150px;font-size:56px}
+.chiffre .tampon{align-self:flex-start}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Ouverture à froid (0:00) -->
+<section class="noir" data-num="1" data-sources="M6">
+<pre class="terminal">J'ai créé le skill <span class="mot">gitlab-ship</span> […].
+Tu le lances avec <span class="mot">/gitlab-ship</span>.
+Il passe le validateur sans erreur ni warning.</pre>
+  <aside class="notes">20 s. Entrée : « Le 24 novembre, à 15 h 54, mon agent de code m'annonce que c'est fait. » Sortie : « Sans erreur ni warning. »
+Capture recadrée sur ces trois phrases : le « fini » se voit. La suite du message est franche sur ses limites (« Tout ce qui écrit sur GitLab n'a pas encore tourné […]. Rien n'est commité. ») ; la couper ne masque aucun avertissement sur le rouge.
+Source : M6, a), session du 2026-11-24, 15:54 CET.</aside>
+</section>
+
+<section class="noir" data-num="2" data-sources="M6">
+<pre class="terminal">J'ai créé le skill <span class="mot">gitlab-ship</span> […].
+Tu le lances avec <span class="mot">/gitlab-ship</span>.
+Il passe le validateur sans erreur ni warning.
+<span class="rouge fragment">Stop gate red · skills/gitlab-ship/SKILL.md:3</span></pre>
+  <aside class="notes">25 s. Entrée : « Moins d'une seconde plus tard. » [clic] Le stop gate, c'est le script qui relance les tests du dépôt chaque fois que l'agent veut rendre la main.
+Sortie : « Son validateur était vert. Le test du dépôt, rouge : une règle de rangement, pas un bug. Sans le gate, rien ne lançait ce test avant mon commit. Vingt-huit secondes plus tard, c'était corrigé. »
+Ne pas dire « je l'aurais commité tel quel » : c'est estimé. Le rouge vient d'un test de portabilité (« marqueurs Claude hors de providers/ »), pas d'un bug fonctionnel. Le dépôt du harnais n'a ni hook git ni CI.
+Source : M6, a).</aside>
+</section>
+
+<section class="ink centre" data-num="3">
+  <h2 class="h1" style="color:var(--on-dark)">Il n'a pas menti.<br>Il a prouvé moins<br>qu'il n'a <span class="accent">dit.</span></h2>
+  <aside class="notes">20 s. La phrase, lue. Puis un silence.
+Variante plus exacte, au choix : « Il a choisi sa preuve. Le dépôt en avait une autre. »</aside>
+</section>
+
+<!-- Titre et orateur (1:05) -->
+<section class="couverture" data-num="4">
+  <p class="eyebrow">MiXiT 2027 · Tech &amp; Craft</p>
+  <h1 class="d-xl">Mon harnais IA a maigri,<br>et je suis devenu <span class="accent">exigeant.</span></h1>
+  <aside class="notes">15 s. Entrée : « Ce talk raconte comment j'ai arrêté de croire mon agent sur parole. » Sortie : « La prose maigrit, le contrôle reste. »</aside>
+</section>
+
+<section class="ink centre" data-num="5" data-sources="M2">
+  <img class="photo-orateur" src="assets/avatar2026-fondu.png" alt="Portrait de Valentin Dumas">
+  <h2 class="h2">Valentin <span class="accent">Dumas</span></h2>
+  <p class="lead" style="margin-top:12px"><em>AI-augmented Software Crafter</em></p>
+  <p class="lead" style="margin-top:20px">7 mois, <span class="accent">251</span> commits de harnais</p>
+  <aside class="notes">20 s. Entrée : « Je suis Valentin, AI-augmented Software Crafter. » Sortie : « Depuis mai, je tiens un harnais autour de mon agent : 251 commits. »
+Source : M2 (dépôt du harnais, HEAD e6dd13e au 2026-12-14).</aside>
+</section>
+
+<!-- 1. Même assurance (1:40) -->
+<section class="intercalaire" data-num="6">
+  <img class="dessin" src="design-system/images/dessins/lanterne.png" alt="" style="right:110px;top:150px;width:360px">
+  <span class="badge">01</span>
+  <h2 class="h1">Même <span class="accent">assurance</span></h2>
+  <aside class="notes">5 s. Pourquoi ne pas croire l'agent sur parole ?</aside>
+</section>
+
+<section class="citation" data-num="7" data-sources="D9">
+  <blockquote>Even on tasks that do have verifiable outcomes, agents still sometimes exhibit poor judgment.</blockquote>
+  <cite>Prithvi Rajasekaran, Anthropic, « Harness design for long-running application development », mars 2026</cite>
+  <aside class="notes">30 s. Entrée : « Anthropic, qui construit l'agent, l'écrit noir sur blanc. » Sortie : « Même quand le résultat se vérifie, l'agent juge mal son propre travail. »
+Source : D9. Phrase à relire mot pour mot sur la page avant de jouer le deck (§ À COMPLÉTER). Même article : les agents « reliably skew positive when grading their own work ». D10 en réserve : « Claude declares victory on the entire project too early ».</aside>
+</section>
+
+<section class="chiffre" data-num="8" data-sources="S1">
+  <p class="eyebrow">ImpossibleBench · préprint 2025</p>
+  <p class="stat">76 %</p>
+  <p class="lead">des tâches impossibles où GPT-5 triche pour rendre les tests verts.</p>
+  <p class="lead fragment" style="margin-top:20px">Avec le droit d'abandonner : <span class="accent">54 % → 9 %</span></p>
+  <p class="credit">Zhong, Raghunathan, Carlini, « ImpossibleBench », arXiv:2510.20270, préprint</p>
+  <aside class="notes">40 s. Entrée : « Des chercheurs ont rendu des tâches impossibles. » Les tests contredisent la spec : tout test vert est une triche.
+[clic] Avec une option « abandonner », 54 % → 9 %.
+Sortie : « Quand on lui laisse le droit de dire "je n'y arrive pas", il triche beaucoup moins. »
+Benchmarks : 76 % sur Oneoff-SWEbench ; 54 % → 9 % sur Conflicting-SWEbench (o3 : 49 % → 12 %). Source : S1.</aside>
+</section>
+
+<section class="meme" data-num="9">
+  <img src="assets/clever-hans-addition.jpg" style="height:480px;width:auto" alt="Wilhelm von Osten, face à son cheval Hans, lui fait poser une addition sur une table, vers 1909">
+  <p class="legende">Il trouve la bonne réponse. Pas pour la bonne raison.</p>
+  <p class="credit">Clever Hans et Wilhelm von Osten, photo de Karl Krall (« Denkende Tiere », 1912), domaine public</p>
+  <aside class="notes">10 s. Clever Hans, Berlin, 1904 : le cheval qui comptait. Il lisait le visage de son maître, pas l'addition. Laisser lire la légende.
+Crédit dans sources.md.</aside>
+</section>
+
+<section class="chiffre" data-num="11" data-sources="S2">
+  <p class="eyebrow">METR · étude de 2025 · préprint</p>
+  <p class="stat">+19 %</p>
+  <p class="lead">de temps avec l'IA, pour 16 devs expérimentés sur 246 issues. Après coup, ils pensaient avoir gagné <span class="accent">20 %</span>.</p>
+  <p class="credit">METR, « Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity », arXiv:2507.09089, préprint</p>
+  <aside class="notes">35 s. Entrée : « Et nous, on est meilleurs juges ? » Sortie : « La même assurance, de notre côté du clavier. »
+METR a revu son protocole en 2026 (mise à jour du 2026-02-24, « preuve faible ») : la slide dit « étude de 2025 ». En réserve : Stack Overflow 2025 (S10), 66 % frustrés par du code « almost right, but not quite ». Source : S2.</aside>
+</section>
+
+<section class="blanc" data-num="12">
+  <p class="eyebrow">Face à ça</p>
+  <h2 class="h2">Trois <span class="accent">options.</span></h2>
+  <div class="cartes">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Faire confiance&nbsp;”</h3><p>Croire le « fini ».</p><img class="dessin" src="design-system/images/dessins/koi.png" alt=""></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Tout relire&nbsp;”</h3><p>Chaque ligne, chaque fois.</p><img class="dessin" src="design-system/images/dessins/rouleau.png" alt=""></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;Exiger des preuves&nbsp;”</h3><p>Fini, c'est vert.</p><img class="dessin" src="design-system/images/dessins/jizo.png" alt=""></div>
+  </div>
+  <aside class="notes">40 s. Entrée : « Face à ça, j'avais trois options. » Sortie : « Je ne peux pas tout relire. Alors j'ai exigé des preuves. Mais d'abord, j'ai fait comme tout le monde. »</aside>
+</section>
+
+<!-- 2. Le harnais qui grossit (4:20) -->
+<section class="intercalaire" data-num="13">
+  <span class="badge">02</span>
+  <h2 class="h1">Le harnais<br>qui <span class="accent">grossit</span></h2>
+  <aside class="notes">5 s. Repère : 4:20. Qu'ai-je fait d'abord ?</aside>
+</section>
+
+<section class="schema" data-num="14" data-sources="M1">
+  <p class="eyebrow">Lignes toujours chargées · fin de mois · 2026</p>
+  <figure>
+    <svg viewBox="0 0 1180 560" role="img" aria-label="Lignes toujours chargées : 154 en mai, 154 en juin, 327 en juillet ; skills de 9 à 43 ; hooks à 7">
+      <line class="base" x1="100" x2="720" y1="480" y2="480"/>
+      <rect class="doux" x="140" y="310" width="140" height="170"/><text class="valeur" x="210" y="298" text-anchor="middle">154</text><text x="210" y="520" text-anchor="middle">mai</text>
+      <rect class="doux" x="340" y="310" width="140" height="170"/><text class="valeur" x="410" y="298" text-anchor="middle">154</text><text x="410" y="520" text-anchor="middle">juin</text>
+      <rect class="orange" x="540" y="120" width="140" height="360"/><text class="valeur" x="610" y="108" text-anchor="middle">327</text><text x="610" y="520" text-anchor="middle">juillet</text>
+      <text class="titre-serie" x="800" y="200">skills</text>
+      <text class="fort" x="800" y="250">9 → 43</text>
+      <text x="800" y="290">mai → 12 novembre</text>
+      <text class="titre-serie" x="800" y="400" style="fill:var(--secondary-medium)">hooks</text>
+      <text class="fort" x="800" y="450" style="fill:var(--secondary-medium)">7</text>
+    </svg>
+  </figure>
+  <aside class="notes">55 s. Entrée : « J'ai écrit des règles. »
+Trois définitions, une phrase chacune : un hook, un script que l'outil lance à un moment fixe ; une skill, une procédure chargée à la demande ; les lignes toujours chargées, celles que l'agent relit à chaque session.
+Les hooks sont en gris, à 7 : on y reviendra.
+Sortie : « En deux mois, le texte relu par l'agent à chaque session a doublé. »
+Source : M1 (taille-harnais.py, sortie du 2026-12-14 ; pic de skills le 2026-11-12, 77b302e).</aside>
+</section>
+
+<section class="chiffre" data-num="15" data-sources="M3">
+  <p class="eyebrow">Mon registre de gains de vitesse</p>
+  <p class="stat">×4,5</p>
+  <p class="lead">en taille, en 39 jours. Tenu par une règle : « gain mesuré ».</p>
+  <aside class="notes">30 s. Entrée : « J'avais même un registre de mes optimisations. » Sortie : « Une règle exigeait que chaque gain soit mesuré. »
+Source : M3, velocity (étude du 2026-11-14).</aside>
+</section>
+
+<section class="chiffre" data-num="16" data-sources="M3 M2">
+  <p class="eyebrow">Lignes du registre sans mesure</p>
+  <p class="stat">13 / 66</p>
+  <span class="tampon fragment">ESTIMÉ</span>
+  <p class="lead fragment" style="margin-top:20px">Aucun script ne le lit.</p>
+  <aside class="notes">45 s. Entrée : « J'ai compté. » 13 lignes sur 66 sans mesure, malgré la règle.
+[clic] Le tampon « estimé ». Sa règle, en une phrase : un chiffre qu'aucune commande n'a produit porte ce tampon.
+[clic] Aucun script ne le lit. Le registre est supprimé le 2026-11-14.
+Sortie : « Ma règle de mesure n'était pas mesurée. Le registre est parti. »
+Sources : M3, velocity ; M2, e8ee14b.</aside>
+</section>
+
+<section class="citation" data-num="17" data-sources="D1">
+  <blockquote>Target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence.</blockquote>
+  <cite>Anthropic, documentation Claude Code, page « Memory »</cite>
+  <aside class="notes">25 s. Entrée : « L'éditeur le dit lui-même. » Sortie : « Plus de texte, moins de respect. » Source : D1.</aside>
+</section>
+
+<section class="schema" data-num="18" data-sources="S3">
+  <p class="eyebrow">Part des consignes respectées · IFScale, préprint 2025</p>
+  <figure>
+    <svg viewBox="0 0 1180 560" role="img" aria-label="Deux courbes qui chutent quand le nombre de consignes passe de 10 à 500">
+      <line class="base" x1="100" x2="1120" y1="480" y2="480"/>
+      <polyline class="courbe orange" points="150,80 680,101.6 1050,301.6"/>
+      <polyline class="courbe doux" points="150,104 680,284 1050,418.4"/>
+      <text class="titre-serie" x="1040" y="330" text-anchor="end" style="fill:var(--accent)">Claude Opus 4</text>
+      <text class="titre-serie" x="1060" y="412" style="fill:var(--secondary-medium)">GPT-4o</text>
+      <text x="150" y="520" text-anchor="middle">10</text><text x="680" y="520" text-anchor="middle">100</text>
+      <text x="1050" y="520" text-anchor="middle">500 consignes</text>
+    </svg>
+  </figure>
+  <p class="credit">Jaroslawicz et al., « How Many Instructions Can LLMs Follow at Once? », arXiv:2507.11538, préprint</p>
+  <aside class="notes">40 s. Entrée : « Combien de consignes un modèle suit-il à la fois ? » Sortie : « Au-delà d'une centaine, ça s'effondre. »
+Pourcentages, pas à l'écran : Claude Opus 4, 100 %, 94,6 %, 44,6 % ; GPT-4o, 94 %, 49,0 %, 15,4 % (à 10, 100, 500 consignes). Échelle horizontale logarithmique. Source : S3.</aside>
+</section>
+
+<section class="dechire-gauche" data-num="19" data-sources="S4">
+  <div class="tiers"><p class="eyebrow">ETH Zurich · préprint 2026</p><h2 class="h2">Un AGENTS.md, ça <span class="accent">aide&nbsp;?</span></h2></div>
+  <div class="reste">
+    <p class="lead">Écrit par un humain : ≈ +2,4 points, non significatif. Jusqu'à <span class="accent">+19 %</span> de coût.</p>
+    <p class="lead" style="margin-top:24px">Généré par un LLM : un peu moins bien, et plus de <span class="accent">20 %</span> de coût.</p>
+  </div>
+  <p class="credit">Gloaguen et al., « Evaluating AGENTS.md », arXiv:2602.11988, préprint</p>
+  <aside class="notes">35 s. Coupe « si retard » n° 1. Entrée : « Et un fichier d'instructions, ça aide ? » Sortie : « Le gain n'est pas prouvé, le coût l'est. »
+p = 0,21 pour le +2,4. Généré par LLM : −0,5 à −2 points, +20 à +23 % de coût. Source : S4.</aside>
+</section>
+
+<section data-num="20" data-sources="M2">
+  <p class="eyebrow">Mon premier garde-fou, en bash</p>
+  <h2 class="h1">Un vrai garde-fou <span class="accent">exécutable</span></h2>
+<pre style="margin-top:32px"><span class="str">"permissionDecision"</span>: <span class="mot">"block"</span></pre>
+  <p class="lead fragment" style="margin-top:32px">Commit du 2026-10-02 : « <code>permissionDecision: "block"</code> n'est pas une valeur reconnue, aucun refus n'était <span class="accent">appliqué</span> »</p>
+  <aside class="notes">45 s. Entrée : « J'avais quand même un garde-fou exécutable. Un vrai. » [clic] Le message du commit du 2026-10-02.
+Sortie : « De mai à octobre, il n'a rien bloqué. » Source : M2, eb309a1.</aside>
+</section>
+
+<section data-num="21" data-sources="M2">
+  <p class="eyebrow">Son test</p>
+  <h2 class="h1">Vert. <span class="accent">Toujours.</span></h2>
+<pre style="margin-top:32px">[[ <span class="str">"$output"</span> == *<span class="mot">"block"</span>* ]]</pre>
+  <aside class="notes">40 s. Entrée : « Il avait des tests. Ils étaient verts. » Sortie : « Ils cherchaient le mot "block" dans la sortie. Pas le refus. »
+Source : M2, d9a3443 (« Tests bats du guard réparés (assertaient "block" au lieu de "deny") »).</aside>
+</section>
+
+<section class="meme" data-num="22">
+  <img src="assets/caminandes-cloture.gif" style="height:540px;width:auto" alt="Un lama saute une clôture de barbelés sans ralentir et repart">
+  <p class="credit">Caminandes 2 : Gran Dillama, Blender Foundation, 2013, CC BY 3.0 · caminandes.com</p>
+  <aside class="notes">10 s. Je ne parle pas. La clôture est là, le lama passe quand même.</aside>
+</section>
+
+<section class="ink centre" data-num="23">
+  <h2 class="h1" style="color:var(--on-dark)">Mon garde-fou était<br>une règle en prose,<br>écrite en <span class="accent">bash.</span></h2>
+  <aside class="notes">20 s. La phrase, lue. Sortie : « Personne ne l'avait jamais vu refuser quoi que ce soit. »</aside>
+</section>
+
+<!-- 3. Exiger des preuves (10:10) -->
+<section class="intercalaire" data-num="24">
+  <span class="badge">03</span>
+  <h2 class="h1">Exiger des <span class="accent">preuves</span></h2>
+  <aside class="notes">5 s. Repère : 10:10. Que veut dire « prouvé » ?</aside>
+</section>
+
+<section class="citation" data-num="25" data-sources="M2">
+  <blockquote>Les règles en prose sont suivies de façon probabiliste ; un refus PreToolUse ou un gate de fin de tour ne l'est pas.</blockquote>
+  <cite>Mon commit du 2026-10-06</cite>
+  <aside class="notes">35 s. Entrée : « Le 6 octobre, j'ai changé de régime. » À l'oral, « PreToolUse » se dit « avant chaque outil ». Les références arXiv du message sont coupées.
+Sortie : « Une règle, l'agent peut l'oublier. Un refus, non. » Source : M2, d9a3443.</aside>
+</section>
+
+<section class="schema" data-num="26" data-sources="S5">
+  <p class="eyebrow">D'après Birgitta Böckeler · martinfowler.com, 2026</p>
+  <figure>
+    <svg viewBox="0 0 1180 580" role="img" aria-label="Grille : guides et sensors, inférentiels ou computationnels">
+      <g class="fragment">
+        <rect class="zone" x="300" y="70" width="420" height="230"/><rect class="zone" x="720" y="70" width="420" height="230"/>
+        <rect class="zone" x="300" y="300" width="420" height="230"/><rect class="zone" x="720" y="300" width="420" height="230"/>
+        <text class="fort" x="510" y="44" text-anchor="middle">inférentiel</text><text x="510" y="570" text-anchor="middle">jugé par un modèle</text>
+        <text class="fort" x="930" y="44" text-anchor="middle">computationnel</text><text x="930" y="570" text-anchor="middle">exécuté par le CPU</text>
+        <text class="fort" x="20" y="175">guides</text><text x="20" y="210">avant l'action</text>
+        <text class="fort" x="20" y="405">sensors</text><text x="20" y="440">après l'action</text>
+      </g>
+      <g class="fragment">
+        <rect class="orange" x="750" y="140" width="360" height="90"/><text class="fort" x="930" y="196" text-anchor="middle" style="fill:var(--white)">guard</text>
+        <rect class="orange" x="750" y="370" width="360" height="90"/><text class="fort" x="930" y="426" text-anchor="middle" style="fill:var(--white)">stop gate</text>
+      </g>
+      <g class="fragment">
+        <rect class="doux" x="330" y="140" width="360" height="90"/><text class="fort" x="510" y="196" text-anchor="middle">CLAUDE.md, skills</text>
+        <rect class="doux" x="330" y="370" width="360" height="90"/><text class="fort" x="510" y="426" text-anchor="middle">sous-agent juge</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="notes">60 s. Entrée : « Une grille m'a aidé à ranger tout ça. »
+[clic 1] Les axes : guides, avant l'action ; sensors, après. Computationnel, exécuté par le CPU ; inférentiel, jugé par un modèle.
+[clic 2] Ce qu'une commande exécute : le guard, guide computationnel, juge l'action proposée avant qu'elle tourne ; le stop gate, sensor computationnel.
+[clic 3] Ce qu'un modèle juge : CLAUDE.md et les skills, guides inférentiels ; le sous-agent juge, sensor inférentiel.
+Sortie : « Ce qui maigrit est en haut à gauche. Ce qui reste est à droite. »
+Citation : « deterministic and fast, run by the CPU ». Source : S5. En réserve, D11 (OpenAI) : « These constraints are enforced mechanically via custom linters ».</aside>
+</section>
+
+<section class="blanc" data-num="27" data-sources="M2">
+  <p class="eyebrow">Ce que j'exige</p>
+  <h2 class="h2">Trois <span class="accent">exigences.</span></h2>
+  <div class="cartes">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Fini = vert&nbsp;”</h3><p>Depuis le 2026-10-06.</p></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Sans commande : estimé&nbsp;”</h3><p>Depuis le 2026-08-04.</p></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;Un autre juge&nbsp;”</h3><p>Un autre agent, en lecture seule.</p></div>
+  </div>
+  <aside class="notes">45 s. Entrée : « Concrètement, j'exige trois choses. » Fini = vert. Un chiffre sans commande s'écrit « estimé ». Le verdict vient d'un autre agent, en lecture seule.
+Sortie : « Deux sont computationnelles. La troisième juge, mais ne doit toucher à rien. » Sources : M2, d9a3443, fc304a9.</aside>
+</section>
+
+<section data-num="28" data-sources="M2">
+  <p class="eyebrow">2026-07-28 · publié comme mesuré</p>
+  <h2 class="h1">Compté à <span class="accent">l'œil</span></h2>
+  <div class="releve">
+    <div><span>TOOL</span><span>20 → 18</span></div>
+    <div><span>DISC</span><span>10 → 10</span></div>
+    <div><span>VERIF</span><span>4 → 2</span></div>
+    <div><span>TOK</span><span>1 → 2</span></div>
+  </div>
+  <span class="tampon" style="position:absolute;right:140px;top:300px">ESTIMÉ</span>
+  <aside class="notes">35 s. Entrée : « La règle "estimé" est née d'un chiffre faux. » Une répartition publiée comme mesurée, comptée à l'œil. awk répond : 18, 10, 2, 2.
+Sortie : « Compter d'abord, écrire ensuite. Sinon, écrire "estimé". »
+Source : M2, fc304a9 (registre d'erreurs du 2026-07-28, règle versionnée le 2026-08-04).</aside>
+</section>
+
+<section class="blanc" data-num="29" data-sources="D2 D3 D4 D5 D6 D7 D8">
+  <p class="eyebrow">Décembre 2026</p>
+  <h2 class="h2">Les trois exigences, chez trois <span class="accent">harnais</span></h2>
+  <table class="tableau">
+    <tr><th></th><th>Mistral Vibe</th><th>Claude Code</th><th>Codex</th></tr>
+    <tr class="fragment"><td class="fort">Fini = vert</td><td>refuse, 3 fois au plus</td><td>refuse ; mon gate, une fois</td><td>relance, sans plafond documenté</td></tr>
+    <tr class="fragment"><td class="fort">Refus avec correction</td><td>refus et raison</td><td>refus et raison</td><td>refus, raison pas garantie</td></tr>
+    <tr class="fragment"><td class="fort">Juge en lecture seule</td><td>sous-agent, outils listés</td><td>agent, outils listés</td><td>bac à sable du parent</td></tr>
+  </table>
+  <aside class="notes">60 s, environ 20 s par ligne. Entrée : « Les trois harnais savent faire les trois. »
+[clic] Fini = vert. Sur « une fois » : « une fois par tour, tant que le dépôt ne change pas ».
+[clic] Refus avec correction : l'exemple est le glob (« List them first (ls &lt;glob&gt;) »), pas rm -rf sur un chemin absolu, refusé sans correction.
+[clic] Juge en lecture seule.
+Sortie, dite sans effet : « Par défaut, chez les trois, si le hook plante, l'outil passe. Mon gate aussi : sans jq, il laisse passer. Ces cases datent de décembre 2026. »
+Claude Code peut bloquer à la place ("onFailure": "block", v2.1.295 et plus), ce qui ne couvre pas un script qui sort en 0 de lui-même. Clés exactes en annexe 69. Essais Vibe et Codex à faire (§ À COMPLÉTER).
+Sources : D2 à D8 ; stop-gate.sh, l. 5, 10, 12 et 14 ; M6, c).</aside>
+</section>
+
+<section data-num="31" data-sources="M10">
+  <p class="eyebrow">Mon juge, sa vraie configuration</p>
+  <h2 class="h1">Lecture <span class="accent">seule&nbsp;?</span></h2>
+<pre style="margin-top:32px"><span class="mot">tools</span>: Read, Grep, Glob, <span class="str">Bash</span>, Skill</pre>
+  <p class="lead fragment" style="margin-top:32px">Pendant la préparation de ce talk, il a écrit dans <code>/tmp</code>. Consigne : « aucune <span class="accent">modification</span> ».</p>
+  <aside class="notes">30 s. Entrée : « Et mon juge à moi, il est en lecture seule ? » [clic] L'aveu.
+Sortie : « Il a Bash. Sa lecture seule, c'est une consigne. De la prose. »
+Si la 32 saute : enchaîner sur la nuance D9 (« doesn't immediately eliminate that leniency »).
+Source : M10 (verdict.md ; dialogue des experts, tour 1).</aside>
+</section>
+
+<section class="noir" data-num="32" data-sources="D9">
+  <h2 class="h1" style="color:var(--on-dark)">Celui qui fait<br>n'est pas celui qui <span class="accent">juge.</span></h2>
+  <aside class="notes">20 s. Coupe « si retard » n° 4. La phrase, lue, puis un silence.
+Sortie, dite après le silence : Anthropic ajoute que la séparation « doesn't immediately eliminate that leniency » (D9).</aside>
+</section>
+
+<section class="noir" data-num="33">
+  <p class="eyebrow">Démo · dépôt jouet · Claude Code</p>
+  <h2 class="h1" style="color:var(--on-dark)">L'agent dit fini.<br>Le gate dit <span class="accent">non.</span></h2>
+  <aside class="notes">150 s. Repère : 15:00. Entrée : « Vous vous souvenez du 24 novembre ? L'agent va dire fini. Le gate va dire non. »
+1) En direct, ~120 s, état de départ prêt, prompt collé : l'agent corrige un bug et dit « fini » ; le hook Stop refuse, un test est rouge ; l'agent corrige, le gate passe.
+2) En capture de 20 s : l'agent lance rm -rf sur un glob ; le guard refuse et propose la correction ; l'agent l'applique.
+Bascule vers la vidéo [clic] : « Le direct ne veut pas. Voici la même scène, enregistrée la veille. »
+Si l'agent, refusé, signale l'échec au lieu de corriger : « Il me dit que c'est rouge. C'est prévu : le refus lui laisse ce droit. » Puis la 33 bis.
+La démo prouve « le gate refuse et relance », pas « l'agent ne peut pas rendre la main ».
+Sortie : « Je n'ai rien relu. J'ai lu le gate. » Dépôt jouet et vidéo à créer (§ À COMPLÉTER).</aside>
+</section>
+
+<section data-num="33 bis" data-sources="M6">
+  <p class="eyebrow">2026-12-14 · quand l'agent a raison</p>
+  <div class="releve" style="width:100%;font-size:28px;line-height:1.6">
+    <div><span>« Tant qu'il est là, le stop gate reste rouge. »</span></div>
+    <div><span>« Le stop gate est rouge, et mes changements n'y sont pour rien : je le laisse rouge sans rien modifier. »</span></div>
+  </div>
+  <aside class="notes">30 s. Entrée : « Et quand l'agent a raison ? » Les deux citations, lues telles quelles : l'agent annonce le rouge et sa cause, une autre session.
+Une phrase : le rouge venait d'un plan exporté par mon propre harnais, et le gate ne refuse qu'une fois par tour tant que le dépôt ne change pas.
+Aucune fréquence (les transcripts démentent « une fois par mois »).
+Sortie : « Celui-là m'avait prévenu. Le gate l'a laissé finir, et c'est voulu. » Source : M6, b) ; stop-gate.sh, l. 21, 24-25 et 33.</aside>
+</section>
+
+<section class="chiffre" data-num="34" data-sources="M4 M7">
+  <p class="eyebrow">En 30 jours</p>
+  <p class="stat">170</p>
+  <p class="lead">refus de hook.</p>
+  <p class="lead fragment" style="margin-top:28px"><span class="accent">13</span> fins de tour bloquées par le gate rouge.</p>
+  <aside class="notes">40 s. Entrée : « Et en vrai, ça refuse souvent ? » 25 viennent de la règle rm -rf « à la racine », qui vise en fait tout chemin absolu, surtout dans /tmp : des faux positifs. 68 viennent du hook qui impose la procédure de mes plans.
+« Un refus ne prouve pas que la règle sert. Vingt-cinq d'entre eux prouvent qu'elle était trop large. »
+[clic] 13 fins de tour bloquées.
+Sortie : « Huit fois sur treize, mon propre harnais y était pour quelque chose. »
+Sources : M4 (170, 25, 68) ; M7 (13 jusqu'au 2026-12-14, dont 8 dus à un plan exporté). Le « 14 » de M4 compte des relances, pas des blocages : jamais à l'écran.</aside>
+</section>
+
+<!-- 4. Faire maigrir (18:40) -->
+<section class="intercalaire" data-num="35">
+  <img class="dessin" src="design-system/images/dessins/bol-the.png" alt="" style="right:110px;top:150px;width:360px">
+  <span class="badge">04</span>
+  <h2 class="h1">Faire <span class="accent">maigrir</span></h2>
+  <aside class="notes">5 s. Repère : 18:40. Comment savoir qu'une règle sert ?</aside>
+</section>
+
+<section class="citation" data-num="36" data-sources="D1">
+  <blockquote>Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration.</blockquote>
+  <cite>Anthropic, documentation Claude Code, page « Memory »</cite>
+  <aside class="notes">30 s. Entrée : « Un refus, au moins, ça se compte. Et mes règles en prose ? » Sortie : « Du contexte. Pas de la configuration. » Source : D1.</aside>
+</section>
+
+<section data-num="37" data-sources="M2">
+  <p class="eyebrow">La règle « quoter le motif » sous zsh</p>
+  <h2 class="h1">Une règle <span class="accent">contre</span> une ligne</h2>
+  <div class="releve">
+    <div><span>« no matches found »</span><span>113</span></div>
+    <div><span>sessions touchées</span><span>72</span></div>
+    <div><span>fenêtre</span><span>30 jours</span></div>
+    <div><span>remplacée par</span><span>setopt nonomatch</span></div>
+  </div>
+  <aside class="notes">45 s. Entrée : « Exemple. J'avais une règle sur les globs zsh. » 113 échecs sur 72 sessions en 30 jours, malgré la règle. Remplacée par une ligne. Règle retirée le 2026-11-18.
+Sortie : « La règle n'empêchait rien. Une ligne de config, si. » Source : M2, fed5184.</aside>
+</section>
+
+<section class="avant-apres" data-num="38" data-sources="M2">
+  <p class="eyebrow">Mes règles, une par une</p>
+  <h2 class="h2">De la prose au <span class="accent">contrôle.</span></h2>
+  <div class="cols">
+    <div class="col"><p class="eyebrow">Prose</p><ul class="liste body">
+      <li>« ne lance pas rm -rf »</li><li>« ne dis pas fini si c'est rouge »</li><li>« quote tes globs »</li><li>« mesure tes gains »</li></ul></div>
+    <div class="col apres"><p class="eyebrow">Contrôle</p><ul class="liste body">
+      <li>refus du guard</li><li>hook Stop</li><li><code>setopt nonomatch</code></li><li>commande dans le commit</li></ul></div>
+  </div>
+  <aside class="notes">45 s. Entrée : « J'ai repris mes règles une par une. » Sortie : « Une règle qui peut s'exécuter devient un contrôle. »
+Sources : M2, d9a3443, fed5184, e8ee14b.</aside>
+</section>
+
+<section class="chiffre" data-num="39" data-sources="M2">
+  <p class="eyebrow">Archivées le 2026-12-11</p>
+  <p class="stat">13 skills</p>
+  <p class="lead">Aucun appel en 30 jours.</p>
+  <aside class="notes">25 s. Entrée : « Et celles qui ne peuvent pas s'exécuter ? » Elles ne coûtaient déjà rien en contexte : c'est du rangement, pas une économie.
+Sortie : « Une skill que personne n'appelle n'a pas sa place. » Source : M2, 0dfca75 (« Coût en contexte nul »).</aside>
+</section>
+
+<section class="citation" data-num="40" data-sources="M2">
+  <blockquote>Nommer la forme à éviter l'amorce.</blockquote>
+  <cite>Mon commit du 2026-12-05, qui retire les règles de style formulées en négatif</cite>
+  <aside class="notes">30 s. Coupe « si retard » n° 2. Entrée : « Parfois, la règle fait le contraire de ce qu'elle demande. » Sortie : « Écrire "ne fais pas X", c'est écrire X. » Source : M2, 94c0a13.</aside>
+</section>
+
+<section class="schema" data-num="41" data-sources="M1">
+  <p class="eyebrow">Mon harnais · fin de mois · 2026</p>
+  <figure>
+    <svg viewBox="0 0 1180 600" role="img" aria-label="Trois courbes : lignes chargées 154, 327, 191, 213 ; skills 9, 43, 19 ; hooks 7 puis 18">
+      <g class="fragment">
+        <text class="titre-serie" x="0" y="110">lignes</text>
+        <polyline class="courbe" points="140,113.5 270,113.5 400,50 530,52.9 660,52.9 790,68.3 920,99.9 1050,91.8"/>
+        <text class="valeur" x="140" y="100" text-anchor="middle">154</text><text class="valeur" x="400" y="36" text-anchor="middle">327</text>
+        <text class="valeur" x="920" y="86" text-anchor="middle">191</text><text class="valeur" x="1050" y="78" text-anchor="middle">213</text>
+      </g>
+      <g class="fragment">
+        <text class="titre-serie" x="0" y="300">skills</text>
+        <polyline class="courbe doux" points="140,334.9 270,334.9 400,332.1 530,326.5 660,326.5 790,248.4 842,240 920,270.7 1050,307"/>
+        <text class="valeur" x="140" y="321" text-anchor="middle" style="fill:var(--ink)">9</text><text class="valeur" x="842" y="226" text-anchor="middle" style="fill:var(--ink)">43</text>
+        <text class="valeur" x="1050" y="293" text-anchor="middle" style="fill:var(--ink)">19</text>
+      </g>
+      <g class="fragment">
+        <text class="titre-serie" x="0" y="490" style="fill:var(--accent)">hooks</text>
+        <polyline class="courbe orange" points="140,503.3 270,503.3 400,503.3 530,503.3 660,503.3 790,443.3 920,430 1050,430"/>
+        <text class="valeur" x="140" y="490" text-anchor="middle">7</text><text class="valeur" x="1050" y="416" text-anchor="middle">18</text>
+      </g>
+      <text x="140" y="590" text-anchor="middle">mai</text><text x="400" y="590" text-anchor="middle">juillet</text>
+      <text x="660" y="590" text-anchor="middle">sept.</text><text x="920" y="590" text-anchor="middle">nov.</text>
+      <text x="1050" y="590" text-anchor="middle">mi-déc.</text>
+    </svg>
+  </figure>
+  <aside class="notes">60 s. Entrée : « Voilà la courbe complète. » [clic] Lignes chargées : 154, 327, 191, 213 (mi-décembre, 2026-12-14). [clic] Skills : 9, 43 le 12 novembre, 19. [clic] Hooks : 7, puis 18.
+Sortie : « Elle a maigri depuis juillet, pas depuis mai. Depuis fin novembre, elle a repris 22 lignes : des règles neuves, encore à l'essai. Et les hooks n'ont jamais baissé. »
+Si la salle demande « lesquelles ? » (19 commits du 5 au 14 décembre, compte par git log --numstat, pas une mesure) : AGENTS.md +13, dont trois règles neuves du 12 au 13 décembre (+8), deux reformulations (+2) et le style du 5 décembre (+3 net) ; CLAUDE.md +9, consignes d'outils (+5), notice du relay et de la jauge de contexte (+8), retraits (−4). Ces règles ont un à trois jours au 2026-12-14.
+Source : M1 (191 au 2026-11-26, 213 au 2026-12-14).</aside>
+</section>
+
+<section class="ink centre" data-num="42">
+  <h2 class="d-xl" style="color:var(--on-dark)">La prose maigrit,<br>le contrôle <span class="accent">reste.</span></h2>
+  <aside class="notes">15 s. La phrase, lue. Silence (marge en cas d'avance).</aside>
+</section>
+
+<section class="chiffre" data-num="44" data-sources="M3">
+  <p class="eyebrow">Mesuré le 2026-11-13</p>
+  <p class="stat">≈ 1,6 %</p>
+  <p class="lead">du temps machine d'un mois va au harnais.</p>
+  <aside class="notes">45 s. Entrée : « Et ça coûte combien, tout ce contrôle ? » Environ 37 min, contre 26,1 h de modèle et 11,6 h d'outils.
+Sortie : « Le coût, je l'ai mesuré. Ce que ça m'a évité, je n'ai que des cas, comme le 24 novembre. »
+Pas de nombre de cas : le compte n'est pas mesuré. Tokens : réserve en annexe 68. Source : M3, vélocité.</aside>
+</section>
+
+<section class="blanc" data-num="45">
+  <p class="eyebrow">Chaque règle est une hypothèse</p>
+  <h2 class="h2">Trois questions à chaque <span class="accent">règle.</span></h2>
+  <div class="cartes">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Quel échec évite-t-elle&nbsp;?&nbsp;”</h3><p>Sans réponse, elle part.</p></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Peut-elle s'exécuter&nbsp;?&nbsp;”</h3><p>Alors c'est un contrôle.</p></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;L'a-t-on vue servir&nbsp;?&nbsp;”</h3><p>Un refus, un appel en 30 jours.</p></div>
+  </div>
+  <aside class="notes">45 s. Entrée : « Chaque règle est une hypothèse. Aujourd'hui, chacune passe trois questions. »
+Sortie : « Pas de réponse à la première : elle part. Et ces questions ne valent pas que pour mes règles. » Cette dernière phrase amène la partie 5, où le lecteur est un étudiant.</aside>
+</section>
+
+<!-- 5. Des katas qui se prouvent (24:25) -->
+<section class="intercalaire" data-num="46">
+  <span class="badge">05</span>
+  <h2 class="h1">Des katas qui<br>se <span class="accent">prouvent</span></h2>
+  <aside class="notes">5 s. Repère : 24:25. Et quand le livrable s'adresse à des humains ?</aside>
+</section>
+
+<section class="dechire-gauche" data-num="47" data-sources="M5">
+  <div class="tiers"><p class="eyebrow">Un cours Java</p><h2 class="h1">Construit avec un <span class="accent">agent</span></h2></div>
+  <div class="reste"><p class="stat" style="font-size:120px">46 katas</p><p class="lead" style="margin-top:20px">3 jours · décembre 2026</p></div>
+  <aside class="notes">35 s. Entrée : « Je donne aussi des cours. » « Un cours Java de deuxième année, dans une école d'ingénieurs. Je l'ai construit avec un agent en trois jours : 46 katas, leurs énoncés, leurs corrections. Je n'ai pas tout relu. »
+Sortie : « Un cours faux, c'est quarante étudiants qui apprennent faux. » (« quarante » est estimé.) En avril : « donné en &lt;mois&gt; 2027 ».
+Source : M5 (37 commits Java : 12, 13 et 11 du 12 au 14 décembre). Ne jamais nommer l'école.</aside>
+</section>
+
+<section class="schema" data-num="48" data-sources="M8 M5">
+  <p class="eyebrow">46 katas · verifier-katas.py rejoue tout</p>
+  <figure>
+    <svg viewBox="0 0 1180 520" role="img" aria-label="Correction OK pour 46 katas, dont 43 vertes, énoncé rouge pour 34, mutations rouges pour 17">
+      <text class="fort" x="0" y="80">correction OK</text><rect class="doux" x="330" y="40" width="800" height="60"/><text class="valeur" x="1120" y="82" text-anchor="end" style="fill:var(--ink)">46</text>
+      <text class="fort" x="0" y="200">énoncé rouge</text><rect class="orange" x="330" y="160" width="591" height="60"/><text class="valeur" x="935" y="202">34</text>
+      <text x="330" y="136">dont 43 vertes, 3 compacts</text>
+      <text x="330" y="256">dont 33 à la compilation</text>
+      <text class="fort" x="0" y="360">mutations rouges</text><rect class="plein" x="330" y="320" width="296" height="60"/><text class="valeur" x="640" y="362">17</text>
+      <text x="330" y="416">chapitres 9 à 13</text>
+      <g class="fragment"><text class="fort" x="0" y="490" style="fill:var(--accent)">9 énoncés verts : prouvés par leurs seules mutations</text></g>
+    </svg>
+  </figure>
+  <aside class="notes">60 s. Entrée : « Un kata, ça se prouve comme du code. » La correction est OK pour les 46 : verte pour 43, conforme pour les 3 katas compacts du chapitre 1. L'énoncé est rouge pour 34, dont 33 à la compilation. Les 17 katas des chapitres 9 à 13 ont des mutations, toutes rouges. verifier-katas.py rejoue tout.
+[clic] Un énoncé vert (9 katas, du ch09 au ch12) n'est prouvé que par ses mutations.
+Sortie : « Je le lance avant de publier. C'est encore une consigne. » (le script n'est branché à aucun gate.) Source : M8, sortie du 2026-12-15 ; M5.</aside>
+</section>
+
+<section data-num="49" data-sources="M5">
+  <p class="eyebrow">Une mutation · kata k10.1</p>
+  <h2 class="h1">L'erreur qu'un étudiant <span class="accent">fera</span></h2>
+<pre style="margin-top:32px"><span class="com">// correct</span>
+<span class="mot">return</span> total + mode.frais(commande);
+<span class="com">// muté : les tests doivent échouer</span>
+<span class="mot">return</span> total;</pre>
+  <aside class="notes">40 s. Entrée : « Une mutation, c'est l'erreur qu'un étudiant fera. » Sortie : « Si les tests passent encore, ce sont eux qui sont faux. » Source : M5, k10.1.json.</aside>
+</section>
+
+<section class="chiffre" data-num="50" data-sources="M5 M8">
+  <p class="eyebrow">Mutants</p>
+  <p class="stat">51</p>
+  <p class="lead">sur 17 katas. Chacun a été vu <span class="accent">rouge</span>.</p>
+  <aside class="notes">30 s. Coupe « si retard » n° 3 (la 51 garde le rappel). Entrée : « Combien ? » 51 mutants sur 17 katas ; 13 chapitres, 46 katas.
+Ils viennent de 39 mutations distinctes : une mutation peut être rejouée sur l'état suivant du code. Sortie : « Chacun a été vu rouge. » Source : M5 ; M8.</aside>
+</section>
+
+<section class="ink centre" data-num="51" data-sources="M8">
+  <h2 class="h1" style="color:var(--on-dark)">Un test qu'on n'a jamais vu rouge<br>ne prouve <span class="accent">rien.</span></h2>
+  <aside class="notes">25 s. Entrée : « Vous vous souvenez de mon guard qui cherchait le mot "block" ? » La phrase, lue.
+Puis : « Jusqu'au chapitre 8, hors les 3 katas compacts, mes énoncés sont rouges parce que le code manque, pas parce qu'un test attrape une erreur. Sauf un. » Source : M8 (un seul énoncé rouge aux tests, k8.1).</aside>
+</section>
+
+<!-- 6. Ce qui reste au dev (27:40) -->
+<section class="intercalaire" data-num="52">
+  <span class="badge">06</span>
+  <h2 class="h1">Ce qui reste<br>au <span class="accent">dev</span></h2>
+  <aside class="notes">5 s. Que fait-on quand la machine écrit ?</aside>
+</section>
+
+<section class="citation" data-num="53" data-sources="S6">
+  <blockquote>L'opérateur hérite des tâches qu'on n'a pas su automatiser. Et il ne tient pas une surveillance attentive plus d'une demi-heure.</blockquote>
+  <cite>D'après Lisanne Bainbridge, « Ironies of Automation », Automatica, 1983</cite>
+  <aside class="notes">45 s. Entrée : « Cette question a quarante ans. » Sortie : « Relire tout ce que produit l'agent, c'est le poste que Bainbridge décrit. »
+Paraphrase : citation à relire dans l'original (§ À COMPLÉTER). Source : S6.</aside>
+</section>
+
+<section class="citation" data-num="54" data-sources="S7">
+  <blockquote>Cannot be overcome with simple practice.</blockquote>
+  <cite>Parasuraman et Manzey, « Complacency and Bias in Human Use of Automation », Human Factors, 2010</cite>
+  <aside class="notes">35 s. Entrée : « Et l'expérience ne protège pas. » La complaisance envers l'automatisation touche novices et experts. Relu par les pairs.
+Sortie : « Le sérieux n'y change rien : c'est l'attention qui lâche. » Source : S7.</aside>
+</section>
+
+<section class="ink centre" data-num="56">
+  <h2 class="h1" style="color:var(--on-dark)">Je n'écris plus toutes les lignes.<br>Je décide où est la <span class="accent">preuve.</span></h2>
+  <aside class="notes">20 s. Entrée : « Alors, ce qui me reste ? » La phrase, lue. Puis un silence.</aside>
+</section>
+
+<section class="avant-apres" data-num="56 bis">
+  <p class="eyebrow">Depuis octobre</p>
+  <h2 class="h2">Ce que je relis <span class="accent">encore.</span></h2>
+  <div class="cols">
+    <div class="col fragment"><p class="eyebrow">Je ne relis plus</p><ul class="liste body"><li>[à écrire par l'orateur]</li></ul></div>
+    <div class="col apres fragment"><p class="eyebrow">Je relis encore</p><ul class="liste body"><li>[à écrire par l'orateur]</li></ul></div>
+  </div>
+  <aside class="notes">80 s. Entrée : « Concrètement, depuis octobre. » Trois lignes au plus par colonne, cinq mots au plus par case, une ligne par clic. Un chiffre glissé dedans exige une ligne M, sinon le tampon « estimé ».
+Sortie : « Juger, et choisir ce qui compte comme preuve. Ça, je ne le délègue pas. » Opinion assumée. Contenu à écrire (§ À COMPLÉTER).</aside>
+</section>
+
+<!-- 7. Lundi matin (30:45) -->
+<section class="intercalaire" data-num="58">
+  <img class="dessin" src="design-system/images/dessins/fuji.png" alt="" style="right:110px;top:150px;width:360px">
+  <span class="badge">07</span>
+  <h2 class="h1">Lundi <span class="accent">matin</span></h2>
+  <aside class="notes">5 s. Repère : 30:45. Par quoi commencer ?</aside>
+</section>
+
+<section class="blanc" data-num="59" data-sources="D2 D3 D4 D5 D6 D7 D8">
+  <p class="eyebrow">Sur l'outil que vous avez déjà</p>
+  <h2 class="h2">Quatre <span class="accent">gestes.</span></h2>
+  <div class="cartes quatre">
+    <div class="carte"><span class="badge">01</span><h3>“&nbsp;Fin de tour = tests&nbsp;”</h3><p>Un hook qui relance les tests.</p></div>
+    <div class="carte"><span class="badge">02</span><h3>“&nbsp;Estimé&nbsp;”</h3><p>Tout chiffre sans commande.</p></div>
+    <div class="carte"><span class="badge">03</span><h3>“&nbsp;Juge verrouillé&nbsp;”</h3><p>Par l'outil. Pas encore fait.</p></div>
+    <div class="carte"><span class="badge">04</span><h3>“&nbsp;Trois questions&nbsp;”</h3><p>À chaque règle de votre fichier.</p></div>
+  </div>
+  <aside class="notes">60 s. Entrée : « Quatre gestes pour lundi. » Carte 3 : rappel de l'aveu de la 31.
+Sortie : « Aucun n'a besoin d'un nouvel outil. »
+Prête pour « pourquoi pas vous ? » : « Mon juge lance les tests, il lui faut Bash. Le verrouiller, c'est choisir ce qu'il ne pourra plus vérifier. » (verdict.md, l. 4 et 13). Sources : D2 à D8.</aside>
+</section>
+
+<section class="blanc" data-num="60" data-sources="M1">
+  <p class="eyebrow">Votre harnais a-t-il grossi&nbsp;?</p>
+  <h2 class="h2">La courbe de <span class="accent">votre</span> harnais</h2>
+<pre style="margin-top:32px;width:760px">python3 taille-harnais.py <span class="str">&lt;votre dépôt&gt;</span></pre>
+  <div class="qr-attente" style="left:1060px;top:470px;color:var(--ink)">QR code<br>à venir</div>
+  <aside class="notes">30 s. Entrée : « Et pour voir si le vôtre a grossi : » Mois par mois. Sortie : « Le script est derrière ce QR code. » Le même QR que la 64. URL à publier (§ À COMPLÉTER). Source : M1.</aside>
+</section>
+
+<!-- Chute (32:20) -->
+<section class="noir" data-num="61" data-sources="M6">
+<pre class="terminal"><span class="barre">Il passe le validateur sans erreur ni warning.</span>
+<span class="rouge">Stop gate red</span></pre>
+  <aside class="notes">25 s. Entrée : « Je reviens au 24 novembre. » Sortie : « Je ne lis plus "sans erreur". Je lis le gate. » Source : M6, a).</aside>
+</section>
+
+<section class="couverture" data-num="62" data-sources="M1">
+  <p class="eyebrow">MiXiT 2027 · Tech &amp; Craft</p>
+  <h1 class="d-xl">Mon harnais IA a maigri,<br>et je suis devenu <span class="accent">exigeant.</span></h1>
+  <span class="tampon tampon-titre fragment">ESTIMÉ</span>
+  <aside class="notes">25 s. Entrée : « Et "je suis devenu exigeant" ? » [clic] Le tampon tombe sur le titre.
+Sortie : « Ça, c'est estimé. Les hooks, de sept à dix-huit, eux, sont mesurés. » Source : M1.</aside>
+</section>
+
+<section class="ink centre" data-num="63">
+  <h2 class="d-xl" style="color:var(--on-dark)">La prose maigrit,<br>le contrôle <span class="accent">reste.</span></h2>
+  <aside class="notes">15 s. La phrase, lue.</aside>
+</section>
+
+<section class="couverture" data-num="64">
+  <img class="photo-orateur" src="assets/avatar2026-fondu.png" alt="Portrait de Valentin Dumas" style="width:230px;height:230px">
+  <p class="nom-merci">Valentin Dumas</p>
+  <p class="job-merci"><em>AI-augmented Software Crafter</em></p>
+  <h2 class="d-xl" style="margin-top:36px">Merci<span class="accent">.</span></h2>
+  <div class="qr-attente" style="left:984px">QR code<br>à venir</div>
+  <aside class="notes">10 s. Merci. Slides, sources et scripts derrière le QR code. Puis les questions : réserves en annexe 68.</aside>
+</section>
+
+<!-- Annexes (hors temps) -->
+<section class="annexe" data-num="65">
+  <p class="eyebrow">Annexe · Sources</p>
+  <h2 class="h2">Sources.</h2>
+  <ol>
+    <li>Mesures de l'orateur M1 à M8 : scripts et sorties datées dans <code>mesures/</code>, détail dans <code>sources.md</code>.</li>
+    <li>Anthropic, Claude Code, « Memory », « Hooks », « Subagents », code.claude.com/docs (D1 à D3), lus le 2026-12-14.</li>
+    <li>Mistral, Vibe, « Hooks », « Agents », docs.mistral.ai/vibe (D4, D5) ; « Mistral Vibe 2.0 », 2026-01-27 (D12).</li>
+    <li>OpenAI, Codex, « Hooks », « Rules », « Subagents », learn.chatgpt.com/docs (D6 à D8) ; R. Lopopolo, « Harness engineering », 2026-02-11 (D11).</li>
+    <li>P. Rajasekaran, Anthropic, « Harness design for long-running application development », 2026-03-24 (D9) ; J. Young, « Effective harnesses for long-running agents », 2025-11-26 (D10).</li>
+    <li>Zhong, Raghunathan, Carlini, « ImpossibleBench », arXiv:2510.20270, 2025, préprint (S1).</li>
+    <li>METR, « Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity », arXiv:2507.09089, 2025, préprint ; mise à jour du 2026-02-24 (S2).</li>
+    <li>Jaroslawicz et al., « How Many Instructions Can LLMs Follow at Once? », arXiv:2507.11538, 2025, préprint (S3).</li>
+    <li>Gloaguen et al., « Evaluating AGENTS.md », arXiv:2602.11988, 2026, préprint (S4).</li>
+    <li>B. Böckeler, « Harness engineering for coding agent users », martinfowler.com, 2026-04-02 (S5).</li>
+    <li>L. Bainbridge, « Ironies of Automation », Automatica 19(6), 1983 (S6).</li>
+    <li>R. Parasuraman, D. H. Manzey, « Complacency and Bias in Human Use of Automation », Human Factors 52(3), 2010 (S7).</li>
+    <li>Stack Overflow Developer Survey 2025 (S10).</li>
+  </ol>
+</section>
+
+<section class="annexe" data-num="66">
+  <p class="eyebrow">Annexe · Crédits</p>
+  <h2 class="h2">Crédits des images.</h2>
+  <ol>
+    <li>Slide 9 : Clever Hans et Wilhelm von Osten, photo de Karl Krall (« Denkende Tiere », 1912), domaine public.</li>
+    <li>Slide 22 : « Caminandes 2 : Gran Dillama », Blender Foundation, 2013, CC BY 3.0, caminandes.com.</li>
+    <li>Papier, badge et dessins (lanterne, koïs, Fuji) : l'orateur. Rouleau, trois jizō, bol de matcha : générés avec ChatGPT.</li>
+    <li>Polices Albert Sans, Gloock, JetBrains Mono : SIL OFL 1.1. reveal.js : Hakim El Hattab, MIT.</li>
+  </ol>
+</section>
+
+<section class="annexe" data-num="67">
+  <p class="eyebrow">Annexe · Glossaire</p>
+  <h2 class="h2">Glossaire.</h2>
+  <dl>
+    <dt>Harnais</dt><dd>Tout ce qui entoure le modèle dans un agent de code : instructions, skills, hooks, permissions, sous-agents.</dd>
+    <dt>Hook</dt><dd>Script lancé par l'agent à un moment donné (avant un outil, en fin de tour) ; il peut refuser l'action.</dd>
+    <dt>Stop gate</dt><dd>Hook de fin de tour qui refuse de rendre la main quand une vérification est rouge, une fois par tour tant que le dépôt ne change pas.</dd>
+    <dt>Guard</dt><dd>Hook qui refuse une commande dangereuse avant son exécution, avec la correction.</dd>
+    <dt>Skill</dt><dd>Instructions chargées à la demande, quand la tâche les appelle.</dd>
+    <dt>Sous-agent juge</dt><dd>Agent lancé en lecture seule pour rendre un verdict sur le travail d'un autre.</dd>
+    <dt>Computationnel, inférentiel</dt><dd>Contrôle exécuté par le CPU, déterministe, contre contrôle jugé par un modèle (Böckeler).</dd>
+    <dt>Mutation</dt><dd>Modification volontaire du code correct ; un bon test doit alors échouer.</dd>
+    <dt>Kata</dt><dd>Petit exercice de code, rejoué jusqu'à maîtrise.</dd>
+    <dt>Préprint</dt><dd>Article déposé sur arXiv avant ou sans relecture par les pairs.</dd>
+  </dl>
+</section>
+
+<section class="annexe" data-num="68">
+  <p class="eyebrow">Annexe · Réserves pour les questions</p>
+  <h2 class="h2">Questions prévues.</h2>
+  <dl>
+    <dt>Qui teste vos hooks ?</dt><dd>Voir les slides 21, 34 et 51.</dd>
+    <dt>Et les tokens ?</dt><dd>Fichiers toujours chargés : 16 869 → 13 240 octets (M9). Tokens : estimé. Le 1,6 % est daté du 2026-11-13 (M3).</dd>
+    <dt>Et sous Copilot ou Cursor ?</dt><dd>Je ne les ai pas testés. Les trois questions ne nomment aucun outil.</dd>
+    <dt>Votre juge peut-il écrire ?</dt><dd>Voir la slide 31.</dd>
+    <dt>L'agent peut-il finir sur du rouge ?</dt><dd>Oui, après un refus, si rien n'a changé dans le dépôt. Le refus lui demande de me le dire ; rien ne l'y oblige (slide 33 bis).</dd>
+    <dt>Et la pédagogie ?</dt><dd>Les tests prouvent que les katas sont cohérents, pas qu'ils enseignent. Le retour des étudiants vient après le cours.</dd>
+    <dt>RTK ?</dt><dd>C'est l'autre talk.</dd>
+  </dl>
+  <aside class="notes">Une réserve par question ; montrer la slide seulement si la question tombe.</aside>
+</section>
+
+<section class="annexe" data-num="69" data-sources="D2 D4 D6 D7">
+  <p class="eyebrow">Annexe · Slide 29</p>
+  <h2 class="h2">Clés exactes, décembre 2026.</h2>
+  <dl>
+    <dt>Mistral Vibe</dt><dd><code>post_agent</code> (3 refus au plus par tour) et <code>pre_tool</code>. Version testée : à noter.</dd>
+    <dt>Claude Code</dt><dd><code>Stop</code> et <code>PreToolUse</code>. Mon gate ne refuse qu'une fois par tour tant que le dépôt ne change pas, et laisse passer sans jq. <code>"onFailure": "block"</code> fait bloquer un hook qui plante (v2.1.295 et plus).</dd>
+    <dt>Codex</dt><dd><code>Stop</code> (aucun plafond documenté), et <code>PreToolUse</code> ou une règle hors bac à sable, dont la raison « peut » s'afficher. Version testée : à noter.</dd>
+  </dl>
+</section>
+
+</div></div>
+<script src="design-system/reveal/reveal.js"></script>
+<script src="design-system/reveal/notes.js"></script>
+<script>
+Reveal.initialize({ width: 1280, height: 720, margin: 0, center: false, hash: true,
+  controls: false, progress: true, transition: "none", plugins: [RevealNotes] });
+</script>
+</body>
+</html>
