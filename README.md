@@ -16,24 +16,6 @@ I'm **Valentin Dumas**, a French software engineer, tech speaker, and open-sourc
 
 ## 🗂️ Talk Catalog
 
-### 🧯 J'ai licencié ma flotte d'agents IA (et gardé le harnais)
-
-Why I let a fleet of AI agents go after one evening, replayed from GitHub, and the four guards of the harness I
-kept: what they refuse, how often, and what they cost. Comes with three read-only scripts to measure your own.
-
-| Date | Event | Location | Resources |
-|------|-------|----------|-----------|
-| 2027 (CFP) | **Devoxx France 2027** | 📍 Paris, FR | [🖥️ Slides](https://valentindumas.github.io/talks/2027-devoxx-j-ai-licencie-ma-flotte-d-agents-ia/) · [📂 PDF, scripts & Source](./2027-devoxx-j-ai-licencie-ma-flotte-d-agents-ia/) |
-
-### 🧭 Reprendre les rênes de son agent de code : mesurer et alléger ce qu'il relit
-
-Where the tokens of a coding agent go, measured over 14 days of real use, and why I cut my context window from
-1 million to 200,000 tokens.
-
-| Date | Event | Location | Resources |
-|------|-------|----------|-----------|
-| 2027 (CFP) | **Devoxx France 2027** | 📍 Paris, FR | [🖥️ Slides](https://valentindumas.github.io/talks/2027-devoxx-reprendre-les-renes-de-son-agent-de-code/) · [📂 PDF & Source](./2027-devoxx-reprendre-les-renes-de-son-agent-de-code/) |
-
 ### 🏛️ Le dilemme du code legacy : on maintient ou on réécrit ?
 
 A deep dive into legacy code management strategies — when to refactor, when to rewrite, and how to navigate the decision with your team. Covers real-world case studies (Ariane 5), brownfield vs. greenfield tradeoffs, stakeholder communication, and progressive modernization techniques.
